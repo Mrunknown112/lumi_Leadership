@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="25.5556" height="19.1667" viewBox="0 0 25.5556 19.1667" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="contents">
+<path id="background" d="M0 0V19.1667H25.5556V0H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F7FCFF"/>
+<mask id="mask0_0_50" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="26" height="20">
+<path id="background_2" d="M0 0V19.1667H25.5556V0H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_50)">
+<path id="top" d="M0 0V6.38889H25.5556V0H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF8C1A"/>
+<path id="bottom" d="M0 12.7778V19.1667H25.5556V12.7778H0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#5EAA22"/>
+<g id="mark">
+<path id="Oval 23" d="M12.7777 6.38889C14.5419 6.38889 15.9719 7.81903 15.972 9.58322C15.972 11.3475 14.5419 12.7776 12.7777 12.7776C11.0135 12.7775 9.58333 11.3474 9.58333 9.58322C9.58339 7.81907 11.0135 6.38895 12.7777 6.38889ZM12.7777 7.18772C11.4546 7.18778 10.3822 8.26013 10.3822 9.58322C10.3822 10.9064 11.4545 11.9787 12.7777 11.9787C14.1009 11.9787 15.1732 10.9064 15.1732 9.58322C15.1731 8.26009 14.1008 7.18772 12.7777 7.18772Z" fill="#3D58DB"/>
+<path id="Star 12" d="M12.7734 10.2707L12.1074 12.7254L12.4974 10.212L10.8905 12.1837L12.2691 10.0462L9.99927 11.1938L12.128 9.80184L9.58766 9.92699L12.0985 9.52123L9.72689 8.60229L12.1857 9.25288L10.3929 7.44875L12.3745 9.0432L11.4705 6.66583L12.6323 8.92843L12.7734 6.38889L12.9145 8.92843L14.0763 6.66583L13.1722 9.0432L15.1539 7.44875L13.361 9.25288L15.8199 8.60229L13.4482 9.52123L15.9591 9.92699L13.4187 9.80184L15.5475 11.1938L13.2776 10.0462L14.6562 12.1837L13.0494 10.212L13.4394 12.7254L12.7734 10.2707Z" fill-rule="evenodd" clip-rule="evenodd" fill="#3D58DB"/>
+</g>
+</g>
+</g>
+</svg>

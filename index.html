@@ -1,0 +1,2298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Leadership Program | HCL GUVI</title>
+<style>
+@font-face{font-family:Jones;src:url(assets/leadership/fonts/Jones-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Jones;src:url(assets/leadership/fonts/Jones-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Wanted Sans";src:url(assets/leadership/fonts/WantedSans-Variable.woff2) format("woff2");font-weight:400 1000;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/hero/fonts/Poppins-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Varela Round";src:url(assets/hero/fonts/VarelaRound-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--nav-h:87px}
+@media (max-width:767px){:root{--nav-h:65px}}
+body{margin:0;background:#fff}
+
+/* ===== Navbar ===== */
+.nv{position:sticky;top:0;z-index:100;height:var(--nav-h);box-sizing:border-box;background:#fff;border-bottom:1px solid rgba(35,35,35,.1);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.nv *{box-sizing:border-box}
+.nv__in{display:flex;align-items:center;justify-content:space-between;max-width:1201px;height:100%;margin:0 auto;padding:0 3px 0 40px}
+.nv__logo{position:relative;flex:none;width:166px;height:30px;color:#000;text-decoration:none}
+.nv__logo img{position:absolute}
+.nv__logo i{position:absolute;left:78px;top:3px;width:1px;height:15px;background:rgba(0,0,0,.23)}
+.nv__logo span{position:absolute;left:23.56px;top:0;font:400 18.77px/23px "Varela Round",sans-serif;letter-spacing:.03em}
+.nv__links{display:flex;gap:8px}
+.nv__links a{padding:8px 12px;border-radius:8px;color:#000;font-size:12px;line-height:18px;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.nv__links a:hover{background:#f2f4f6}
+.nv__cta{display:flex;align-items:center;gap:20px}
+.nv__burger,.nv__menu{display:none}
+
+/* Buttons shared by the navbar and the hero */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:44px;padding:0 20px;border:1.4px solid #e1e3e4;border-radius:6px;background:#fff;color:#000;font:500 14px/21px "Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;text-decoration:none;transition:border-color .2s,filter .2s}
+.bt:hover{border-color:#b9bec2}
+.bt--go{height:42px;padding:0;border:0;font-weight:400;background:linear-gradient(190.48deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%)}
+.bt--go:hover{filter:brightness(1.05)}
+.nv .bt--go{width:153px}
+.nv a:focus-visible,.nv button:focus-visible,.hr a:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
+
+/* ===== Hero ===== */
+.hr{position:relative;height:max(937px,47vw);overflow:hidden;background:#edf2ee;color:#171717;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* The background picture has the same person in it, right behind the sharp portrait.
+   Both are sized from .hr__scene so they always scale together and never show double. */
+.hr__scene{position:absolute;top:min(0px,390px - 27.08vw);left:50%;width:max(1441px,100vw);aspect-ratio:1441.4/1131.1;transform:translateX(-50%)}
+.hr__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hr__man{position:absolute;left:13.47%;top:22.62%;width:73.22%;height:auto}
+.hr__shade{position:absolute;inset:auto -104px -27px;height:192px;opacity:.7;filter:blur(31px);background:linear-gradient(transparent,#000);pointer-events:none}
+.hr__copy{position:relative;padding:79px 20px 0;text-align:center}
+.hr__copy h1{margin:0;font:400 60px/64px Poppins,system-ui,sans-serif;letter-spacing:-1px;text-wrap:balance}
+.hr__copy p{max-width:530px;margin:21px auto 0;font-size:16px;line-height:1.3}
+.hr__acts{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px;transform:translateX(-31.75px)}
+.hr__acts .bt--go{width:199.5px;height:43px;background-image:linear-gradient(188.22deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%)}
+.hr__fees{padding:12px 16px;color:#000;font-size:14px;font-weight:500;line-height:21px;text-underline-position:from-font;text-decoration-skip-ink:none}
+
+@media (max-width:1240px){
+  .nv__in{padding:0 20px}
+}
+@media (max-width:1100px){
+  .hr__copy h1{font-size:min(60px,7vw);line-height:1.07}
+  .hr__acts{transform:none}
+  .nv__links{display:none}
+  .nv__cta{margin-left:auto}
+  .nv__burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin:0 -10px 0 10px;padding:10px;border:0;background:none;cursor:pointer}
+  .nv__burger i{height:2px;border-radius:2px;background:#0a0a0a;transition:transform .25s,opacity .2s}
+  .nv__burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nv__burger[aria-expanded=true] i:nth-child(2){opacity:0}
+  .nv__burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nv__menu{position:absolute;inset:100% 0 auto;flex-direction:column;padding:8px 20px 24px;background:#fff;border-bottom:1px solid rgba(35,35,35,.1)}
+  .nv__menu.is-open{display:flex}
+  .nv__menu>a:not(.bt){padding:14px 4px;border-bottom:1px solid #ebedf0;color:#000;font-size:15px;line-height:21px;text-decoration:none}
+  .nv__menu .bt{width:100%;height:44px;margin-top:12px}
+}
+@media (max-width:767px){
+  .nv__cta{display:none}
+  .nv__burger{margin-left:auto}
+  .hr{height:auto;padding-bottom:440px}
+  .hr__scene{top:auto;bottom:-120px;width:max(890px,150vw)}
+  .hr__bg{-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+  .hr__copy{padding-top:48px}
+  .hr__copy h1{font-size:clamp(31px,9.2vw,60px);line-height:1.1}
+  .hr__copy p{margin-top:16px}
+  .hr__acts{flex-wrap:wrap;gap:12px;max-width:360px;margin-inline:auto}
+  .hr__acts .bt{flex:1 1 140px;width:auto;height:44px}
+}
+@media (prefers-reduced-motion:reduce){.nv *,.bt{transition:none!important}}
+
+/* ===== Simulator: heading reveals, then a small tilted video straightens and grows while the heading moves up ===== */
+.sm{--view:calc(100svh - var(--nav-h));--vw:min(1108px,100vw - 40px);position:relative;background:#fff;color:#171717;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sm *{box-sizing:border-box}
+.sm__stage{position:relative;overflow:hidden;padding:72px 0 64px}
+.sm__frame{position:absolute;inset:0;max-width:1202px;margin:0 auto;border-inline:1px solid rgba(153,166,180,.2);pointer-events:none}
+.sm__curves{position:absolute;left:calc(50% - 720px);top:0;width:1367px;height:auto;pointer-events:none}
+.sm__head{position:relative;padding:0 20px;text-align:center}
+.sm__head p{margin:0;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:#687382}
+.sm__head h2{margin:6px 0 0;font:500 48px/1.25 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-wrap:balance}
+.sm__head h2 span{display:inline-block}
+.sm__head h2 .use{padding:0 .06em .12em 0;margin:0 -.06em -.12em 0;background:linear-gradient(190.14deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sm__box{position:relative;display:flex;flex-direction:column;align-items:center;gap:34px;margin-top:48px}
+.sm__video{position:relative;z-index:1;display:block;width:var(--vw);height:auto;aspect-ratio:1108/577;border-radius:16px;background:#111;object-fit:cover}
+.sm__btn{display:flex;align-items:center;justify-content:center;width:223px;height:48px;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;color:#fcfcfd;font-size:14px;font-weight:500;line-height:1.5;text-decoration:none;box-shadow:inset 0 3px 2px #636363;transition:background .2s}
+.sm__btn:hover{background:#26282a}
+.sm__btn:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
+@media (min-width:1500px){.sm__curves{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}}
+/* JS adds .is-live (scroll motion on) and .is-pinned (wide screens) */
+.sm.is-live .sm__video{transform-origin:50% 0;will-change:transform}
+.sm.is-pinned{--vw:min(1108px,100vw - 40px,(var(--view) - 130px)*1.9203);height:calc(var(--view)*2.35)}
+.is-pinned .sm__stage{position:sticky;top:var(--nav-h);height:var(--view);padding:0}
+.is-pinned .sm__head{position:absolute;inset:16% 0 auto;z-index:1}
+.is-pinned .sm__box{position:absolute;inset:0;justify-content:center;margin:0}
+@media (max-width:767px){
+  .sm__stage{padding:56px 0 48px}
+  .sm__head p{font-size:12px}
+  .sm__head h2{font-size:clamp(30px,8.6vw,48px);line-height:1.15;margin-top:10px}
+  .sm__box{gap:24px;margin-top:32px}
+  .sm__video{border-radius:6px}
+}
+
+/* ===== Leadership section ===== */
+.hl{
+  --display:"Jones",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ink:#171717;--muted:#687382;--faint:#98a4ae;--line:rgba(153,166,180,.2);--field:#ebedf0;
+  --nav:var(--nav-h);   /* the pinned overview starts below the fixed navbar */
+  --form-h:557px;
+  --view:calc(100svh - var(--nav));
+  background:#fff;color:var(--ink);border-block:1px solid var(--line);font-family:var(--body)
+}
+/* overflow must stay visible on .hl and its parents, or the pinned overview stops working */
+.hl *,.hl *:before,.hl *:after{box-sizing:border-box}
+.hl h2,.hl h3,.hl p{margin:0}
+.hl__frame{max-width:1202px;margin:0 auto;border-inline:1px solid var(--line)}
+
+.hl__head{height:208px;padding:73px 24px 0;text-align:center;border-bottom:1px solid var(--line)}
+.hl__eyebrow{font:600 14px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hl__title{font:500 48px/1.25 var(--display);letter-spacing:-.05em;margin-top:4px!important;text-wrap:balance}
+
+.hl__grid{display:grid;grid-template-columns:625px 474px;grid-template-rows:var(--form-h)}
+.hl__media{grid-area:1/1;position:relative;margin-left:108px;width:481px;overflow:hidden;background:#dfe3e6}
+.hl__media img,.hl__media iframe{display:block;width:100%;height:100%;border:0;object-fit:cover;object-position:36% 50%}
+.hl__play{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.hl__play[hidden]{display:none}
+.hl__play span{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:6px;background:#fff;color:#0a0a0a;font:500 14px/1 var(--body)}
+.hl__play:focus-visible{outline:3px solid #0a0a0a;outline-offset:-6px}
+
+/* Right: form */
+.hl__side{grid-area:1/2;border-inline:1px solid var(--line)}
+.hl__form{scroll-margin-top:var(--nav);height:var(--form-h);padding:22px 40px 0;background:#fff}
+.hl__form h3{font:500 18px/1.3 var(--display);letter-spacing:-.01em;text-align:center;color:#565656;margin-bottom:21px}
+.hl__form h3 b{font-weight:700;color:#0a0f14}
+.hl__fields{display:grid;gap:18px}
+.hl__phone{display:grid;grid-template-columns:83px 1fr;gap:14px}
+.hl__f{display:block;width:100%;height:48px;margin:0;border:1px solid var(--field);border-radius:6px;padding:0 15px;background:#fff;color:#0a0f14;font:400 14px/20px var(--body);appearance:none;-webkit-appearance:none;transition:border-color .2s}
+.hl__f::placeholder{color:var(--faint);opacity:1}
+.hl__f:hover{border-color:#cfd5db}
+.hl__f:focus{outline:2px solid #0a0a0a;outline-offset:-1px;border-color:#0a0a0a}
+select.hl__f{padding-right:42px;cursor:pointer;background:#fff url(assets/leadership/arrow-down.svg) no-repeat right 18px center}
+select.hl__f:invalid{color:var(--faint)}
+select.hl__f option{color:#0a0f14}
+.hl__cc{position:relative}
+.hl__cc img{position:absolute;left:19px;top:14px;pointer-events:none}
+.hl__cc select.hl__f{padding:0 28px 0 11px;font-size:13px;background-image:url(assets/leadership/arrow-down-sm.svg);background-position:right 14px center}
+.hl__cc:not(.is-other) select{color:transparent}
+.hl__cc.is-other img{display:none}
+.hl__submit{display:block;width:100%;height:48px;margin-top:19px;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;color:#fcfcfd;font:500 14px/1.5 var(--body);cursor:pointer;box-shadow:inset 0 3px 2px #636363;transition:background .2s}
+.hl__submit:hover{background:#26282a}
+.hl__submit:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
+.hl__urgent{margin-top:12px!important;text-align:center;font:500 14px/20px var(--display);color:#333e41}
+.hl__legal{margin-top:12px!important;text-align:center;font:400 12px/17px var(--body);color:var(--muted)}
+
+/* Pinned overview of the program: text and icons stay on the left, the points scroll on the right */
+.hl__over{border-top:1px solid var(--line)}
+.hl__pin{display:grid;grid-template-columns:625px minmax(0,1fr)}
+.hl__intro{display:flex;flex-direction:column;justify-content:center;padding:48px 56px}
+.hl__lead{margin-top:20px!important;font:500 72px/1.1 var(--display);letter-spacing:-.05em;color:var(--ink)}
+.hl__note{margin-top:20px!important;max-width:26em;font:400 18px/1.6 var(--body);color:#4b5561;text-wrap:pretty}
+.hl__icons{display:flex;gap:16px;margin-top:36px}
+.hl__own{display:none}
+.hl__icon,.hl__own{place-items:center;width:72px;height:72px;border-radius:8px;background:linear-gradient(94.46deg,#C8F086 3.62%,#82B82A 100.89%)}
+.hl__icon{display:grid}
+.hl__icon svg,.hl__own svg{width:36px;height:36px;fill:#2C440C}
+.hl__icon .cut,.hl__own .cut{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hl__points{position:relative;list-style:none;margin:0;padding:0 32px 0 48px}
+.hl__point{padding-bottom:52px}
+.hl__name{font:500 52px/1.15 var(--display);letter-spacing:-.045em;color:var(--ink)}
+.hl__desc{margin-top:14px!important;max-width:25em;font:400 17px/1.55 var(--body);color:#4b5561;text-wrap:pretty}
+.hl__desc b{font-weight:500;color:var(--ink)}
+
+/* JS adds .is-pinned on wide screens; without it the whole overview is simply visible */
+.hl__over.is-pinned{height:calc(var(--view)*2.66)}
+.is-pinned .hl__pin{position:sticky;top:var(--nav);height:var(--view)}
+.is-pinned .hl__stage{height:var(--view);overflow:hidden;border-left:1px solid var(--line);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent)}
+.is-pinned .hl__point{transform-origin:0 40%;transition:opacity .3s ease;will-change:transform,opacity}
+.is-pinned .hl__intro>p,.is-pinned .hl__lead{transition:opacity .25s ease-out,transform .25s ease-out}
+.is-pinned .hl__icon{opacity:0;transform:translateY(16px) scale(.5);transition:transform .6s cubic-bezier(.34,1.5,.64,1),opacity .35s ease}
+.is-pinned .hl__icon.is-in{opacity:1;transform:none}
+
+/* Short laptop screens: tighten the form */
+@media (min-width:1101px) and (max-height:700px){
+  .hl{--form-h:468px}
+  .hl__lead{font-size:60px}
+  .hl__intro{padding-block:20px}
+  .hl__form{padding-top:14px}
+  .hl__form h3{margin-bottom:12px}
+  .hl__fields{gap:10px}
+  .hl__f{height:42px}.hl__cc img{top:11px}
+  .hl__submit{height:44px;margin-top:12px}
+  .hl__urgent,.hl__legal{margin-top:8px!important}
+}
+
+/* Narrower than the design frame */
+@media (min-width:1101px) and (max-width:1201px){
+  .hl__grid{grid-template-columns:minmax(0,1fr) 474px}
+  .hl__media{margin-left:0;width:100%}
+  .hl__pin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hl__name{font-size:46px}
+  .hl__lead{font-size:64px}
+}
+
+/* Tablet and phone: one column, video, form, then the four points */
+@media (max-width:1100px){
+  .hl__frame{margin-inline:20px}
+  .hl__head{height:auto;padding:56px 20px 40px}
+  .hl__eyebrow{font-size:12px}
+  .hl__title{font-size:clamp(32px,6vw,48px);line-height:1.15;margin-top:10px!important}
+  .hl__grid{display:block}
+  .hl__media{margin:0;width:100%;aspect-ratio:481/560;max-height:640px}
+  .hl__side{border-inline:0}
+  .hl__form{height:auto;max-width:560px;margin:0 auto;padding:32px 20px 40px}
+  .hl__pin{display:block}
+  .hl__intro{padding:56px 20px 40px}
+  .hl__lead{margin-top:12px!important;font-size:clamp(34px,10.8vw,64px)}
+  .hl__note{font-size:16px}
+  .hl__icons{display:none}
+  .hl__own{display:grid;width:52px;height:52px;margin-bottom:18px}
+  .hl__own svg{width:28px;height:28px}
+  .hl__points{padding:0}
+  .hl__point{padding:36px 20px;border-top:1px solid var(--line)}
+  .hl__name{font-size:24px;letter-spacing:-.03em}
+  .hl__desc{margin-top:8px!important;font-size:16px}
+  .hl__f{font-size:16px} /* stops iOS zooming in on focus */
+}
+@media (prefers-reduced-motion:reduce){.hl *{transition:none!important}}
+
+/* ===== Where our learners work ===== */
+.wk{--edge:#e4e4e4;background:#fff;color:#111;border-bottom:1px solid rgba(153,166,180,.2);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wk *{box-sizing:border-box}
+.wk p,.wk h2{margin:0}
+.wk__frame{max-width:1202px;margin:0 auto;padding:72px 20px;border-inline:1px solid rgba(153,166,180,.2)}
+.wk__eyebrow{font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:#687382}
+.wk .wk__title{margin-top:6px;font:500 48px/1.25 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center;text-wrap:balance;color:#171717}
+/* The 1px gaps show the grey behind the white cells, which draws the lines at any number of columns */
+.wk__logos,.wk__stats{display:grid;gap:1px;max-width:1015px;margin:48px auto 0;padding:0;list-style:none;overflow:hidden;border:1px solid var(--edge);border-radius:9px;background:var(--edge)}
+.wk__logos{grid-template-columns:repeat(6,1fr)}
+.wk__logos li{position:relative;display:grid;place-items:center;height:95.4px;background:#fff}
+.wk__logos img{display:block;max-width:78%;height:auto;opacity:.8}
+.wk__logos .full{opacity:1}
+.wk__arrow{position:absolute;right:10px;top:10px;color:#999}
+.wk__stats{grid-template-columns:1fr 1fr 2fr;margin-top:50px}
+.wk__stats>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5.5px;height:150px;overflow:hidden;background:#fff;text-align:center}
+.wk__num{font-size:30px;font-weight:500;line-height:36px}
+.wk.is-counting .wk__num{font-variant-numeric:tabular-nums} /* equal-width digits keep it steady while counting */
+.wk__label{font-size:14px;line-height:17px;color:#555}
+.wk__line{position:relative;font-size:28px;line-height:36px}
+.wk__stats i{position:absolute;border:.4px solid #b2b2b2;border-radius:50%;background:rgba(236,236,236,.47);transform:translateY(-50%)}
+.wk__stats i:nth-of-type(1){right:-72px;top:calc(50% + 51px);width:176px;height:176px;opacity:.04}
+.wk__stats i:nth-of-type(2){right:-49px;top:calc(50% + 51px);width:130px;height:126px;opacity:.09}
+.wk__stats i:nth-of-type(3){right:-25px;top:calc(50% + 51px);width:82px;height:80px;opacity:.17}
+.wk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:1100px){.wk__frame{margin-inline:20px}}
+@media (max-width:900px){.wk__logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:767px){
+  .wk__frame{padding:56px 16px}
+  .wk__eyebrow{font-size:12px}
+  .wk .wk__title{margin-top:10px;font-size:clamp(30px,8.6vw,48px);line-height:1.15}
+  .wk__logos{margin-top:32px}
+  .wk__logos li{height:84px}
+  .wk__stats{grid-template-columns:1fr 1fr;margin-top:20px}
+  .wk__stats>div{height:120px}
+  .wk__stats>div:last-child{grid-column:1/-1}
+  .wk__line{font-size:24px;line-height:32px}
+}
+
+/* ===== People and roles: heading in the middle, then background, photos, role labels and colour follow the scroll ===== */
+.pp{--view:calc(100svh - var(--nav-h));position:relative;background:#fff;border-bottom:1px solid rgba(153,166,180,.2);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pp *{box-sizing:border-box}
+.pp__stage{position:relative;background:#fff;height:max(var(--view),620px);overflow:hidden}
+/* People + curriculum share one wrapper. JS adds .is-live: both hold still for --hold screens of scrolling
+   (people on top, curriculum waiting underneath), so the role pills can land exactly on the curriculum tabs */
+.pc{--view:calc(100svh - var(--nav-h));--hold:2.02;position:relative}
+.pc__at{display:block;scroll-margin-top:var(--nav-h)}
+.pc.is-live .pc__at{position:absolute;top:calc(var(--view)*var(--hold))}
+.pc.is-live:after{content:"";display:block;height:calc(var(--view)*var(--hold))}
+.is-live .pp{position:absolute;inset:0 0 auto;z-index:1;height:calc(var(--view)*(var(--hold) + 1));border:0;background:none;pointer-events:none}
+.is-live .cu{position:sticky;top:var(--nav-h)}
+.pp__fly{position:absolute;left:0;top:0;overflow:hidden;border:1px solid transparent;border-radius:999px;will-change:transform}
+.pp__fly span{position:absolute;left:50%;top:50%;line-height:1;white-space:nowrap}
+.is-live .pp__stage{position:sticky;top:var(--nav-h);height:var(--view)}
+.pp__frame{position:absolute;inset:0;max-width:1202px;margin:0 auto;border-inline:1px solid rgba(153,166,180,.2);pointer-events:none}
+/* Everything is placed in the 1440 x 860 coordinates of the design; JS sets --k to fit smaller screens */
+.pp__scene{position:absolute;left:50%;top:50%;width:1440px;height:860px;margin:-424px 0 0 -720px;transform-origin:50% 424px;transform:scale(var(--k,1))}
+.pp__scene>*,.pp__bg>*{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px)}
+.pp__scene>.pp__bg{inset:0}
+.pp__mark{display:none}
+.pp__cell{width:123.57px;height:123.57px;overflow:hidden;border:1.97px dashed rgba(0,0,0,.22);border-radius:22.24px}
+.pp__cell img{position:absolute;left:calc(50% + 15.07px);top:calc(50% + 25.75px);width:257.69px;max-width:none;transform:translate(-50%,-50%) rotate(20deg)}
+.pp__glow{border-radius:50%;width:207.7px;height:256.34px;background:#fbfbfb;filter:blur(22.6px);transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.pp__photo{width:123.57px;height:123.57px;border-radius:22.24px;object-fit:cover}
+.pp__scene>.pp__title{left:496px;top:359px;width:447px;margin:0;font:500 32.08px/1.3 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center;color:#000}
+.pp__title em{font-style:normal;padding-bottom:.12em;background:linear-gradient(199.35deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pp__tag{z-index:1}
+.pp__tag span{display:flex;align-items:center;height:41.24px;padding:0 13.5px;border-radius:30px;background:rgba(74,74,74,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff;font-size:16px;font-weight:500;line-height:1;white-space:nowrap}
+.pp__tag img{position:absolute;left:calc(var(--cx)*1px);top:calc(var(--cy)*1px);width:12.9px;height:12.9px;transform:translate(-50%,-50%) rotate(9.7deg)}
+.pp__tag.is-right img{transform:translate(-50%,-50%) rotate(170.3deg) scaleY(-1)}
+@media (max-width:900px){
+  /* heading on top, photos in a honeycomb around the logo. --k (scale) and --sy (top of the photos) are set by the script */
+  .pp__scene{top:var(--sy,240px);width:360px;height:300px;margin:0 0 0 -180px;transform-origin:50% 0}
+  .pp__scene>*{left:calc(var(--mx)*1px);top:calc(var(--my)*1px)}
+  .pp__scene>.pp__bg{inset:-50px -90px -120px;-webkit-mask:linear-gradient(transparent,#000 46px),radial-gradient(56% 62% at 50% 42%,#000 58%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 46px),radial-gradient(56% 62% at 50% 42%,#000 58%,transparent);mask-composite:intersect}
+  .pp__bg>*{left:calc(var(--mx)*1px + 90px);top:calc(var(--my)*1px + 50px)}
+  .pp__glow,.pp__cell:not(.on-phone){display:none}
+  .pp__cell{transform:scale(.7445);transform-origin:0 0}
+  .pp__photo{width:92px;height:92px;border-radius:18px}
+  .pp__cell.pp__mark{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border:0;transform:none}
+  .pp__cell.pp__mark img{position:static;width:66px;transform:none}
+  .pp__scene>.pp__title{left:50%;top:auto;bottom:calc(100% + 58px/var(--k,1));width:min(100vw - 32px,640px);font-size:32px;line-height:1.15;transform:translateX(-50%) scale(calc(1/var(--k,1)));transform-origin:50% 100%}
+  .pp__title{white-space:nowrap}.pp__title .on-m{display:inline}
+  .pp__tag{transform:translateX(-50%)}
+  /* divided by the scale, so the words are always 12px on screen */
+  .pp__tag span{height:calc(26px/var(--k,1));padding:0 calc(10px/var(--k,1));font-size:calc(12px/var(--k,1))}
+  .pp__tag img{left:calc(100% - 4px);top:-7px}
+  .pp__tag.is-right img{left:4px}
+}
+
+/* ===== Curriculum: role tabs + lesson accordion ===== */
+.cu{--ink:#14181b;--soft:#5d6770;--line:#e7e9e8;--chip:#e6eee8;--ok:#2f7d4f;--wide:max(20px,calc((100% - 1056px)/2));position:relative;z-index:0;min-height:calc(100svh - var(--nav-h));background:#fff;color:var(--ink);font:400 17px/1.5 "Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cu *{box-sizing:border-box;min-width:0}
+.cu button{font:inherit;color:inherit}
+.cu :focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
+.cu__top{max-width:1056px;margin:0 auto;padding:40px 20px 28px;text-align:center}
+.cu__eb,.cu__top h2,.cu h3,.cu h4,.cu .hd b,.cu .c b{font-family:Jones,system-ui,sans-serif;font-weight:500}
+.cu__eb{margin:0 0 10px;font-size:13px;letter-spacing:.08em;color:var(--soft)}
+.cu__top h2{margin:0 0 32px;font-size:clamp(28px,4vw,44px);line-height:1.1}
+.cu__row{position:relative}
+.cu__tabs{--fade:110px;--lf:#000;--rf:#000;position:relative;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:2px 30px 2px 2px;-webkit-mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px));mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px))}
+.cu__tabs.ls{--lf:transparent}.cu__tabs.rs{--rf:transparent}
+.cu__tabs::-webkit-scrollbar{display:none}
+.cu .cu__tab{flex:none;height:42px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer}
+.cu .cu__tab:focus-visible{outline-offset:-3px}
+.cu .cu__tab[aria-selected=true]{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+.cu__go{position:absolute;right:0;top:50%;display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;box-shadow:-8px 0 16px 6px #fff,0 1px 3px rgba(0,0,0,.08);cursor:pointer}
+.cu__go.is-prev{right:auto;left:0;box-shadow:8px 0 16px 6px #fff,0 1px 3px rgba(0,0,0,.08)}
+.cu__go svg{width:20px;height:20px}
+.cu__go[hidden],.cu .b2[hidden]{display:none}
+.cu__list{border-top:1px solid var(--line)}
+.cu .proj{border-bottom:1px solid var(--line);scroll-margin-top:var(--nav-h)}
+.cu .proj.open,.cu .open .hd{background:#fcfcfc}
+.cu h3{margin:0;font-size:16px}
+.cu .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:20px var(--wide);border:0;background:none;text-align:left;cursor:pointer}
+.cu .open h3{position:sticky;top:var(--nav-h);z-index:5}
+.cu .open .hd{border-bottom:1px solid var(--line)}
+.cu .hd small{display:block;margin-top:-4px;color:#687382;font:400 12px/20px "Wanted Sans",system-ui,sans-serif}
+.cu .hd b{display:block;color:#0e1524;font:400 16px/24px "Wanted Sans",system-ui,sans-serif}
+.cu .hd .hr2{flex:none;margin-left:auto;color:#687382;font-size:12px;line-height:16px}
+.cu .hd svg{flex:none;width:18px;height:18px;color:var(--soft);transition:transform .2s}
+.cu .open .hd svg{transform:rotate(180deg)}
+.cu__list{position:relative}
+.cu .is-short .proj:nth-child(n+5){display:none}
+.cu .is-short .proj:nth-child(4){border-color:transparent}
+.cu__list.is-short:after{content:"";position:absolute;z-index:6;inset:auto 0 0;height:80px;background:linear-gradient(rgba(255,255,255,.4),#fff);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);cursor:pointer}
+.cu__more{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 16px 48px}
+.cu .cu__all{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 20px;border:0;border-radius:6px;background:none;color:#000;font-size:16px;line-height:24px;cursor:pointer}
+.cu__all svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.333;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.cu__all[aria-expanded=true] svg{transform:rotate(180deg)}
+.cu__get{display:flex;align-items:center;justify-content:center;width:284px;max-width:100%;height:49px;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;box-shadow:inset 0 3px 2px #636363;color:#fcfcfd;font-size:16px;font-weight:500;line-height:24px;text-decoration:none;transition:background .2s}
+.cu__get:hover{background:#26282a}
+.cu .b2{padding:0 var(--wide) 28px}
+.cu .stk{padding-top:28px;background:#fcfcfc}
+.cu .top2{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:24px;align-items:start;margin-bottom:24px}
+.cu .ill{display:flex;align-items:center;justify-content:center;height:250px;overflow:hidden;border:1.3px solid #dce5de;border-radius:15.5px;background:#f5f9f6}
+.cu .ill svg{width:100%;max-width:360px;height:100%}
+.cu .ill img{display:block;width:100%;height:100%;object-fit:cover}
+.cu .o{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cu .f{fill:var(--chip);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.cu .g{fill:var(--ok);stroke:none}
+.cu .gl{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cu .t{fill:var(--soft);font-size:11px}
+.cu h4{margin:0 0 14px;font-size:14px;line-height:1.3}
+.cu h4.pt{margin:20px 0 12px}
+.cu h4.tc{margin:0;padding:0 0 2px}
+.cu .ds{margin:0 0 4px;color:var(--soft);font-size:16px}
+.cu .ds b{color:var(--ink);font-weight:400}
+.cu .pr{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0 0 20px;border-bottom:1px solid var(--line);list-style:none;color:var(--soft);font-size:14px}
+.cu .pr li:before{content:"✓";margin-right:8px;color:var(--ok)}
+.cu .btns{display:flex;flex-wrap:wrap;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cu .btns a{display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:0 24px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}
+.cu .btns a.dk{min-width:144px;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;color:#fcfcfd;box-shadow:inset 0 3px 2px #636363}
+.cu .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:12px}
+.cu .c{display:flex;gap:14px;padding:16px 18px;border:1px solid #dce5de;border-radius:10px;background:#fff}
+.cu .c i{flex:none;display:grid;place-items:center;height:30px;min-width:44px;padding:0 8px;border-radius:6px;background:#f3f3f3;color:var(--soft);font-size:14px;font-style:normal;white-space:nowrap}
+.cu .c>div{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.cu .c b{font-size:16px;line-height:1.3}
+.cu .c>div>span{margin:4px 0 10px;color:var(--soft);font-size:14px;line-height:1.55}
+.cu .c small{display:inline-flex;align-items:center;margin-top:auto;padding:2px 6px;border-radius:5px;background:#f3f3f3;color:#415c15;font-size:14px;line-height:17px}
+.cu .c em{margin-left:8px;padding-left:8px;border-left:1px solid #c9cfc4;font-style:normal}
+/* the open lesson's header and project info stay in view while its topics scroll, when the screen is tall enough */
+@media (min-width:701px) and (min-height:760px){
+  .cu .stk{position:sticky;top:calc(var(--nav-h) + var(--h2h,124px));z-index:4}
+  .cu .stk:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(#fcfcfc,rgba(252,252,252,0))}
+}
+@media (max-width:700px){
+  .cu{--wide:16px}
+  .cu__top{padding:28px 0 20px}
+  .cu__top h2{margin:0 16px 24px}
+  .cu__tabs{--fade:44px;gap:10px;padding-inline:16px}
+  .cu .cu__tab{height:38px;padding:0 16px;font-size:14px}
+  .cu .cu__go{display:none}
+  .cu .hd{gap:12px}
+  .cu .stk{padding-top:20px}
+  .cu .top2,.cu .g2{grid-template-columns:1fr}
+  .cu .ill{height:auto;aspect-ratio:16/9}
+  .cu .btns{flex-direction:column}
+}
+@media (prefers-reduced-motion:no-preference){
+.cu__tabs{scroll-behavior:smooth}
+.cu .ill svg *{transform-box:fill-box;transform-origin:center}
+.cu .b2:not([hidden]){animation:cu-fadeIn .35s}
+.cu .open.was-clicked .c{animation:cu-cardIn .4s var(--d,0s) backwards}
+.cu .btns a{transition:transform .15s}.cu .btns a:hover{transform:translateY(-1px)}.cu .btns a:active{transform:scale(.97)}
+@keyframes cu-fadeIn{from{opacity:0}}
+@keyframes cu-cardIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes cu-rise{0%,6%{opacity:0;transform:translateY(6px)}18%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes cu-pop{0%,8%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.15)}28%,86%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes cu-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes cu-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes cu-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes cu-bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes cu-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes cu-fade{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes cu-blink{0%,100%{opacity:.08}50%{opacity:.45}}
+@keyframes cu-flow{to{stroke-dashoffset:-10}}
+@keyframes cu-lock{0%,15%{transform:translateY(-5px)}30%,100%{transform:none}}
+@keyframes cu-draw{0%,35%{stroke-dashoffset:34}55%,100%{stroke-dashoffset:0}}
+.cu .a0 svg>:nth-child(3){animation:cu-rise 5s infinite backwards}
+.cu .a0 svg>:nth-child(4){animation:cu-rise 5s .5s infinite backwards}
+.cu .a0 svg>:nth-child(5){animation:cu-rise 5s 1s infinite backwards}
+.cu .a0 svg>:nth-child(n+6){animation:cu-pop 5s 1.6s infinite backwards}
+.cu .a1 svg>:nth-child(3),.cu .a1 svg>:nth-child(7),.cu .a1 svg>:nth-child(13){animation:cu-nudge 1.6s ease-in-out infinite}
+.cu .a1 svg>:nth-child(4){animation:cu-rise 5s infinite backwards}
+.cu .a1 svg>:nth-child(5){animation:cu-rise 5s .3s infinite backwards}
+.cu .a1 svg>:nth-child(6){animation:cu-rise 5s .6s infinite backwards}
+.cu .a1 svg>:nth-child(8),.cu .a1 svg>:nth-child(11){animation:cu-pulse 2.4s ease-in-out infinite}
+.cu .a1 svg>:nth-child(9),.cu .a1 svg>:nth-child(12){animation:cu-pulse 2.4s -1.2s ease-in-out infinite}
+.cu .a1 svg>:nth-child(10){animation:cu-pulse 1.6s ease-in-out infinite}
+.cu .a1 svg>:nth-child(n+14){animation:cu-pop 5s 1.4s infinite backwards}
+.cu .a2 svg>:nth-child(1),.cu .a2 svg>:nth-child(11){animation:cu-breathe 2s ease-in-out infinite}
+.cu .a2 svg>:nth-child(n+3):nth-child(-n+9){animation:cu-bar 1.1s ease-in-out infinite}
+.cu .a2 svg>:nth-child(even){animation-delay:-.4s}
+.cu .a2 svg>:nth-child(3n){animation-delay:-.7s}
+.cu .a2 svg>:nth-child(10){animation:cu-nudge 1.6s ease-in-out infinite}
+.cu .a2 svg>:nth-child(12){animation:cu-fade 1.6s ease-in-out infinite}
+.cu .a3 svg>:nth-child(2){animation:cu-blink 2.4s infinite}
+.cu .a3 svg>:nth-child(3){animation:cu-blink 2.4s 1.2s infinite}
+.cu .a3 svg>:nth-child(7),.cu .a3 svg>:nth-child(8){animation:cu-rise 5s .8s infinite backwards}
+.cu .a3 svg>:nth-child(9),.cu .a3 svg>:nth-child(10){animation:cu-pop 5s 1.6s infinite backwards}
+.cu .a4 svg>:nth-child(2){animation:cu-flow 1s linear infinite}
+.cu .a4 svg>:nth-child(3){animation:cu-breathe 2s ease-in-out infinite}
+.cu .a4 svg>:nth-child(n+4):nth-child(-n+6){animation:cu-bob 2.2s ease-in-out infinite}
+.cu .a4 svg>:nth-child(5){animation-delay:-.7s}
+.cu .a4 svg>:nth-child(6){animation-delay:-1.4s}
+.cu .a5 svg>:nth-child(n+4):nth-child(-n+6){animation:cu-fade 1.6s ease-in-out infinite}
+.cu .a5 svg>:nth-child(5){animation-delay:-.5s}
+.cu .a5 svg>:nth-child(6){animation-delay:-1s}
+.cu .a5 svg>:nth-child(7),.cu .a5 svg>:nth-child(11){animation:cu-nudge 1.6s ease-in-out infinite}
+.cu .a5 svg>:nth-child(8){animation:cu-breathe 3s ease-in-out infinite}
+.cu .a5 svg>:nth-child(10){animation:cu-lock 4s ease-out infinite}
+.cu .a5 svg>:nth-child(14){stroke-dasharray:34;animation:cu-draw 4s ease-out infinite}
+}
+
+/* ===== Career path: pick a role, lines flow to the AI skills, then to the roles to target ===== */
+.cp{border-bottom:1px solid rgba(153,166,180,.2);background:#fff;color:#000;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cp *{box-sizing:border-box}
+.cp ul,.cp p,.cp h2,.cp h3{margin:0;padding:0;list-style:none}
+.cp__frame{max-width:1202px;margin:0 auto;padding:72px 20px 61px;border-inline:1px solid rgba(153,166,180,.2)}
+.cp__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.cp h2{margin-top:10px;color:#171717;font:500 48px/1 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.cp h2 em{padding-bottom:.12em;background:linear-gradient(182.7deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.cp__map{display:grid;grid-template-columns:minmax(0,330fr) 66px minmax(0,309fr) 68px minmax(0,309fr);align-items:center;max-width:1082px;margin:91px auto 0}
+.cp__col{position:relative}
+.cp h3{position:absolute;inset:auto 0 100%;margin-bottom:14px;font:500 14px/1.2 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.cp__list{display:grid;gap:32px}
+.cp__list li,.cp__pick{height:60px;border:1px solid #eaecef;border-radius:5px;background:#fafafa}
+.cp__list li{display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:16px;font-weight:500;line-height:1.2;text-align:center}
+.cp__pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0 20px 0 22px;color:#000;font:500 18px/1 Jones,system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.cp__pick:hover,.cp__pick[aria-expanded=true]{border-color:#b9d98a;background:#fff}
+.cp__pick img{flex:none;transition:transform .25s}
+.cp__pick[aria-expanded=true] img{transform:rotate(180deg)}
+.cp__pick:focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
+.cp__menu{position:absolute;z-index:3;inset:calc(100% + 6px) 0 auto;scroll-margin:16px;border:1px solid #eaecef;border-radius:8px;background:#fff;box-shadow:0 14px 34px rgba(20,24,27,.12)}
+.cp .cp__menu{padding:5px}
+.cp__menu[hidden]{display:none}
+.cp__menu li{display:flex;align-items:center;height:38px;padding:0 16px;border-radius:5px;font-size:15px;font-weight:500;cursor:pointer}
+.cp__menu li:hover,.cp__menu li:focus{outline:0;background:#f3f8ea}
+.cp__menu li[aria-selected=true]{color:#4c6f17}
+.cp__menu li[aria-selected=true]:after{content:"✓";margin-left:auto}
+.cp__link{display:block;width:100%;height:278px;overflow:visible;fill:none}
+.cp__link.is-right{transform:scaleX(-1)} /* same drawing mirrored; its dots run the other way, towards the target roles */
+.cp__link .dots{stroke:url(#cp-green);stroke-dasharray:6 5}
+.cp__link .cover{stroke:#fff;stroke-width:8;stroke-dasharray:1 1}
+.cp__link .spark{stroke:#91d52c;stroke-width:2;stroke-linecap:round;stroke-dasharray:14 200;stroke-dashoffset:15;opacity:0}
+.cp__down{display:none}
+@media (max-width:1100px){.cp h2{font-size:clamp(30px,4.6vw,48px)}.cp__list li{font-size:15px}.cp__pick{padding:0 14px 0 16px;font-size:17px}}
+@media (max-width:900px){
+  .cp__frame{padding:56px 16px}
+  .cp h2{line-height:1.12}
+  .cp__map{display:block;max-width:560px;margin-top:32px}
+  .cp h3{position:static;display:flex;align-items:center;justify-content:center;width:max-content;height:32px;margin:0 auto 14px;padding:0 16px;border:1px solid #c6ea86;border-radius:999px;background:#edfad7;color:#415c15;font-size:14px;line-height:1;letter-spacing:-.02em}
+  .cp__list{grid-template-columns:1fr 1fr;gap:10px}
+  .cp__list li{height:auto;min-height:60px;padding:8px}
+  .cp__list li:nth-child(5){grid-column:1/-1}
+  .cp__link{display:none}
+  .cp__down{display:block;width:10px;height:44px;margin:10px auto 0;overflow:visible;fill:none}
+  .cp__down .dots{stroke:#8fb653;stroke-dasharray:6 5}
+  .cp__down .cover{stroke:#fff;stroke-width:8;stroke-dasharray:1 1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cp .dots{animation:cp-flow .8s linear infinite}
+  .cp .is-right .dots{animation-direction:reverse}
+  .cp.is-wait .cover{stroke-dashoffset:1}
+  .cp.is-wait .cp__list span,.cp.is-out .cp__list span,.cp.is-out .cp__link,.cp.is-out .cp__down{opacity:0}
+  .cp__list span,.cp__link,.cp__down{transition:opacity .18s}
+  .cp.is-play .cover{animation:cp-draw .65s .05s ease-in-out both}
+  .cp.is-play .is-right .cover,.cp.is-play .is-second .cover{animation:cp-draw-back .65s 1.05s ease-in-out both}
+  .cp.is-play .is-second .cover{animation-name:cp-draw}
+  .cp.is-play .spark{animation:cp-spark .8s .05s ease-in-out both}
+  .cp.is-play .is-right .spark{animation:cp-spark-back .8s 1.05s ease-in-out both}
+  .cp.is-play .cp__list li{animation:cp-lit 1.1s calc(var(--t) + var(--i)*.08s) ease-out both}
+  .cp.is-play .cp__list span{animation:cp-text .45s calc(var(--t) + var(--i)*.08s) ease-out both}
+  .cp__skills{--t:.55s}.cp__goals{--t:1.6s}
+  .cp__list li{--i:0}
+  .cp__list li:nth-child(2){--i:1}.cp__list li:nth-child(3){--i:2}.cp__list li:nth-child(4){--i:3}.cp__list li:nth-child(5){--i:4}
+}
+@keyframes cp-flow{to{stroke-dashoffset:-11}}
+@keyframes cp-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cp-draw-back{from{stroke-dashoffset:-1}to{stroke-dashoffset:0}}
+@keyframes cp-spark{0%{stroke-dashoffset:15;opacity:0}5%,85%{opacity:1}100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes cp-spark-back{0%{stroke-dashoffset:-100;opacity:0}5%,85%{opacity:1}100%{stroke-dashoffset:15;opacity:0}}
+@keyframes cp-lit{25%{border-color:#a9d25f;background:#f4fbe7}}
+@keyframes cp-text{from{opacity:0;transform:translateY(8px)}}
+
+/* ===== Program highlights: guide lines settle, top box grows, line draws down, cards pop out of dots, labels snap in ===== */
+.ph{overflow:hidden;border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ph *{box-sizing:border-box}
+.ph p,.ph h2,.ph h3,.ph ul{margin:0;padding:0;list-style:none}
+.ph__frame{max-width:1202px;margin:0 auto;padding:72px 20px 137px;border-inline:1px solid rgba(153,166,180,.2)}
+.ph__eb{color:#687382;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.ph h2{margin-top:9px;color:#171717;font:500 48px/1 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.ph h2 em{padding-bottom:.12em;background:linear-gradient(184.7deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.ph__map{position:relative;max-width:1008px;margin:55px auto 0;padding:9px 0 13px}
+.ph__h,.ph__v{position:absolute;pointer-events:none}
+.ph__h{left:0;right:0;top:calc(var(--y)*1px);height:1px;background:repeating-linear-gradient(90deg,rgba(210,211,208,.45) 0 4px,transparent 4px 7px)}
+.ph__v{top:0;bottom:0;left:calc(var(--x)*100%/1008);width:1px;background:repeating-linear-gradient(rgba(210,211,208,.45) 0 4px,transparent 4px 7px)}
+.ph__top{position:relative;display:flex;align-items:center;justify-content:center;width:280px;max-width:100%;height:71px;margin:0 auto;background:linear-gradient(#daf5ae,#a3e635)}
+.ph__top h3{color:#000;font:500 16px/17px Jones,system-ui,sans-serif}
+.ph__stem{display:block;width:1px;height:46px;margin:0 auto;background:linear-gradient(rgba(65,92,21,.8),rgba(96,97,77,0))}
+.ph .ph__grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,279fr));gap:43px 6%;margin:0 2.8%}
+.ph__card,.ph__name{position:relative;display:flex;align-items:center;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.ph__card:before,.ph__name:before{content:"";position:absolute;inset:1px;clip-path:polygon(calc(var(--c) - .59px) 0,calc(100% - calc(var(--c) - .59px)) 0,100% calc(var(--c) - .59px),100% calc(100% - calc(var(--c) - .59px)),calc(100% - calc(var(--c) - .59px)) 100%,calc(var(--c) - .59px) 100%,0 calc(100% - calc(var(--c) - .59px)),0 calc(var(--c) - .59px))}
+.ph__card{--c:6px;gap:10px;height:113px;padding:0 16px 0 19px;background:#d9dad7}
+.ph__card:before{background:#fefefe}
+.ph__tile{position:relative;flex:none;width:64px;height:64px;overflow:hidden;border-radius:13.2px;background:#fff;box-shadow:inset 0 0 0 1.77px #edeff0}
+.ph__tile img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ph .ph__tile .full{width:64px;height:64px}
+.ph__card p{position:relative;max-width:150px;color:#707376;font-size:14px;line-height:17px}
+.ph .ph__name{--c:7px;gap:12px;height:50px;margin-top:7px;padding:0 16px;background:#82b82a;color:#000;font-size:16px;font-weight:500;line-height:17px}
+.ph__name:before{background:#fff}
+.ph .ph__name.is-full{background:linear-gradient(114deg,#c8f086,#82b82a)}
+.ph__name.is-full:before{display:none}
+.ph__name>*{position:relative}
+.ph__star{flex:none;width:15px;height:15px}
+.ph__star img{display:block;width:15px;height:15px}
+.ph__star i{position:absolute;left:11px;top:-5px;width:6px;height:6px;background:center/contain no-repeat url(assets/highlights/star-light.svg);opacity:0}
+.ph__star i+i{left:17px;top:-1px;width:4px;height:4px}
+.is-full .ph__star i{background-image:url(assets/highlights/star-dark.svg)}
+@media (max-width:1000px){
+  .ph h2{font-size:clamp(32px,5vw,48px)}
+  .ph__frame{padding:56px 16px 72px}
+  .ph__map{max-width:640px;margin-top:36px}
+  .ph__h,.ph__v{display:none}
+  .ph__v:nth-of-type(1),.ph__v:nth-of-type(6){display:block}
+  .ph__v:nth-of-type(1){left:0}
+  .ph__v:nth-of-type(6){left:calc(100% - 1px)}
+  .ph .ph__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin:0}
+}
+@media (max-width:600px){.ph__eb{font-size:14px}.ph__map{max-width:360px}.ph .ph__grid{grid-template-columns:1fr}.ph__card p{max-width:190px}}
+@media (prefers-reduced-motion:no-preference){
+  .ph.is-ready [data-a]:not(.is-in),.ph.is-ready [data-a]:not(.is-in) .in{opacity:0}
+  .ph.is-ready .is-in[data-a=v]{animation:ph-v 1.3s cubic-bezier(.2,1.12,.35,1) both}
+  .ph.is-ready .is-in[data-a=h]{animation:ph-h 1.3s cubic-bezier(.2,1.12,.35,1) both}
+  .ph.is-ready .is-in[data-a=box]{animation:ph-box .7s calc(var(--d) + .1s) cubic-bezier(.3,1.35,.5,1) both}
+  .ph.is-ready .is-in[data-a=stem]{transform-origin:top;animation:ph-stem .5s calc(var(--d) + .7s) ease-out both}
+  .ph.is-ready .is-in[data-a=card]{animation:ph-card .7s var(--d) cubic-bezier(.3,1.3,.5,1) both}
+  .ph.is-ready .is-in[data-a=name]{animation:ph-name .6s calc(var(--d) + .65s) cubic-bezier(.3,1.3,.5,1) both}
+  .ph.is-ready .is-in .in{animation:ph-in .4s calc(var(--d) + var(--e,.35s)) ease-out both}
+  .ph.is-ready .is-in .ph__star.in{animation:ph-star .7s calc(var(--d) + .95s) cubic-bezier(.3,1.7,.5,1) both}
+  .ph.is-ready .is-in .ph__star i{animation:ph-spark .8s calc(var(--d) + 1.2s) ease-out 2 both}
+  .ph.is-ready .is-in .ph__star i+i{animation-delay:calc(var(--d) + 1.35s)}
+  .ph [data-a]{--d:0s}
+}
+@keyframes ph-v{from{opacity:0;transform:translateX(calc((var(--x) - 504)*.45px))}}
+@keyframes ph-h{from{opacity:0;transform:translateY(calc((var(--y) - 150)*.4px))}}
+@keyframes ph-box{0%{opacity:0;transform:scale(.35,.3)}30%{opacity:1}}
+@keyframes ph-stem{0%{opacity:0;transform:scaleY(0)}20%{opacity:1}}
+@keyframes ph-card{0%{opacity:0;transform:scale(.02)}15%{opacity:1}}
+@keyframes ph-name{0%{opacity:0;transform:translateY(-16px) scale(1.07,.9)}40%{opacity:1}}
+@keyframes ph-in{from{opacity:0;transform:translateY(5px)}}
+@keyframes ph-star{0%{opacity:0;transform:scale(0) rotate(-120deg)}30%{opacity:1}}
+@keyframes ph-spark{0%{opacity:0;transform:translateY(5px) scale(.2)}35%{opacity:1}100%{opacity:0;transform:translate(3px,-7px) scale(1)}}
+
+/* ===== AI course bundle: sideways row of course cards with a progress bar ===== */
+.bn{border-bottom:1px solid #f2f4f4;background:#fff;color:#141415;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bn *{box-sizing:border-box}
+.bn p,.bn h2,.bn h3,.bn ul{margin:0;padding:0;list-style:none}
+.bn__frame{max-width:1202px;margin:0 auto;padding:72px 0 68px;border-inline:1px solid rgba(153,166,180,.2);text-align:center}
+.bn__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
+.bn h2{margin:10px 20px 0;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em}
+.bn .bn__row{--side:73px;display:flex;gap:34px;margin-top:67px;padding:0 var(--side);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--side);scrollbar-width:none;text-align:left;cursor:grab;overscroll-behavior-x:contain}
+.bn__row::-webkit-scrollbar{display:none}
+.bn__row.is-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.bn__row:focus-visible{outline:3px solid #2b6fd6;outline-offset:4px}
+.bn__card{position:relative;flex:none;width:284px;overflow:hidden;border:1px solid #ebeced;border-radius:10px;background:#fff;scroll-snap-align:start}
+.bn__pic{position:relative;height:156px;overflow:hidden}
+.bn__pic img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bn__tag{position:absolute;left:8px;bottom:16px;display:flex;align-items:center;gap:4px;height:26px;padding:0 12px 0 8px;border-radius:6px;background:#fff;font-size:12px;font-weight:500}
+.bn .bn__tag img{width:12px;height:12px}
+.bn__body{padding:13px 12px 0}
+.bn h3{min-height:52px;font-size:18px;font-weight:600;line-height:26.1px}
+.bn__meta{margin-top:8px!important;color:#505962;font-size:14px;line-height:17px;white-space:nowrap}
+.bn__facts{display:flex;gap:14px;margin-top:15px}
+.bn__facts span{display:flex;align-items:center;gap:6px;height:35px;padding:0 10px;border-radius:6px;background:#f7f8f9;font-size:14px;font-weight:500;white-space:nowrap}
+.bn__facts span+span{padding-right:15px}
+.bn__facts img{width:14px;height:14px;object-fit:contain}
+.bn .bn__price{height:49px;margin-top:17px;padding:8px 5px 0;border-top:1px solid #e1e1e1;font-size:23.8px;font-weight:600;line-height:34px}
+.bn__card:after{content:"";position:absolute;z-index:0;inset:auto 0 0;height:36px;background:linear-gradient(#fff,#f5ffee)}
+.bn__price span{position:relative;z-index:1}
+.bn__bar{position:relative;width:244px;margin:42px auto 20px;padding:12px 0;cursor:pointer;touch-action:none}
+.bn__bar i{display:block;height:4px;overflow:hidden;border-radius:30px;background:#e1e3e4}
+.bn__bar b{display:block;width:55px;height:4px;border-radius:30px;background:#a3e635}
+.bn__get{display:inline-flex;align-items:center;justify-content:center;width:295px;max-width:calc(100% - 32px);height:51px;border:1.56px solid #313335;border-radius:6.2px;background:#0a0a0a;box-shadow:inset 0 3.1px 2px #636363;color:#fcfcfd;font-size:16.6px;font-weight:500;text-decoration:none;transition:background .2s}
+.bn__get:hover{background:#262829}
+.bn__get:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
+@media (max-width:1100px){.bn h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}.bn .bn__row{--side:32px;gap:24px;margin-top:44px}}
+@media (max-width:600px){.bn__frame{padding:56px 0}.bn h2{margin-inline:16px}.bn .bn__row{--side:16px;gap:14px;margin-top:32px}.bn__bar{margin-top:20px}}
+
+/* ===== Dual certification ===== */
+.ct{scroll-margin-top:var(--nav-h);border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ct p,.ct h2,.ct ul{margin:0;padding:0;list-style:none}
+.ct__frame{max-width:1202px;margin:0 auto;padding:72px 0 70px;border-inline:1px solid rgba(153,166,180,.2)}
+.ct .ct__eyebrow{color:#687382;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.ct h2{margin-top:9px;padding:0 16px;color:#171717;font:500 48px/1 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.ct .ct__pair{display:grid;grid-template-columns:1fr 1fr;margin-top:41px;border-block:1px solid rgba(153,166,180,.2)}
+.ct .ct__item{padding:99px 40px 33px 90px}
+.ct .ct__item + .ct__item{padding-left:85px;border-left:1px solid rgba(153,166,180,.2)}
+.ct__item p{max-width:330px;color:#687382;font-size:16px;line-height:1.5}
+.ct__pic{max-width:417px;margin-top:24px}
+.ct__pic img{display:block;width:100%;height:auto}
+/* this picture carries its own shadow, so it is a little larger than the certificate */
+.ct__pic.has-shadow img{width:105.04%;max-width:none;margin:-1.9% 0 -3.1% -2.5%}
+@media (max-width:1100px){
+  .ct h2{font-size:clamp(30px,4.6vw,48px)}
+  .ct .ct__item,.ct .ct__item + .ct__item{padding:56px 32px}
+}
+@media (max-width:767px){
+  .ct__frame{padding:56px 0}
+  .ct .ct__pair{grid-template-columns:1fr;margin-top:32px}
+  .ct .ct__item,.ct .ct__item + .ct__item{padding:36px 16px 40px}
+  .ct .ct__item + .ct__item{border-left:0;border-top:1px solid rgba(153,166,180,.2)}
+  .ct__item p,.ct__pic{margin-inline:auto}
+  .ct__item p{max-width:417px}
+}
+
+/* ===== Mentors ===== */
+.mt{border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mt *{box-sizing:border-box}
+.mt p,.mt h2,.mt h3,.mt ul{margin:0;padding:0;list-style:none}
+.mt__frame{max-width:1202px;margin:0 auto;padding:74px 0 62px;border-inline:1px solid rgba(153,166,180,.2)}
+.mt__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.mt h2{margin:13px 16px 0;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.mt .mt__row{display:flex;gap:39px;max-width:1053px;margin:52px auto 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.mt__row::-webkit-scrollbar{display:none}
+.mt__row.is-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.mt__row:focus-visible{outline:3px solid #2b6fd6;outline-offset:4px}
+.mt__card{position:relative;isolation:isolate;flex:none;width:325px;height:324px;overflow:hidden;border-radius:29px 29px 0 0;background:#f2f2f2 url(assets/mentors/card-bg.webp) 50% 100%/cover;scroll-snap-align:start}
+.mt__card img{pointer-events:none}
+.mt__face{position:absolute;left:50%;top:86px;width:var(--w);height:auto;transform:translateX(-50%)}
+.mt__glow{position:absolute;left:50%;top:-72px;width:482px;height:482px;max-width:none;transform:translateX(-50%);mix-blend-mode:plus-lighter;opacity:.45}
+.mt h3{position:absolute;left:22px;top:33px;color:#212e0b;font:500 18px/1.4 Jones,"Wanted Sans",system-ui,sans-serif;text-transform:uppercase}
+.mt .mt__job{position:absolute;left:22px;top:57px;color:#666;font-size:14px;line-height:1.5}
+.mt__firm{position:absolute;left:50%;top:264px;display:flex;align-items:center;justify-content:center;gap:4px;width:126px;height:46px;transform:translateX(-50%);border-radius:7.5px;background:rgba(98,98,98,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 1px 1px .6px -.6px #fff,inset -1px -1px .6px -.6px #fff,inset 0 0 3.7px rgba(255,255,255,.5),inset 0 0 13px rgba(242,242,242,.45)}
+.mt__firm img{display:block;height:auto}
+.mt__bar{position:relative;width:244px;margin:40px auto 0;padding:12px 0;cursor:pointer;touch-action:none}
+.mt__bar i{display:block;height:4px;overflow:hidden;border-radius:30px;background:#e1e3e4}
+.mt__bar b{display:block;width:55px;height:4px;border-radius:30px;background:#a3e635}
+@media (max-width:1100px){.mt h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}.mt .mt__row{max-width:none;gap:24px;margin-top:44px;padding:0 32px;scroll-padding:0 32px}}
+@media (max-width:600px){.mt__frame{padding:56px 0 44px}.mt .mt__row{gap:14px;margin-top:32px;padding:0 16px;scroll-padding:0 16px}.mt__card{width:min(325px,calc(100vw - 48px))}.mt__bar{margin-top:20px}}
+
+/* ===== HCL building ===== */
+.hb{overflow:hidden;border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.hb p,.hb h2{margin:0}
+.hb__frame{box-sizing:border-box;max-width:1202px;margin:0 auto;padding:76px 28px 86px;border-inline:1px solid rgba(153,166,180,.2)}
+.hb__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
+.hb h2{margin-top:13px;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em}
+.hb__pic{display:block;width:100%;height:auto;margin-top:35px}
+@media (max-width:1100px){.hb h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}}
+@media (max-width:600px){.hb__frame{padding:56px 16px}.hb__pic{margin-top:28px}}
+
+/* ===== Pricing ===== */
+.fe{scroll-margin-top:var(--nav-h);border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.fe *{box-sizing:border-box}
+.fe p,.fe h2,.fe ul{margin:0;padding:0;list-style:none}
+.fe__frame{max-width:1202px;margin:0 auto;padding:74px 50px 80px;border-inline:1px solid rgba(153,166,180,.2)}
+.fe__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.fe h2{margin-top:13px;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.fe__card{position:relative;isolation:isolate;display:grid;grid-template-columns:365px minmax(0,1fr);min-height:311px;margin-top:56px;overflow:hidden;border:1px solid #e0e4e9;background:#fff}
+.fe__glow{position:absolute;z-index:-1;right:-1px;bottom:-1px;width:1100px;height:308px;overflow:hidden;transform:scaleX(-1);pointer-events:none}
+.fe__glow span{position:absolute;left:-524.4px;top:464.6px;width:1479.9px;height:458.4px;transform:rotate(33.24deg)}
+.fe__glow img{position:absolute;left:-12.65%;top:-40.85%;width:125.3%;height:181.7%;max-width:none}
+.fe__fee{padding:50px 43px 48px 48px;border-right:1px solid #eceff2}
+.fe .fe__label{color:rgba(38,61,81,.8);font-size:19.8px;font-weight:500;line-height:29.6px}
+.fe .fe__now{width:max-content;margin-top:7.4px;background:linear-gradient(180.4deg,#a3e635 -8.4%,#628a20 53.8%,#415c15 128.6%);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:44.5px;font-weight:700;line-height:49.4px;letter-spacing:-.6px}
+.fe .fe__was{display:flex;flex-wrap:wrap;gap:0 7px;margin-top:4.5px;color:#000;font-size:15px;font-weight:500;line-height:24px}
+.fe__was s{color:#6b6b6b;font-weight:400}
+.fe__go{display:flex;align-items:center;justify-content:center;height:48px;margin-top:43px;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;box-shadow:inset 0 3px 2px #636363;color:#fcfcfd;font-size:16px;font-weight:500;text-decoration:none;transition:background .2s}
+.fe__go:hover{background:#262829}
+.fe__go:focus-visible,.fe__call a:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
+.fe__get{padding:44px 40px 24px 42px}
+.fe .fe__list{display:grid;grid-template-columns:333px 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:16px 0}
+.fe__list li{display:flex;align-items:center;gap:6px;color:#000;font-size:16px;font-weight:500;line-height:24px}
+.fe__list img{flex:none;width:28px;height:28px;padding:8px 6px 5px 7px;opacity:.62}
+.fe__call{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;width:473px;max-width:100%;min-height:54px;margin:28px 0 0 5px;padding:6px 23px 6px 18px;border:1px solid #eaf1f5;border-left:4px solid #daf5ae;background:#fff;color:#000;font-size:14px;line-height:24px}
+.fe__call a{display:flex;align-items:center;gap:10px;color:#333e41;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.fe__call a:hover{text-decoration:underline}
+@media (max-width:1199px){.fe__call{flex-wrap:wrap}.fe__frame{padding-inline:32px}.fe__card{grid-template-columns:330px minmax(0,1fr)}.fe__fee{padding-inline:32px}.fe__get{padding-inline:28px}.fe .fe__list{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:12px}.fe h2{font-size:clamp(30px,4.6vw,48px)}}
+@media (max-width:767px){.fe__frame{padding:56px 16px}.fe__card{grid-template-columns:minmax(0,1fr);margin-top:32px}.fe__fee{padding:32px 20px;border-right:0;border-bottom:1px solid #eceff2}.fe__go{margin-top:28px}.fe__get{padding:28px 20px}.fe__list li{align-items:flex-start}.fe__list img{margin-top:-2px}.fe__call{margin-left:0;flex-wrap:wrap;padding:12px 16px}}
+
+/* ===== FAQ ===== */
+.qa{scroll-margin-top:var(--nav-h);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.qa *{box-sizing:border-box}
+.qa p,.qa h2{margin:0}
+.qa__frame{max-width:1202px;margin:0 auto;padding:73px 0 97px;border-inline:1px solid rgba(153,166,180,.2)}
+.qa__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.qa h2{margin:13px 16px 0;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.qa__tabs{display:flex;justify-content:center;gap:24px;margin-top:40px}
+.qa__tabs button{flex:none;width:160px;height:50px;padding:0;border:1.5px solid #edfad7;border-radius:50px;background:#fff;color:#0a0f14;font:500 18px/1.4 Jones,"Wanted Sans",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.qa__tabs button:hover{border-color:#a3e635}
+.qa__tabs [aria-selected=true]{border-color:#0a0f14;background:#0a0f14;color:#fff}
+.qa button:focus-visible,.gb a:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
+.qa__list{margin-top:50px;border-top:1px solid #dcdfe2}
+.qa__list details{border-bottom:1px solid #dcdfe2}
+.qa__list summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:111px;padding:20px 42px 20px 50px;scroll-margin-block:var(--nav-h) 100px;color:#0e1524;font-size:16px;font-weight:500;line-height:24px;list-style:none;cursor:pointer}
+.qa__list summary::-webkit-details-marker{display:none}
+.qa__list summary:focus-visible{outline:3px solid #2b6fd6;outline-offset:-4px}
+.qa__list summary img{flex:none;width:16px;height:16px;transition:transform .25s}
+.qa__list [open] summary img{transform:rotate(180deg)}
+.qa__list details p{max-width:820px;margin:-22px 0 0;padding:0 42px 36px 50px;color:#56616d;font-size:16px;line-height:26px}
+.qa__list details a{color:#415c15;font-weight:500;text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.qa__list [open] p{animation:qa-in .3s ease-out}@keyframes qa-in{from{opacity:0;transform:translateY(-6px)}}}
+@media (max-width:1100px){.qa h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}.qa__list summary{padding-inline:32px}.qa__list details p{padding-inline:32px}}
+@media (max-width:767px){.qa__frame{padding:56px 0 120px}.qa__tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 16px 0}.qa__tabs button{width:auto;height:46px;font-size:16px}.qa__list{margin-top:32px}.qa__list summary{min-height:76px;padding:16px;gap:16px}.qa__list details p{margin-top:-4px;padding:0 16px 24px}}
+
+/* ===== Floating apply bar: appears from the career path section onwards ===== */
+.gb{position:fixed;z-index:90;inset:auto 0 0;visibility:hidden;border-top:1px solid rgba(199,199,199,.2);background:rgba(0,0,0,.61);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transform:translateY(100%);transition:transform .35s ease,visibility 0s .35s}
+.gb.is-on{visibility:visible;transform:none;transition-delay:0s}
+.gb *{box-sizing:border-box}
+.gb__in{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1200px;height:79px;margin:0 auto}
+.gb p{margin:0;color:#fff;font:500 24px/1.1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.gb__go{display:flex;flex:none;gap:16px}
+.gb a{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:6px;font-size:14px;line-height:1.5;text-decoration:none;white-space:nowrap;transition:background .2s,filter .2s}
+.gb__a{width:190px;background:linear-gradient(190.48deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%);color:#000}
+.gb__a:hover{filter:brightness(1.05)}
+.gb__b{width:181px;border:1.5px solid #313335;background:#0a0a0a;box-shadow:inset 0 3px 2px #636363;color:#fcfcfd;font-weight:500}
+.gb .gb__b{font-size:16px}
+.gb__b:hover{background:#262829}
+@media (max-width:1240px){.gb__in{padding:0 20px}}
+@media (max-width:900px){.gb p{display:none}.gb__in{height:68px;padding:0 16px}.gb__go{flex:1;gap:10px}.gb a{flex:1;width:auto}.gb .gb__b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.gb{transition:none}}
+.on-m,.on-p{display:none}
+/* ===== Phones: every section heading is 32px, every eyebrow 12px ===== */
+@media (max-width:767px){
+  /* left aligned, two lines, or one line where the whole heading fits. --w = width of the longest line in em: 32px, or smaller only if that line would not fit */
+  .hr h1,.sm h2,.hl .hl__title,.hl .hl__lead,.sc h2,.wk .wk__title,.pp__scene>.pp__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(32px,calc((100vw - var(--pad,36px))/var(--w,12)))!important;line-height:1.15!important;text-align:left!important;white-space:nowrap}
+  .hr h1{--w:12.65;--pad:42px}
+  .sm h2{--w:12.49;--pad:42px}
+  .hl .hl__title{--w:10.7;--pad:84px}
+  .hl .hl__lead{--w:11.39;--pad:84px}
+  .sc h2{--w:10.76}
+  .wk .wk__title{--w:6.56}
+  .pp__scene>.pp__title{--w:11.69}
+  .cu h2{--w:7.03}
+  .cp h2{--w:10.81}
+  .ct h2{--w:7.81}
+  .ph h2{--w:10.78}
+  .bn h2{--w:10.96}
+  .mt h2{--w:8.51}
+  .hb h2{--w:11.92}
+  .fe h2{--w:7.2}
+  .qa h2{--w:7.01}
+  .hl .hl__eyebrow,.sc .sc__eb,.wk .wk__eyebrow,.cu .cu__eb,.cp .cp__eb,.ct .ct__eyebrow,.ph .ph__eb,.bn .bn__eb,.mt .mt__eb,.hb .hb__eb,.fe .fe__eb,.qa .qa__eb,.sm__head>p{font-size:12px!important;text-align:left!important}
+  .cu .cu__eb,.ct .ct__eyebrow,.ct h2,.bn .bn__eb,.mt .mt__eb,.qa .qa__eb{padding-inline:16px!important}
+  .hr__copy,.hr__copy p{text-align:left!important}
+  .hr__acts{justify-content:flex-start!important}
+  .hr__acts a[href="#pricing"],.hr__acts>:last-child{margin-left:-16px}
+  .on-m,.on-p{display:inline}.off-m,.pp .pp__title .on-m{display:none}
+}
+@media (max-width:360px){.pp .pp__tag span{padding:0 calc(6px/var(--k,1))}}
+
+/* ===== Select your career path: two cards with small product stories ===== */
+.sc{border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sc{scroll-margin-top:var(--nav-h)}
+.sc *{box-sizing:border-box}
+.sc h2,.sc h3,.sc p{margin:0}
+.sc__frame{max-width:1202px;margin:0 auto;padding:72px 50px 80px;border-inline:1px solid rgba(153,166,180,.2)}
+.sc__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.sc h2{margin-top:13px;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.sc__pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:52px}
+.sc__card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e6eae0;border-radius:16px;background:#fff;transition:border-color .3s}
+.sc__card:hover{border-color:#cbdab2}
+.sc__pic{position:relative;display:flex;align-items:center;justify-content:center;height:320px;overflow:hidden;border-bottom:1px dashed #dfe5d6;background:#fbfff8}
+.sc__body{display:flex;flex:1;flex-direction:column;padding:28px}
+.sc h3{color:#0a0f14;font-size:24px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.sc .sc__text{margin:8px 0 24px;color:#56616d;font-size:16px;line-height:1.55}
+.sc__go{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;margin-top:auto;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;box-shadow:inset 0 3px 2px #636363;color:#fcfcfd;font-size:16px;font-weight:500;text-decoration:none;transition:background .2s}
+.sc__go:hover{background:#262829}
+.sc__go:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
+.sc__go svg{transition:transform .25s}
+.sc__go::after{content:"";position:absolute;inset:0;border-radius:16px} /* the whole card is clickable */
+.sc__card:hover .sc__go{background:#262829}
+.sc__sheet{position:fixed;inset:0;z-index:999;border-radius:24px 24px 0 0;background:#fff;transform:translateY(101%);visibility:hidden;font-family:"Wanted Sans",system-ui,sans-serif}
+.sc__sheet p{display:flex;align-items:center;height:60px;margin:0;padding:0 max(24px,calc(50% - 599px));border-bottom:1px solid #e6e6e6;color:#596052;font-size:15px;white-space:nowrap}
+.sc__sheet svg{flex:none;width:18px;height:18px;margin:0 4px 0 -5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sc__sheet i,.sc__sheet em{font-style:normal}.sc__sheet i{display:none}
+.sc__sheet span{margin:0 9px;opacity:.55}
+.sc__sheet b{color:#11150b;font-weight:600}
+.sc__sheet.is-up{border-radius:0;transform:none;visibility:visible;transition:transform .6s cubic-bezier(.22,.8,.2,1),border-radius .2s .4s}
+@media (max-width:600px){.sc__sheet p{height:54px;padding:0 16px;font-size:14px}.sc__sheet span{margin:0 6px}}
+@media (max-width:480px){.sc__sheet em{display:none}.sc__sheet i{display:inline}}
+.sc__card:hover .sc__go svg,.sc__go:hover svg{transform:translateX(4px)}
+.sc__pic{--kx:1;--lime:#91d52c;--deep:#628a20}
+.sc__stage{position:absolute;inset:0;scale:.74;color:#2c440c;user-select:none}
+.sc__stage svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* --- Software Developer: files gather around a turning burst and become one finished project --- */
+.sc__doc,.sc__tag,.sc__burst,.sc__bar{position:absolute;top:50%;left:50%}
+.sc__doc{width:88px;height:112px;margin:-56px 0 0 -44px;padding:11px 10px;border:1px solid #d5e3bd;border-radius:7px;background:#fff;transform:translate(calc(var(--x)*var(--kx)),var(--y))}
+.sc__doc b{display:block;margin-bottom:9px;overflow:hidden;color:#4c6f17;font-size:9.5px;font-weight:600;line-height:1;white-space:nowrap}
+.sc__doc i{display:block;height:3px;margin-top:6px;border-radius:2px;background:#dfe7d1}
+.sc__doc i.is-lit{background:#b5e464}
+.sc__doc.is-pale{background:#f3fae6;border-color:#e2edcf}
+.sc__doc.is-d{width:98px;height:124px;margin:-62px 0 0 -49px;padding:13px 11px}
+.sc__tag{display:flex;align-items:center;height:26px;margin:-13px 0 0 -44px;padding:0 10px;border:1px solid #dbe6c8;border-radius:6px;background:#fff;color:#56634a;font-size:12px;font-weight:500;white-space:nowrap;transform:translate(calc(var(--x)*var(--kx)),var(--y))}
+.sc__tag.is-2{border-color:#c6ea86;background:#edfad7;color:#4c6f17}
+.sc__burst{width:0;height:0}
+.sc__burst i{position:absolute;left:-2.5px;top:-88px;width:5px;height:54px;transform:rotate(var(--a));transform-origin:50% 88px;background:linear-gradient(var(--c),var(--c)) 50% 0/5px 50% no-repeat,linear-gradient(var(--c),var(--c)) 50% 100%/2px 50% no-repeat;border-radius:2px}
+.sc__burst .is-lime{--c:#91d52c}.sc__burst .is-deep{--c:#628a20}.sc__burst .is-ink{--c:#b5d67a}
+.sc__burst .is-thin{--c:#d3e0bd;clip-path:inset(0 1.500px)}
+.sc__bar{width:min(390px,calc(100% - 40px));height:78px;margin-top:-39px;transform:translateX(-50%);border:1px solid #bfd894;border-radius:12px;background:linear-gradient(#fff,#fafdf4);opacity:0}
+.sc__res{position:absolute;inset:0 52px 0 15px;display:flex;align-items:center;gap:14px}
+.sc__res.is-2{opacity:0}
+.sc__ico{display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:9px;background:linear-gradient(200deg,#c8f56f,#91d52c);color:#2c440c}
+.sc__ico svg{width:23px;height:23px}
+.sc__res div{min-width:0}
+.sc__res b{display:block;color:#1c2b0a;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
+.sc__res em{color:#628a20;font-size:13.5px;font-style:normal;font-weight:500}
+.sc__res small{display:block;margin-top:3px;color:#74806a;font-size:13px;line-height:1.3;white-space:nowrap}
+.sc__next{position:absolute;top:50%;right:16px;display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:-13px;border:1px solid #cbdab2;border-radius:50%;color:#628a20}
+.sc__next svg{width:16px;height:16px}
+/* --- Product Manager: a marker runs along the roadmap and lights one stage at a time --- */
+.sc__stage.is-pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.sc__ruler{position:absolute;top:calc(50% - 22px);right:0;left:0;height:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.sc__ruler i{position:absolute;top:0;width:1px;height:14px;background:#cbd8b5}
+.sc__ruler i::before,.sc__ruler i::after{content:"";position:absolute;top:0;left:-1.500px;width:4px;height:14px;border-radius:1px;background:var(--lime);opacity:0}
+.sc__stop{position:relative;display:flex;flex-direction:column;align-items:center;opacity:.34}
+.sc__stop b{position:absolute;bottom:calc(50% + 62px);color:#1c2b0a;font-size:34px;font-weight:500;line-height:1;letter-spacing:-.035em;transform:scale(.62);transform-origin:50% 100%}
+.sc .sc__stop small{position:absolute;bottom:calc(50% + 40px);color:#56634a;font-size:13px;line-height:1.2;white-space:nowrap}
+.sc__stop u{position:absolute;top:calc(50% - 34px);left:50%;width:4px;height:26px;margin-left:-1.500px;background:linear-gradient(var(--lime),var(--lime)) 50% 0/1px 12px no-repeat,linear-gradient(var(--lime),var(--lime)) 0 100%/4px 14px no-repeat;opacity:0}
+.sc__stop span{position:absolute;top:calc(50% + 16px);display:flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 10px;border:1px solid #d5e3bd;border-radius:8px;background:#fff;color:#3b5712;font-size:14.500px;font-weight:500;white-space:nowrap}
+.sc__stop span svg{width:17px;height:17px;color:var(--deep)}
+.sc .sc__stop p{position:absolute;top:calc(50% + 78px);margin:0;color:#7d8973;font-size:12.500px;line-height:1.3;white-space:nowrap;opacity:0}
+.sc__stop p strong{display:block;margin-top:4px;color:#3b5712;font-size:14.500px;font-weight:500}
+/* without animation the first stage is the lit one */
+.sc__ruler+.sc__stop{opacity:1}.sc__ruler+.sc__stop b{transform:none}.sc__ruler+.sc__stop u,.sc .sc__ruler+.sc__stop p{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .sc__stage.is-dev *{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  .sc__burst{animation-name:sc-burst}
+  .sc__doc{animation-name:sc-doc}
+  .sc__doc.is-a{animation-name:sc-pale}.sc__doc.is-e{animation-name:sc-pale;animation-delay:.3s;animation-fill-mode:backwards}
+  .sc__doc.is-c{animation-delay:.15s;animation-fill-mode:backwards}.sc__doc.is-b{animation-delay:.35s;animation-fill-mode:backwards}
+  .sc__tag{animation-name:sc-tag}.sc__tag.is-2{animation-delay:.25s;animation-fill-mode:backwards}
+  .sc__bar{animation-name:sc-bar}
+  .sc__res.is-1{animation-name:sc-res1}.sc__res.is-2{animation-name:sc-res2}
+  .sc__res.is-1 div{animation-name:sc-text1}.sc__res.is-2 div{animation-name:sc-text2}
+  .sc__next{animation-name:sc-next}
+  .sc .sc__stop,.sc .sc__stop b,.sc .sc__stop u,.sc .sc__stop p{animation:sc-stop 10.5s cubic-bezier(.3,.7,.2,1) var(--n) infinite backwards}
+  .sc .sc__stop b{animation-name:sc-big}.sc .sc__stop u{animation-name:sc-mark}.sc .sc__stop p{animation-name:sc-out}
+  .sc__ruler i[style*="--f"]::before{animation:sc-tick 10.5s ease-out var(--f) infinite backwards}
+  .sc__ruler i[style*="--f"]::after{animation:sc-tick 10.5s ease-out calc(var(--b) + 10.5s) infinite backwards}
+  .sc.is-ready .sc__card:not(.is-on) .sc__stage :is(*,*::before,*::after){animation-play-state:paused}
+}
+@keyframes sc-burst{0%{opacity:0;transform:rotate(-150deg) scale(.1)}2%{opacity:1}10%,33%{opacity:1;transform:none}45%{opacity:1;transform:rotate(110deg) scale(.72)}49%,100%{opacity:0;transform:rotate(180deg) scale(.05)}}
+@keyframes sc-doc{0%,5%{opacity:0;transform:translate(calc(var(--x)*var(--kx)*1.12),calc(var(--y)*1.12)) scale(.72)}13%{opacity:1;transform:translate(calc(var(--x)*var(--kx)),var(--y))}31%{opacity:1;transform:translate(calc(var(--x)*var(--kx)*.92),calc(var(--y)*.92));animation-timing-function:cubic-bezier(.6,0,.6,1)}41%{opacity:1;transform:translate(calc(var(--x)*var(--kx)*.12),calc(var(--y)*.12)) scale(.92)}46%,100%{opacity:0;transform:scale(.3)}}
+@keyframes sc-pale{0%,8%{opacity:0;transform:translate(calc(var(--x)*var(--kx)),var(--y)) scale(.8)}17%{opacity:1;transform:translate(calc(var(--x)*var(--kx)),var(--y))}31%{opacity:1;transform:translate(calc(var(--x)*var(--kx)*.92),calc(var(--y)*.92));animation-timing-function:cubic-bezier(.6,0,.6,1)}42%,100%{opacity:0;transform:scale(.5)}}
+@keyframes sc-tag{0%,17%{opacity:0;transform:translate(calc(var(--x)*var(--kx)),calc(var(--y) + 10px))}21%,33%{opacity:1;transform:translate(calc(var(--x)*var(--kx)),var(--y));animation-timing-function:cubic-bezier(.6,0,.6,1)}42%{opacity:1}45%,100%{opacity:0;transform:scale(.6)}}
+@keyframes sc-bar{0%,45%{opacity:0;clip-path:inset(47% 38% 47% 38%)}46.5%{opacity:1;clip-path:inset(47% 20% 47% 20%)}50%,94%{opacity:1;clip-path:inset(0 0 0 0 round 12px)}98%{opacity:1;clip-path:inset(48% 30% 48% 30%)}100%{opacity:0;clip-path:inset(49% 46% 49% 46%)}}
+@keyframes sc-res1{0%,47%{opacity:0}50%,69%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes sc-res2{0%,71%{opacity:0;transform:translateY(14px)}74%,94%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes sc-text1{0%,49%{clip-path:inset(0 100% 0 0)}56%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes sc-text2{0%,73%{clip-path:inset(0 100% 0 0)}80%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes sc-next{0%,53%{opacity:0;transform:translateX(-8px)}57%,100%{opacity:1;transform:none}}
+@keyframes sc-stop{0%{opacity:.34}6%,30%{opacity:1}35%,100%{opacity:.34}}
+@keyframes sc-big{0%{transform:scale(.62)}7%,30%{transform:none}36%,100%{transform:scale(.62)}}
+@keyframes sc-mark{0%,1%{opacity:0;clip-path:inset(12px 0 0 0)}3%{opacity:1;clip-path:inset(12px 0 0 0)}7%,28%{opacity:1;clip-path:inset(0)}30%,100%{opacity:0;clip-path:inset(12px 0 0 0)}}
+@keyframes sc-out{0%,4%{opacity:0;transform:translateY(8px)}10%,29%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes sc-tick{0%{opacity:0}.8%{opacity:1}4%,100%{opacity:0}}
+@media (max-width:1100px){.sc__frame{padding-inline:32px}.sc h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}.sc__pair{gap:24px;margin-top:40px}.sc__body{padding:24px}}
+@media (max-width:1000px){.sc__pic{--kx:.8;height:290px}.sc__stage{scale:.82}.sc__bar{height:72px}.sc__ico{width:40px;height:40px}.sc__res{gap:11px;right:44px;left:12px}.sc__res b{font-size:14.500px}.sc__res small{font-size:12px}.sc__next{right:12px;width:22px;height:22px;margin-top:-11px}.sc__stop b{font-size:26px}.sc .sc__stop small{font-size:11.500px}.sc__res em{display:none}.sc__stop span,.sc__stop p strong{font-size:13.500px}}
+@media (max-width:767px){.sc__pic{height:270px}.sc__stage{scale:.86}.sc__doc{scale:.86}.sc__frame{padding:56px 16px}.sc__pair{grid-template-columns:1fr;max-width:520px;margin:32px auto 0}.sc__body{padding:20px}.sc h3{font-size:22px}}
+@media (max-width:360px){.sc__stage{scale:.92}.sc__next,.sc__stop span svg{display:none}.sc__res{gap:9px;right:8px;left:10px}.sc__ico{width:36px;height:36px}.sc__res small{font-size:11px}.sc__stop b{font-size:23px}.sc .sc__stop small{font-size:10.500px}.sc__stop span{padding:0 12px}.sc .sc__stop p strong{font-size:12.500px}}
+</style>
+</head>
+<body>
+
+<header class="nv">
+  <div class="nv__in">
+    <a class="nv__logo" href="./" aria-label="HCL GUVI home">
+      <img src="assets/hero/logo-mark.svg" alt="" style="left:0;top:.4px">
+      <span>GUVI</span>
+      <i></i>
+      <img src="assets/hero/logo-hcl.svg" alt="" style="left:85.3px;top:4.7px">
+      <img src="assets/hero/logo-tagline.svg" alt="" style="left:0;top:24.7px">
+    </a>
+    <nav class="nv__links" aria-label="Primary">
+      <a href="#paths">Career path</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#certification">Certification</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nv__cta">
+      <a class="bt" href="#syllabus">Download Syllabus</a>
+      <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
+    </div>
+    <button class="nv__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nv-menu"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="nv__menu" id="nv-menu" aria-label="Mobile">
+    <a href="#paths">Career path</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#certification">Certification</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
+    <a class="bt" href="#syllabus">Download Syllabus</a>
+  </nav>
+</header>
+
+<section class="hr" aria-labelledby="hr-title">
+  <div class="hr__scene" aria-hidden="true">
+    <video class="hr__bg" src="assets/hero/background.mp4" poster="assets/hero/background.webp" width="1440" height="1130" autoplay muted loop playsinline></video>
+    <img class="hr__man" src="assets/hero/portrait.webp" width="2112" height="1802" alt="">
+  </div>
+  <div class="hr__shade"></div>
+  <div class="hr__copy">
+    <h1 id="hr-title">Work Smarter. Move Faster<br>AI Leadership Program</h1>
+    <p>Designed for 8+ years Experienced Professionals to turn AI opportunities into business strategies through hands-on simulations.</p>
+    <div class="hr__acts">
+      <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
+      <a class="bt" href="#syllabus">Download Syllabus</a>
+      <a class="hr__fees" href="#pricing">Fees &amp; EMI</a>
+    </div>
+  </div>
+</section>
+
+<section class="sm" id="simulator" aria-labelledby="sm-title">
+  <div class="sm__stage">
+    <img class="sm__curves" src="assets/simulator/curves.webp" width="2734" height="1730" alt="">
+    <div class="sm__frame"></div>
+    <div class="sm__head">
+      <p>What makes this platform different</p>
+      <h2 id="sm-title">Most courses teach you AI. <br>We make you <span class="use">use</span> it.</h2>
+    </div>
+    <div class="sm__box">
+      <video class="sm__video" src="assets/simulator/tokenizer.mp4" poster="assets/simulator/tokenizer-poster.jpg" width="1108" height="577" muted loop playsinline preload="metadata" aria-label="The Tokenizer simulator splitting example sentences into tokens and token IDs"></video>
+      <a class="sm__btn" href="#paths">Try simulator</a>
+    </div>
+  </div>
+</section>
+
+<section class="hl" aria-labelledby="hl-title">
+  <div class="hl__frame">
+    <div class="hl__head">
+      <p class="hl__eyebrow">Hear From Our Leadership</p>
+      <h2 class="hl__title" id="hl-title">Transform Traditional <br class="on-m">Learning for the Future</h2>
+    </div>
+
+    <div class="hl__grid">
+      <!-- Put the YouTube video ID in data-yt to show the play button -->
+      <div class="hl__media" data-yt="">
+        <img src="assets/leadership/arunprakash-video.jpg" width="1280" height="720" alt="Arun Prakash, Co-Founder of GUVI">
+        <button class="hl__play" type="button" hidden><span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0v16l14-8z" fill="currentColor"/></svg>Watch video</span></button>
+      </div>
+
+      <div class="hl__side">
+        <form class="hl__form" id="enroll" action="#" method="post">
+          <h3>Bridging the gap between <b>Experience &amp; AI</b></h3>
+          <div class="hl__fields">
+            <input class="hl__f" type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" required>
+            <input class="hl__f" type="email" name="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email" required>
+            <div class="hl__phone">
+              <div class="hl__cc">
+                <select class="hl__f" name="country" aria-label="Country code">
+                  <option value="+91" selected>IN +91</option>
+                  <option value="+1">US +1</option>
+                  <option value="+44">UK +44</option>
+                  <option value="+971">AE +971</option>
+                  <option value="+65">SG +65</option>
+                </select>
+                <img src="assets/leadership/flag-in.svg" alt="">
+              </div>
+              <input class="hl__f" type="tel" name="phone" placeholder="Mobile Number" aria-label="Mobile Number" autocomplete="tel-national" inputmode="numeric" required>
+            </div>
+            <select class="hl__f" name="profile" aria-label="Current Profile" required>
+              <option value="" disabled selected hidden>Current Profile</option>
+              <option>Student</option><option>Working Professional</option><option>Career Switcher</option><option>Freelancer / Other</option>
+            </select>
+            <select class="hl__f" name="role" aria-label="Select Role" required>
+              <option value="" disabled selected hidden>Select Role</option>
+              <option>Senior Software Developer</option><option>HR Manager</option><option>Marketing Manager</option><option>Program Manager</option><option>Operations Manager</option><option>Finance Manager</option><option>Other</option>
+            </select>
+          </div>
+          <button class="hl__submit" type="submit">Apply Now</button>
+          <p class="hl__urgent">Admissions Closes soon... Limited seats</p>
+          <p class="hl__legal">By registering, I agree to be contacted via phone, SMS or email for offers &amp; products, even if I am on a DNC/NDNC list</p>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Pinned overview -->
+    <div class="hl__over">
+      <div class="hl__pin">
+        <div class="hl__intro">
+          <p class="hl__eyebrow">What&rsquo;s inside the program</p>
+          <h2 class="hl__lead">One program.<br>Many ways to <br class="off-m">get ahead.</h2>
+          <p class="hl__note">Learn at your own pace, practise in a simulator, explore more AI courses, and finish with two certificates.</p>
+          <div class="hl__icons" aria-hidden="true">
+            <span class="hl__icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path class="cut" d="M16 8.5V16l5 3"/></svg></span>
+            <span class="hl__icon"><svg viewBox="0 0 32 32"><path d="M6 4h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-7v3h3a1.5 1.5 0 0 1 0 3H10a1.5 1.5 0 0 1 0-3h3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path class="cut" d="M7.5 14h3.5l2.5-4.5 4.5 8 2.5-3.5h4"/></svg></span>
+            <span class="hl__icon"><svg viewBox="0 0 32 32"><path d="M16 2.5 29.5 9.2 16 15.9 2.5 9.2z"/><path d="M2.5 16 6.3 14.1 16 18.9l9.7-4.8L29.5 16 16 22.7z"/><path d="M2.5 22.8l3.8-1.9L16 25.7l9.7-4.8 3.8 1.9L16 29.5z"/></svg></span>
+            <span class="hl__icon"><svg viewBox="0 0 32 32"><path d="M9.5 18 7 30l9-4 9 4-2.5-12z"/><circle cx="16" cy="12" r="10"/><path class="cut" d="m11.5 12.2 3.2 3.2 5.8-6"/></svg></span>
+          </div>
+        </div>
+        <div class="hl__stage">
+          <ul class="hl__points">
+            <li class="hl__point">
+              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path class="cut" d="M16 8.5V16l5 3"/></svg></span>
+              <h3 class="hl__name">Self-paced Program</h3>
+              <p class="hl__desc"><b>You set the pace:</b> Start when you are ready, pause when work gets busy, and go back to any lesson you want to see again.</p>
+            </li>
+            <li class="hl__point">
+              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 4h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-7v3h3a1.5 1.5 0 0 1 0 3H10a1.5 1.5 0 0 1 0-3h3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path class="cut" d="M7.5 14h3.5l2.5-4.5 4.5 8 2.5-3.5h4"/></svg></span>
+              <h3 class="hl__name">Visual Simulator</h3>
+              <p class="hl__desc"><b>You see it work:</b> Change an input, watch the result move, and understand a concept before you write code for it.</p>
+            </li>
+            <li class="hl__point">
+              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2.5 29.5 9.2 16 15.9 2.5 9.2z"/><path d="M2.5 16 6.3 14.1 16 18.9l9.7-4.8L29.5 16 16 22.7z"/><path d="M2.5 22.8l3.8-1.9L16 25.7l9.7-4.8 3.8 1.9L16 29.5z"/></svg></span>
+              <h3 class="hl__name">10+ AI Courses</h3>
+              <p class="hl__desc"><b>You get more:</b> Unlock AI courses worth ₹25K for free, and keep building new skills alongside your main program.</p>
+            </li>
+            <li class="hl__point">
+              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9.5 18 7 30l9-4 9 4-2.5-12z"/><circle cx="16" cy="12" r="10"/><path class="cut" d="m11.5 12.2 3.2 3.2 5.8-6"/></svg></span>
+              <h3 class="hl__name">Dual Certification</h3>
+              <p class="hl__desc"><b>You earn two:</b> Certificates from NSDC + IIM PRAVARTAK to add to your resume and your LinkedIn profile.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sc" id="paths" aria-labelledby="sc-title">
+  <div class="sc__frame">
+    <p class="sc__eb">One program, shaped around your role</p>
+    <h2 id="sc-title">Select your career path</h2>
+    <div class="sc__pair">
+      <article class="sc__card">
+        <div class="sc__pic" aria-hidden="true"><div class="sc__stage is-dev"><div class="sc__burst"><i class="is-deep" style="--a:0deg"></i><i class="is-ink" style="--a:90deg"></i><i class="is-lime" style="--a:180deg"></i><i class="is-ink" style="--a:270deg"></i><i class="is-thin" style="--a:45deg"></i><i class="is-thin" style="--a:135deg"></i><i class="is-thin" style="--a:225deg"></i><i class="is-thin" style="--a:315deg"></i></div><div class="sc__doc is-a is-pale" style="--x:-176px;--y:-66px"><b></b></div><div class="sc__doc is-e is-pale" style="--x:134px;--y:98px"><b></b></div><div class="sc__doc is-b" style="--x:142px;--y:-72px"><b>hr-policy.pdf</b><i style="width:88%;margin-left:0%"></i><i style="width:80%;margin-left:0%"></i><i style="width:92%;margin-left:0%"></i><i style="width:56%;margin-left:0%"></i><i style="width:74%;margin-left:0%"></i><i style="width:40%;margin-left:0%"></i></div><div class="sc__doc is-c" style="--x:-134px;--y:72px"><b>test_agent.py</b><i style="width:46%;margin-left:0%"></i><i style="width:62%;margin-left:10%"></i><i style="width:38%;margin-left:10%" class=is-lit></i><i style="width:54%;margin-left:20%"></i><i style="width:30%;margin-left:20%"></i><i style="width:40%;margin-left:0%" class=is-lit></i></div><div class="sc__doc is-d" style="--x:-112px;--y:-84px"><b>pull-request.diff</b><i style="width:70%;margin-left:0%"></i><i style="width:58%;margin-left:0%" class=is-lit></i><i style="width:76%;margin-left:0%" class=is-lit></i><i style="width:44%;margin-left:0%"></i><i style="width:64%;margin-left:0%"></i></div><span class="sc__tag is-1" style="--x:134px;--y:44px">Tool calling</span><span class="sc__tag is-2" style="--x:118px;--y:76px">Evals passed</span><div class="sc__bar"><div class="sc__res is-1"><span class="sc__ico"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.600 4.500l-3.200 15"/></svg></span><div><b>PR Reviewer Agent <em>(Approved by you)</em></b><small>Tools, agents and evals · 20.5 hrs</small></div></div><div class="sc__res is-2"><span class="sc__ico"><svg viewBox="0 0 24 24"><path d="M5 4.500h14a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-6.500L8 20.500V17H5a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2ZM7.500 9h9M7.500 12.500h5.500"/></svg></span><div><b>HR Policy Assistant <em>(Uses RAG)</em></b><small>Your first RAG chatbot · 10 hrs</small></div></div><span class="sc__next"><svg viewBox="0 0 24 24"><path d="m9.500 7 5 5-5 5"/></svg></span></div></div></div>
+        <div class="sc__body">
+          <h3>Software Developer</h3>
+          <p class="sc__text">Build real-world applications, master modern technologies, and develop the skills to become a professional software developer.</p>
+          <a class="sc__go" href="software-developer/index.html" aria-label="Explore Program: Software Developer">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="sc__card">
+        <div class="sc__pic" aria-hidden="true"><div class="sc__stage is-pm"><div class="sc__ruler"><i style="left:0.00%"></i><i style="left:2.78%"></i><i style="left:5.56%"></i><i style="left:8.33%"></i><i style="left:11.11%"></i><i style="left:13.89%"></i><i style="left:16.67%;--f:3.15s;--b:0.25s"></i><i style="left:19.44%;--f:3.20s;--b:0.22s"></i><i style="left:22.22%;--f:3.25s;--b:0.20s"></i><i style="left:25.00%;--f:3.30s;--b:0.18s"></i><i style="left:27.78%;--f:3.35s;--b:0.15s"></i><i style="left:30.56%;--f:3.40s;--b:0.12s"></i><i style="left:33.33%;--f:3.45s;--b:0.10s"></i><i style="left:36.11%;--f:3.50s;--b:0.08s"></i><i style="left:38.89%;--f:3.55s;--b:0.05s"></i><i style="left:41.67%;--f:3.60s;--b:0.03s"></i><i style="left:44.44%;--f:3.65s;--b:0.00s"></i><i style="left:47.22%;--f:3.70s;--b:-0.03s"></i><i style="left:50.00%;--f:3.75s;--b:-0.05s"></i><i style="left:52.78%;--f:6.70s;--b:-0.07s"></i><i style="left:55.56%;--f:6.75s;--b:-0.10s"></i><i style="left:58.33%;--f:6.80s;--b:-0.12s"></i><i style="left:61.11%;--f:6.85s;--b:-0.15s"></i><i style="left:63.89%;--f:6.90s;--b:-0.17s"></i><i style="left:66.67%;--f:6.95s;--b:-0.20s"></i><i style="left:69.44%;--f:7.00s;--b:-0.22s"></i><i style="left:72.22%;--f:7.05s;--b:-0.25s"></i><i style="left:75.00%;--f:7.10s;--b:-0.28s"></i><i style="left:77.78%;--f:7.15s;--b:-0.30s"></i><i style="left:80.56%;--f:7.20s;--b:-0.32s"></i><i style="left:83.33%;--f:7.25s;--b:-0.35s"></i><i style="left:86.11%"></i><i style="left:88.89%"></i><i style="left:91.67%"></i><i style="left:94.44%"></i><i style="left:97.22%"></i><i style="left:100.00%"></i></div><div class="sc__stop" style="--n:0.0s"><b>Problem</b><small>Talk to real users</small><u></u><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>Discover</span><p>Outcome<strong>User insights</strong></p></div><div class="sc__stop" style="--n:3.5s"><b>Strategy</b><small>Pick what matters</small><u></u><span><svg viewBox="0 0 24 24"><path d="M6 20.500V4M6 5h11.500l-2.500 4 2.500 4H6"/></svg>Define</span><p>Outcome<strong>Product roadmap</strong></p></div><div class="sc__stop" style="--n:7.0s"><b>Product</b><small>Build as a team</small><u></u><span><svg viewBox="0 0 24 24"><path d="M12 3 20 7.300v9.400L12 21l-8-4.300V7.300L12 3ZM4.300 7.500 12 11.700l7.700-4.200M12 11.700V21"/></svg>Deliver</span><p>Outcome<strong>Working product</strong></p></div></div></div>
+        <div class="sc__body">
+          <h3>Product Manager</h3>
+          <p class="sc__text">Learn to identify problems, define product strategies, collaborate with teams, and build meaningful digital products.</p>
+          <a class="sc__go" href="product-manager/index.html" aria-label="Explore Program: Product Manager">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wk" aria-labelledby="wk-title">
+  <div class="wk__frame">
+    <p class="wk__eyebrow">Top Companies</p>
+    <h2 class="wk__title" id="wk-title">Where our <br class="on-m">Learners work</h2>
+    <ul class="wk__logos">
+      <li><img src="assets/companies/justdial.webp" alt="Justdial" loading="lazy" width="270" height="81" style="width:90px"></li>
+      <li><img src="assets/companies/infosys.webp" alt="Infosys" loading="lazy" width="240" height="106" style="width:80px"></li>
+      <li><img src="assets/companies/lenovo.webp" alt="Lenovo" loading="lazy" width="270" height="60" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/zoho.svg" alt="Zoho" loading="lazy" width="270" height="119" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/amazon.svg" alt="Amazon" loading="lazy" width="270" height="107" style="width:90px"></li>
+      <li><img src="assets/companies/accenture.webp" alt="Accenture" loading="lazy" width="300" height="85" style="width:100px"></li>
+      <li><img src="assets/companies/thoughtworks.webp" alt="Thoughtworks" loading="lazy" width="330" height="66" style="width:110px"><svg class="wk__arrow" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5 8.5l8-8M2 .5h6.5V7"/></svg></li>
+      <li><img src="assets/companies/virtusa.webp" alt="Virtusa" loading="lazy" width="270" height="74" style="width:90px"></li>
+      <li><img src="assets/companies/cognizant.webp" alt="Cognizant" loading="lazy" width="300" height="65" style="width:100px"></li>
+      <li><img src="assets/companies/hcl.webp" alt="HCL" loading="lazy" width="240" height="47" style="width:80px"></li>
+      <li><img src="assets/companies/wipro.webp" alt="Wipro" loading="lazy" width="240" height="185" style="width:80.08px"></li>
+      <li><img src="assets/companies/paypal.webp" alt="PayPal" loading="lazy" width="270" height="71" style="width:90px"></li>
+      <li><img src="assets/companies/techmahindra.webp" alt="Tech Mahindra" loading="lazy" width="270" height="82" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/siemens.webp" alt="Siemens" loading="lazy" width="270" height="48" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/comcast.webp" alt="Comcast" loading="lazy" width="300" height="132" style="width:100px"></li>
+      <li><img src="assets/companies/tcs.webp" alt="TCS" loading="lazy" width="179" height="109" style="width:59.77px"></li>
+      <li><img src="assets/companies/capgemini.webp" alt="Capgemini" loading="lazy" width="300" height="77" style="width:100px"></li>
+      <li><img src="assets/companies/ibm.webp" alt="IBM" loading="lazy" width="240" height="103" style="width:80px"></li>
+    </ul>
+    <div class="wk__stats">
+      <div>
+        <p class="wk__num"><span class="sr">4.5M+</span><span aria-hidden="true" data-to="4.5" data-dec="1" data-end="M+">4.5M+</span></p>
+        <p class="wk__label">Learners Upskilled</p>
+      </div>
+      <div>
+        <p class="wk__num"><span class="sr">1000+</span><span aria-hidden="true" data-to="1000" data-dec="0" data-end="+">1000+</span></p>
+        <p class="wk__label">Hiring Partners</p>
+      </div>
+      <div>
+        <p class="wk__line">Trusted by Industry.<br>Chosen by Learners.</p>
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pc">
+<section class="pp" aria-labelledby="pp-title">
+  <div class="pp__stage">
+    <div class="pp__scene">
+      <div class="pp__bg" aria-hidden="true">
+        <div class="pp__cell on-phone" style="--x:502.38;--y:62.49;--mx:30;--my:-104"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:641.72;--y:62.49;--mx:134;--my:-104"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:781.07;--y:62.49;--mx:238;--my:-104"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:434.02;--y:201.83;--mx:-22;--my:0"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:850.74;--y:201.83;--mx:290;--my:0"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:197.99;--y:341.17;--mx:-74;--my:104"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:1099.64;--y:341.17;--mx:342;--my:104"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:434.02;--y:512.27;--mx:-22;--my:208"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:850.74;--y:512.27;--mx:290;--my:208"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:364.35;--y:661.34;--mx:30;--my:312"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:503.69;--y:661.34;--mx:134;--my:312"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell on-phone" style="--x:641.72;--y:661.34;--mx:238;--my:312"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell" style="--x:781.07;--y:661.34"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell" style="--x:920.41;--y:657.1"><img src="assets/people/hatch.svg" alt=""></div>
+        <div class="pp__cell pp__mark on-phone" style="--x:0;--y:0;--mx:134;--my:104"><img src="assets/hero/logo-mark.svg" alt=""></div>
+        <div class="pp__glow" style="--x:1280.9;--y:430.5"></div>
+        <div class="pp__glow" style="--x:162.9;--y:414.9"></div>
+        <div class="pp__glow" style="--x:385.3;--y:203.8"></div>
+        <div class="pp__glow" style="--x:703.6;--y:51;--r:82.35deg;background:#fff;opacity:.74"></div>
+        <div class="pp__glow" style="--x:965.1;--y:73.2;--r:82.35deg;background:#fff;opacity:.71"></div>
+        <div class="pp__glow" style="--x:981.2;--y:790.5;--r:27.33deg"></div>
+        <div class="pp__glow" style="--x:681.7;--y:834.9;--r:91.41deg;height:655.3px"></div>
+      </div>
+      <h2 class="pp__title" id="pp-title">A course for people who <br class="on-p">want to upgrade <br class="on-m">their <br class="on-p"><em>AI skills</em> in their <em>own roles.</em></h2>
+      <img class="pp__photo" src="assets/people/hr.webp" width="372" height="372" alt="HR manager" style="--x:573.37;--y:201.83;--mx:82;--my:0">
+      <img class="pp__photo" src="assets/people/marketing.webp" width="372" height="372" alt="Marketing manager" style="--x:711.4;--y:201.83;--mx:186;--my:0">
+      <img class="pp__photo" src="assets/people/program.webp" width="372" height="372" alt="Program manager" style="--x:337.34;--y:341.17;--mx:30;--my:104">
+      <img class="pp__photo" src="assets/people/operations.webp" width="372" height="372" alt="Operations manager" style="--x:960.3;--y:341.17;--mx:238;--my:104">
+      <img class="pp__photo" src="assets/people/data.webp" width="372" height="372" alt="Senior software developer" style="--x:573.37;--y:512.27;--mx:82;--my:208">
+      <img class="pp__photo" src="assets/people/finance.webp" width="372" height="372" alt="Finance manager" style="--x:711.4;--y:512.27;--mx:186;--my:208">
+      <div class="pp__tag" style="--x:440.29;--y:245.95;--mx:50;--my:64;--cx:126.27;--cy:13.52"><span>HR managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag is-right" style="--x:841.12;--y:271.22;--mx:293;--my:70;--cx:-10.42;--cy:30.03"><span>Marketing managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag" style="--x:152.31;--y:451.04;--mx:70;--my:174;--cx:180.05;--cy:36.83"><span>Program managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag is-right" style="--x:1082.17;--y:458.81;--mx:292;--my:174;--cx:-10.42;--cy:30.03"><span>Operations managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag" style="--x:332;--y:614.01;--mx:80;--my:284;--cx:236.81;--cy:30.03"><span>Senior software developer</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag is-right" style="--x:851.81;--y:614.01;--mx:278;--my:284;--cx:-10.42;--cy:30.03"><span>Finance managers</span><img src="assets/people/cursor.svg" alt=""></div>
+    </div>
+    <div class="pp__frame"></div>
+  </div>
+</section>
+
+<span class="pc__at" id="curriculum"></span>
+<section class="cu" aria-labelledby="cu-title">
+  <div class="cu__top">
+    <p class="cu__eb">CURRICULUM</p>
+    <h2 id="cu-title">What’s Inside <br class="on-m">Our Program?</h2>
+    <div class="cu__row">
+      <button class="cu__go is-prev" type="button" aria-label="Previous roles" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <!-- data-from = which people label (0-5, in page order) flies into this tab -->
+      <div class="cu__tabs" role="tablist" aria-label="Role">
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="5">Finance Manager</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="true" data-from="4">Senior software developer</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="3">Operation manager</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false">Data analyst</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="0">HR Manager</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="2">Product manager</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="1">Marketing lead</button>
+      </div>
+      <button class="cu__go is-next" type="button" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+  </div>
+  <div class="cu__body">
+    <div class="cu__list is-short" id="cu-list"></div>
+    <div class="cu__more">
+      <button class="cu__all" type="button" aria-expanded="false" aria-controls="cu-list"><span>View all modules</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.300 6 8 10.700 12.700 6"/></svg></button>
+      <a class="cu__get" href="#syllabus">Download Syllabus</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="cp" id="career" aria-labelledby="cp-title">
+  <div class="cp__frame">
+    <p class="cp__eb">Career path</p>
+    <h2 id="cp-title">See How <em>AI Skills</em> <br class="on-m">Transforms Your Career</h2>
+    <div class="cp__map">
+      <div class="cp__col">
+        <button class="cp__pick" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cp-menu" aria-label="Your role: Senior Software Engineer"><span>Senior Software Engineer</span><img src="assets/career/chevron-down.svg" width="24" height="24" alt=""></button>
+        <ul class="cp__menu" id="cp-menu" role="listbox" aria-label="Your role" hidden>
+          <li role="option" tabindex="-1" aria-selected="true">Senior Software Engineer</li>
+          <li role="option" tabindex="-1" aria-selected="false">HR Manager</li>
+          <li role="option" tabindex="-1" aria-selected="false">Marketing Manager</li>
+          <li role="option" tabindex="-1" aria-selected="false">Program Manager</li>
+          <li role="option" tabindex="-1" aria-selected="false">Operations Manager</li>
+          <li role="option" tabindex="-1" aria-selected="false">Finance Manager</li>
+        </ul>
+      </div>
+      <svg class="cp__link" viewBox="0 0 66 278" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="cp-green" x1="-47" y1="0" x2="66" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#5C801F"/><stop offset="1" stop-color="#DAF5AE"/></linearGradient><mask id="cp-a" maskUnits="userSpaceOnUse" x="-5" y="-5" width="76" height="288"><path class="cover" d="M0 139H15Q20 139 20 134V7Q20 1 26 1H66" pathLength="1"/><path class="cover" d="M0 139H15Q20 139 20 134V99Q20 93 26 93H66" pathLength="1"/><path class="cover" d="M0 139H15Q20 139 20 144V179Q20 185 26 185H66" pathLength="1"/><path class="cover" d="M0 139H15Q20 139 20 144V271Q20 277 26 277H66" pathLength="1"/></mask></defs>
+        <g mask="url(#cp-a)"><path class="dots" d="M0 139H15Q20 139 20 134V7Q20 1 26 1H66"/><path class="dots" d="M0 139H15Q20 139 20 134V99Q20 93 26 93H66"/><path class="dots" d="M0 139H15Q20 139 20 144V179Q20 185 26 185H66"/><path class="dots" d="M0 139H15Q20 139 20 144V271Q20 277 26 277H66"/></g>
+        <path class="spark" d="M0 139H15Q20 139 20 134V7Q20 1 26 1H66" pathLength="100"/><path class="spark" d="M0 139H15Q20 139 20 134V99Q20 93 26 93H66" pathLength="100"/><path class="spark" d="M0 139H15Q20 139 20 144V179Q20 185 26 185H66" pathLength="100"/><path class="spark" d="M0 139H15Q20 139 20 144V271Q20 277 26 277H66" pathLength="100"/>
+      </svg>
+      <svg class="cp__down" viewBox="0 0 10 44" aria-hidden="true"><mask id="cp-c" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="44"><path class="cover" d="M5 0V44" pathLength="1"/></mask><g mask="url(#cp-c)"><path class="dots" d="M5 0V44"/></g></svg>
+      <div class="cp__col cp__skills">
+        <h3>AI skills to build</h3>
+        <ul class="cp__list" aria-live="polite">
+          <li><span>LLM APIs &amp; prompting</span></li>
+          <li><span>Embeddings &amp; RAG</span></li>
+          <li><span>AI agents &amp; tool calling</span></li>
+          <li><span>LLM evaluation &amp; deployment</span></li>
+        </ul>
+      </div>
+      <svg class="cp__link is-right" viewBox="0 0 66 278" preserveAspectRatio="none" aria-hidden="true">
+        <defs><mask id="cp-b" maskUnits="userSpaceOnUse" x="-5" y="-5" width="76" height="288"><path class="cover" d="M0 139H15Q20 139 20 134V7Q20 1 26 1H66" pathLength="1"/><path class="cover" d="M0 139H15Q20 139 20 134V99Q20 93 26 93H66" pathLength="1"/><path class="cover" d="M0 139H15Q20 139 20 144V179Q20 185 26 185H66" pathLength="1"/><path class="cover" d="M0 139H15Q20 139 20 144V271Q20 277 26 277H66" pathLength="1"/></mask></defs>
+        <g mask="url(#cp-b)"><path class="dots" d="M0 139H15Q20 139 20 134V7Q20 1 26 1H66"/><path class="dots" d="M0 139H15Q20 139 20 134V99Q20 93 26 93H66"/><path class="dots" d="M0 139H15Q20 139 20 144V179Q20 185 26 185H66"/><path class="dots" d="M0 139H15Q20 139 20 144V271Q20 277 26 277H66"/></g>
+        <path class="spark" d="M0 139H15Q20 139 20 134V7Q20 1 26 1H66" pathLength="100"/><path class="spark" d="M0 139H15Q20 139 20 134V99Q20 93 26 93H66" pathLength="100"/><path class="spark" d="M0 139H15Q20 139 20 144V179Q20 185 26 185H66" pathLength="100"/><path class="spark" d="M0 139H15Q20 139 20 144V271Q20 277 26 277H66" pathLength="100"/>
+      </svg>
+      <svg class="cp__down is-second" viewBox="0 0 10 44" aria-hidden="true"><mask id="cp-d" maskUnits="userSpaceOnUse" x="0" y="0" width="10" height="44"><path class="cover" d="M5 0V44" pathLength="1"/></mask><g mask="url(#cp-d)"><path class="dots" d="M5 0V44"/></g></svg>
+      <div class="cp__col cp__goals">
+        <h3>Roles to target</h3>
+        <ul class="cp__list" aria-live="polite">
+          <li><span>Senior AI Software Engineer</span></li>
+          <li><span>Generative AI Engineer</span></li>
+          <li><span>Applied AI Engineer</span></li>
+          <li><span>AI Platform Engineer</span></li>
+          <li><span>AI Solutions Architect</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ct" id="certification" aria-labelledby="ct-title">
+  <div class="ct__frame">
+    <p class="ct__eyebrow">Certificate</p>
+    <h2 id="ct-title">Dual certification</h2>
+    <ul class="ct__pair">
+      <li class="ct__item">
+        <p>Earn Microsoft Azure AI Fundamentals credentials to strengthen your AI knowledge.</p>
+        <div class="ct__pic"><img src="assets/certificates/microsoft-azure-ai.png" width="417" height="297" loading="lazy" alt="Sample Microsoft Certified: Azure AI Fundamentals certificate"></div>
+      </li>
+      <li class="ct__item">
+        <p>Earn a programme completion certificate showcasing your Cloud and DevOps learning.</p>
+        <div class="ct__pic has-shadow"><img src="assets/certificates/guvi-completion.png" width="438" height="319" loading="lazy" alt="Sample HCL GUVI Certificate of Completion"></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="ph" id="highlights" aria-labelledby="ph-title">
+  <div class="ph__frame">
+    <p class="ph__eb">What’s included</p>
+    <h2 id="ph-title">Our <em>Program</em> Highlights</h2>
+    <div class="ph__map">
+      <span class="ph__v" data-a="v" style="--x:28.5"></span><span class="ph__v" data-a="v" style="--x:307"></span><span class="ph__v" data-a="v" style="--x:364.5"></span><span class="ph__v" data-a="v" style="--x:643.5"></span><span class="ph__v" data-a="v" style="--x:701"></span><span class="ph__v" data-a="v" style="--x:979.5"></span>
+      <b class="ph__h" data-a="h" style="--y:9"></b><b class="ph__h" data-a="h" style="--y:80"></b><b class="ph__h" data-a="h" style="--y:126"></b><b class="ph__h" data-a="h" style="--y:239"></b><b class="ph__h" data-a="h" style="--y:246"></b><b class="ph__h" data-a="h" style="--y:295"></b><b class="ph__h" data-a="h" style="--y:339"></b><b class="ph__h" data-a="h" style="--y:452"></b><b class="ph__h" data-a="h" style="--y:459"></b><b class="ph__h" data-a="h" style="--y:508"></b><b class="ph__h" data-a="h" style="--y:522"></b>
+      <div class="ph__top" data-a="box"><h3 class="in">More Than Just AI Training</h3></div>
+      <b class="ph__stem" data-a="stem"></b>
+      <ul class="ph__grid">
+        <li>
+          <div class="ph__card" data-a="card" data-i="0"><span class="ph__tile in"><img class="full" src="assets/highlights/workshop.svg" alt=""></span><p class="in">Learn directly from AI leaders.</p></div>
+          <h3 class="ph__name" data-a="name" data-i="0"><span class="ph__star in"><img src="assets/highlights/star-light.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Live Weekend workshops</span></h3>
+        </li>
+        <li>
+          <div class="ph__card" data-a="card" data-i="1"><span class="ph__tile in"><img class="full" src="assets/highlights/campus.svg" alt=""></span><p class="in">Explore our campus and connect in person.</p></div>
+          <h3 class="ph__name is-full" data-a="name" data-i="1"><span class="ph__star in"><img src="assets/highlights/star-dark.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Campus visit</span></h3>
+        </li>
+        <li>
+          <div class="ph__card" data-a="card" data-i="2"><span class="ph__tile in"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/live.svg" alt=""></span><p class="in">Interact and learn from industry experts.</p></div>
+          <h3 class="ph__name" data-a="name" data-i="2"><span class="ph__star in"><img src="assets/highlights/star-light.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Live Sessions with experts</span></h3>
+        </li>
+        <li>
+          <div class="ph__card" data-a="card" data-i="3"><span class="ph__tile in"><img class="full" src="assets/highlights/interview.svg" alt=""></span><p class="in">Practice interviews and boost confidence.</p></div>
+          <h3 class="ph__name is-full" data-a="name" data-i="3"><span class="ph__star in"><img src="assets/highlights/star-dark.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">AI Mock Interview</span></h3>
+        </li>
+        <li>
+          <div class="ph__card" data-a="card" data-i="4"><span class="ph__tile in"><img class="full" src="assets/highlights/curriculum.svg" alt=""></span><p class="in">Learn with a curriculum tailored to your goals.</p></div>
+          <h3 class="ph__name" data-a="name" data-i="4"><span class="ph__star in"><img src="assets/highlights/star-light.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Customised Curriculum</span></h3>
+        </li>
+        <li>
+          <div class="ph__card" data-a="card" data-i="5"><span class="ph__tile in"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/buddy.svg" alt=""></span><p class="in">Get personalized AI guidance anytime.</p></div>
+          <h3 class="ph__name is-full" data-a="name" data-i="5"><span class="ph__star in"><img src="assets/highlights/star-dark.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">AI Buddy Assistance</span></h3>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bn" id="bundle" aria-labelledby="bn-title">
+  <div class="bn__frame">
+    <p class="bn__eb">AI course bundle</p>
+    <h2 id="bn-title">Unlock 10+ AI Programs <br class="on-m">Worth ₹25K for Free</h2>
+    <!-- Sample content: replace each card's picture, title, facts and price -->
+    <ul class="bn__row" tabindex="0" aria-label="Courses in the bundle">
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-1.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-2.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-3.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-4.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-5.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-1.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-2.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-3.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-4.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/ethics-5.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__body">
+          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
+          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
+          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
+          <p class="bn__price"><span>₹5,999</span></p>
+        </div>
+      </li>
+    </ul>
+    <div class="bn__bar" aria-hidden="true"><i><b></b></i></div>
+    <a class="bn__get" href="#enroll">Get this AI Bundle Free</a>
+  </div>
+</section>
+
+<section class="mt" id="mentors" aria-labelledby="mt-title">
+  <div class="mt__frame">
+    <p class="mt__eb">Mentor support</p>
+    <h2 id="mt-title">Top 1% Industry <br class="on-m">Experts Teach You</h2>
+    <!-- Sample content: replace each card's photo, name, job and company. Cards 4 to 6 repeat the first three. -->
+    <ul class="mt__row" tabindex="0" aria-label="Mentors">
+      <li class="mt__card">
+        <img class="mt__face" style="--w:241px" src="assets/mentors/mentor-1.webp" width="1199" height="1312" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-nmims.webp" width="85" height="33" alt="NMIMS Centre for Distance and Online Education"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:279px" src="assets/mentors/mentor-2.webp" width="1299" height="1211" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-wells-fargo-mark.webp" width="30" height="32" alt=""><img src="assets/mentors/logo-wells-fargo.webp" width="72" height="8" alt="Wells Fargo"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:303px" src="assets/mentors/mentor-3.webp" width="1416" height="1111" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-accenture.webp" width="107" height="31" alt="Accenture"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:241px" src="assets/mentors/mentor-1.webp" width="1199" height="1312" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-nmims.webp" width="85" height="33" alt="NMIMS Centre for Distance and Online Education"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:279px" src="assets/mentors/mentor-2.webp" width="1299" height="1211" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-wells-fargo-mark.webp" width="30" height="32" alt=""><img src="assets/mentors/logo-wells-fargo.webp" width="72" height="8" alt="Wells Fargo"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:303px" src="assets/mentors/mentor-3.webp" width="1416" height="1111" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-accenture.webp" width="107" height="31" alt="Accenture"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+    </ul>
+    <div class="mt__bar" aria-hidden="true"><i><b></b></i></div>
+  </div>
+</section>
+
+<section class="hb" aria-labelledby="hb-title">
+  <div class="hb__frame">
+    <p class="hb__eb">India’s Only Industry-Led EdTech Organization</p>
+    <h2 id="hb-title">Industry-Backed Learning <br class="on-m">for Leadership</h2>
+    <img class="hb__pic" src="assets/hcl/hcl-building.webp" width="2287" height="1047" loading="lazy" alt="HCL office building at dusk">
+  </div>
+</section>
+
+<section class="fe" id="pricing" aria-labelledby="fe-title">
+  <div class="fe__frame">
+    <p class="fe__eb">EMI options available</p>
+    <h2 id="fe-title"><span class="on-m">Program </span>Pricing</h2>
+    <div class="fe__card">
+      <div class="fe__glow" aria-hidden="true"><span><img src="assets/pricing/glow.svg" alt=""></span></div>
+      <div class="fe__fee">
+        <p class="fe__label">Program fee</p>
+        <p class="fe__now">₹1,50,999</p>
+        <p class="fe__was"><s aria-label="Earlier price ₹2,39,999">₹2,39,999</s> <span>EMI Options Starts @ 5499</span></p>
+        <a class="fe__go" href="#enroll">Apply Now</a>
+      </div>
+      <div class="fe__get">
+        <ul class="fe__list">
+          <li><img src="assets/pricing/spark.svg" alt="">Learn through Visual simulator</li>
+          <li><img src="assets/pricing/spark.svg" alt="">Dual Certification</li>
+          <li><img src="assets/pricing/spark.svg" alt="">₹25,000 Worth of AI Courses for Free</li>
+          <li><img src="assets/pricing/spark.svg" alt="">Build Real AI Projects</li>
+          <li><img src="assets/pricing/spark.svg" alt="">Self-paced Program</li>
+          <li><img src="assets/pricing/spark.svg" alt="">AI Buddy Assistance</li>
+          <li><img src="assets/pricing/spark.svg" alt="">Live Sessions with industry experts</li>
+          <li><img src="assets/pricing/spark.svg" alt="">Customised Curriculum for each Role</li>
+        </ul>
+        <div class="fe__call"><span>Connect with our Program Counselor</span><a href="tel:+919736097320"><img src="assets/pricing/call.svg" width="20" height="20" alt="">+91- 9736097320</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="qa" id="faq" aria-labelledby="qa-title">
+  <div class="qa__frame">
+    <p class="qa__eb">FAQs</p>
+    <h2 id="qa-title">Answers to <br class="on-m">Your Questions</h2>
+    <div class="qa__tabs" role="tablist" aria-label="Question topics">
+      <button type="button" role="tab" id="qa-t0" aria-controls="qa-p0" aria-selected="true">Program</button>
+      <button type="button" role="tab" id="qa-t1" aria-controls="qa-p1" aria-selected="false" tabindex="-1">Learning</button>
+      <button type="button" role="tab" id="qa-t2" aria-controls="qa-p2" aria-selected="false" tabindex="-1">Certificates</button>
+      <button type="button" role="tab" id="qa-t3" aria-controls="qa-p3" aria-selected="false" tabindex="-1">Pricing</button>
+    </div>
+    <div class="qa__list" role="tabpanel" id="qa-p0" aria-labelledby="qa-t0">
+      <details name="qa-0">
+        <summary>Who is this program for?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>Professionals with 8+ years of experience who want to use AI in the role they already have: HR, marketing, program, operations and finance managers, and senior software developers. The curriculum is customised for each role.</p>
+      </details>
+      <details name="qa-0">
+        <summary>Do I need to know coding before I join?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>It depends on your role. The senior software developer curriculum is hands-on and expects Python basics. For any other role, ask our program counselor what to know before you start: <a href="tel:+919736097320">+91 9736097320</a>.</p>
+      </details>
+      <details name="qa-0">
+        <summary>How is this different from other AI courses?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>You learn by doing. In the visual simulator you change an input, watch the result move and understand the idea before you use it. Then you apply it by building real AI projects.</p>
+      </details>
+      <details name="qa-0">
+        <summary>Will this program help me move into an AI role?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>It builds the AI skills that roles in your field ask for, and AI mock interviews help you practise talking about them. Your result also depends on your experience and the job market, so we do not promise a job or a promotion. See the <a href="#career">career path for your role</a>.</p>
+      </details>
+    </div>
+    <div class="qa__list" role="tabpanel" id="qa-p1" aria-labelledby="qa-t1" hidden>
+      <details name="qa-1">
+        <summary>Are the classes live or self-paced?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>Both. The lessons are self-paced, so you can pause when work gets busy and return to any lesson. You also get live sessions with industry experts and live weekend workshops.</p>
+      </details>
+      <details name="qa-1">
+        <summary>How much time will I need?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>The senior software developer curriculum has about 57 hours of lessons, practice and projects. You choose how to spread them over your weeks. The <a href="#curriculum">curriculum</a> shows the hours for every module.</p>
+      </details>
+      <details name="qa-1">
+        <summary>What will I build during the program?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>Senior software developers build an HR policy assistant that answers from company documents, a voice helpline, an AI agent that reviews code, and a secure version that is ready to launch.</p>
+      </details>
+      <details name="qa-1">
+        <summary>What help do I get if I am stuck?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>AI Buddy gives you guidance at any time, and you can bring your questions to the live sessions with <a href="#mentors">our mentors</a>.</p>
+      </details>
+    </div>
+    <div class="qa__list" role="tabpanel" id="qa-p2" aria-labelledby="qa-t2" hidden>
+      <details name="qa-2">
+        <summary>Which certificates will I get?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>Two: the Microsoft Azure AI Fundamentals credential, and a program completion certificate from HCL GUVI. You can see a <a href="#certification">sample of both</a>.</p>
+      </details>
+      <details name="qa-2">
+        <summary>When will I receive them?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>The HCL GUVI certificate comes after you complete the program. The Microsoft credential is earned by passing Microsoft’s own exam. For exam dates and fees, call <a href="tel:+919736097320">+91 9736097320</a>.</p>
+      </details>
+      <details name="qa-2">
+        <summary>Can I add them to my resume and LinkedIn?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>Yes. You can add both to your resume and your LinkedIn profile, so employers and colleagues can see what you completed.</p>
+      </details>
+      <details name="qa-2">
+        <summary>What are the free AI courses?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>You get 10+ extra AI courses, worth ₹25K, at no added cost when you join. Use them to keep learning alongside the main program. <a href="#bundle">See the courses</a>.</p>
+      </details>
+    </div>
+    <div class="qa__list" role="tabpanel" id="qa-p3" aria-labelledby="qa-t3" hidden>
+      <details name="qa-3">
+        <summary>What is the program fee?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>The program fee is ₹1,50,999, reduced from ₹2,39,999. The <a href="#pricing">pricing section</a> always shows the current fee.</p>
+      </details>
+      <details name="qa-3">
+        <summary>Can I pay in instalments?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>Yes. EMI options start at ₹5,499. Our program counselor can explain the plans and what you need to apply: <a href="tel:+919736097320">+91 9736097320</a>.</p>
+      </details>
+      <details name="qa-3">
+        <summary>What does the fee include?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>The self-paced lessons, visual simulator, real AI projects, live sessions with industry experts, AI Buddy, dual certification and 10+ AI courses worth ₹25K.</p>
+      </details>
+      <details name="qa-3">
+        <summary>How do I apply?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>Fill in the <a href="#enroll">application form</a> and our team will contact you. If you want to talk first, call our program counselor on <a href="tel:+919736097320">+91 9736097320</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<aside class="gb" aria-label="Apply for the program">
+  <div class="gb__in">
+    <p>Master AI skills for your role with this program</p>
+    <div class="gb__go">
+      <a class="gb__a" href="#enroll">Apply Now<img src="assets/faq/arrow.svg" alt=""></a>
+      <a class="gb__b" href="#syllabus">Download Syllabus</a>
+    </div>
+  </div>
+</aside>
+
+
+<script>
+// Hero video: visitors who ask their device for less motion see the still picture
+(function(){
+  var v=document.querySelector('video.hr__bg'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  function sync(){if(calm.matches){v.autoplay=false;v.pause();v.load()}else{var p=v.play();if(p)p.catch(function(){})}}
+  if(calm.matches)sync();
+  calm.addEventListener('change',sync);
+})();
+</script>
+<script>
+// Navbar menu on tablet and phone
+(function(){
+  var b=document.querySelector('.nv__burger'),m=document.getElementById('nv-menu');
+  function set(open){m.classList.toggle('is-open',open);b.setAttribute('aria-expanded',open)}
+  b.addEventListener('click',function(){set(!m.classList.contains('is-open'))});
+  m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
+<script>
+// Simulator section
+(function(){
+  var START=.56,SMALL=.6,TILT=38;  // where the small video sits (share of the screen), its size, its tilt in degrees
+  var MOVE=1.05,GLIDE=90;          // scroll needed to straighten it (in screens), smoothing in ms
+  var root=document.querySelector('.sm'),head=root.querySelector('.sm__head'),title=head.querySelector('h2');
+  var video=root.querySelector('.sm__video'),btn=root.querySelector('.sm__btn'),curves=root.querySelector('.sm__curves');
+  var wide=matchMedia('(min-width:1101px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  var goal=null,at=null,frame=0,last=0;
+  function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+  function ease(t){return t*t*(3-2*t)}
+
+  // one span per word, so the heading can appear word by word
+  var words=[head.querySelector('p')];
+  [].slice.call(title.childNodes).forEach(function(n){
+    if(n.nodeType===3){
+      var f=document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function(w){
+        if(!w.trim()){if(w)f.append(' ');return}
+        var s=document.createElement('span');s.textContent=w;f.append(s);words.push(s);
+      });
+      n.replaceWith(f);
+    }else if(n.tagName!=='BR')words.push(n);
+  });
+
+  // at = [heading reveal 0-1, small video arriving 0-1, straightening 0-1]
+  function draw(){
+    var pin=root.classList.contains('is-pinned'),view=root.firstElementChild.clientHeight,n=words.length;
+    words.forEach(function(w,i){
+      var t=ease(clamp(at[0]*(n+3)/3-i/3,0,1));
+      w.style.opacity=(.08+.92*t).toFixed(3);w.style.transform=t===1?'':'translateY('+((1-t)*26).toFixed(1)+'px)';
+    });
+    var p=ease(at[2]),low=1-p,y=pin?low*(view*START-video.offsetTop):0;
+    video.style.transform='translate3d(0,'+(y+(1-at[1])*70).toFixed(1)+'px,0) perspective(1300px) rotateX('+(low*TILT).toFixed(2)+'deg) scale('+(1-low*(1-(pin?SMALL:.82))).toFixed(4)+')';
+    if(pin){
+      // the heading rides up with the top edge of the video, so the two never touch
+      head.style.transform='translate3d(0,'+(-p*(view*START-video.offsetTop)).toFixed(1)+'px,0)';
+      head.style.opacity=clamp((.8-p)/.45,0,1).toFixed(3);
+      curves.style.opacity=clamp((p-.7)/.3,0,1).toFixed(3);
+      btn.style.opacity=clamp((p-.93)/.07,0,1).toFixed(3); // once the video has cleared it
+      btn.style.visibility=p<.93?'hidden':'';
+    }
+  }
+  function tick(t){
+    var k=1-Math.exp(-(last?Math.min(50,t-last):16)/GLIDE),moving=false;last=t;
+    at=at.map(function(v,i){v+=(goal[i]-v)*k;if(Math.abs(goal[i]-v)<.0008)return goal[i];moving=true;return v});
+    draw();
+    if(moving)frame=requestAnimationFrame(tick);else{frame=0;last=0}
+  }
+  function update(){
+    var live=!calm.matches,pin=live&&wide.matches;
+    if(pin!==root.classList.contains('is-pinned')||!live){
+      [head,btn,curves,video].concat(words).forEach(function(e){e.style.opacity=e.style.transform=e.style.visibility=''});
+    }
+    root.classList.toggle('is-live',live);root.classList.toggle('is-pinned',pin);
+    if(!live){cancelAnimationFrame(frame);frame=0;at=null;return}
+    var nav=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0,view=innerHeight-nav;
+    if(pin){
+      var gone=(nav-root.getBoundingClientRect().top)/view;
+      goal=[clamp((gone+.72)/.6,0,1),clamp((gone+.4)/.4,0,1),clamp((gone-.06)/MOVE,0,1)];
+    }else{
+      // phone and tablet: nothing is pinned, the video straightens as it comes up the screen
+      var h=(innerHeight-head.getBoundingClientRect().top)/innerHeight,b=(innerHeight-video.parentNode.getBoundingClientRect().top)/innerHeight;
+      goal=[clamp((h-.1)/.4,0,1),1,clamp((b-.1)/.5,0,1)];
+    }
+    if(!at){at=goal.slice();draw()}
+    else if(!frame)frame=requestAnimationFrame(tick);
+  }
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);calm.addEventListener('change',update);
+  update();
+
+  // play only while the video is on screen; with reduced motion the visitor starts it
+  video.controls=calm.matches;
+  new IntersectionObserver(function(e){
+    if(e[0].isIntersecting&&!calm.matches){var p=video.play();if(p)p.catch(function(){})}else video.pause();
+  }).observe(video);
+})();
+</script>
+<script>
+(function(){
+  var root=document.querySelector('.hl');
+
+  var wide=matchMedia('(min-width:1101px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+  // The first point rises from the bottom alone, and the second shows faintly
+  // as it settles. Once the first starts to leave, the others appear and the whole list glides up with the scroll, faded around the current point.
+  // "at" is the position in the list: 0 is the first point, 1.5 is halfway from the second to the third,
+  // and -1 is before the first point has come in.
+  var STEP=.38,FIRST=.24,GLIDE=90; // scroll per point and before the first one leaves (in screens), smoothing in ms
+  var BELOW=.55;                   // how far the first point rises (in screens)
+  var SHADE=[1,.34,.16,.07];       // opacity by distance from the current point
+  var over=root.querySelector('.hl__over'),points=over.querySelector('.hl__points');
+  var items=[].slice.call(points.children),icons=[].slice.call(over.querySelectorAll('.hl__icon'));
+  var lead=over.querySelector('.hl__lead');
+  var intro=[].slice.call(over.querySelectorAll('.hl__intro>p,.hl__lead'));
+  var at=null,goal=-1,view=0,frame=0,last=0;
+  function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+  function mix(list,x){var i=Math.min(list.length-1,Math.floor(x)),j=Math.min(list.length-1,i+1);return list[i]+(list[j]-list[i])*(x-i)}
+  // distance from the top of a Jones text box to the top of its capital letters
+  function capTop(el){var c=getComputedStyle(el);return parseFloat(c.lineHeight)/2-parseFloat(c.fontSize)*.425}
+  function draw(){
+    var now=Math.round(at),rise=Math.max(0,-at),second=clamp(1+at/.4,0,1),others=clamp(at*1.6,0,1);
+    var end=items.length-1,past=clamp((end-at)/.5,0,1); // the last point finishes alone
+    var tops=items.map(function(el){return el.offsetTop+capTop(el.querySelector('.hl__name'))});
+    // the current point's title starts level with the first line of the heading on the left
+    var start=lead.offsetTop+capTop(lead);
+    var y=start-mix(tops,Math.max(0,at))+rise*view*BELOW;
+    items.forEach(function(el,i){
+      var d=Math.min(3,Math.abs(i-at));
+      // the point nearest the zone is always fully inked, so stopping halfway never leaves two grey ones
+      var o=i===now?1:mix(SHADE,Math.max(1,d))*(i===0?1:i===1?second:others)*(i<end?past:1);
+      if(at<0&&i===0)o=clamp((.8-rise)/.6,0,1);
+      el.style.opacity=o.toFixed(3);
+      el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0) scale('+(1-.22*Math.min(1,d)).toFixed(4)+')';
+      icons[i].classList.toggle('is-in',i<=now);
+    });
+  }
+  function tick(t){
+    var dt=last?Math.min(50,t-last):16;last=t;
+    at+=(goal-at)*(1-Math.exp(-dt/GLIDE));
+    if(Math.abs(goal-at)<.001)at=goal;
+    draw();
+    if(at!==goal)frame=requestAnimationFrame(tick);else{frame=0;last=0}
+  }
+  function story(){
+    over.classList.toggle('is-pinned',wide.matches);
+    if(!wide.matches){
+      cancelAnimationFrame(frame);frame=0;last=0;at=null;
+      items.concat(intro).forEach(function(el){el.style.opacity=el.style.transform=''});return;
+    }
+    var nav=parseFloat(getComputedStyle(root).getPropertyValue('--nav'))||0,box=over.getBoundingClientRect();
+    if(!box.height)return;
+    view=innerHeight-nav;
+    var gone=(nav-box.top)/view;
+    // the left text goes from faint to full while the section arrives, line after line
+    intro.forEach(function(el,i){
+      var t=clamp(((gone+.7)/.65-i*.14)/.7,0,1);
+      el.style.opacity=t.toFixed(3);
+      el.style.transform=calm.matches||t===1?'':'translateY('+((1-t)*40).toFixed(1)+'px)';
+    });
+    if(gone<.2)goal=clamp((gone+.25)/.45,0,1)-1; // the first point is already rising as the section locks
+    else{
+      var x=clamp((gone-FIRST)/STEP,0,items.length-1),i=Math.floor(x),k=x-i;
+      goal=i+(k+k*k*(3-2*k))/2; // eases slightly around each point
+    }
+    if(at===null||calm.matches){at=goal;draw()}
+    else if(!frame){draw();if(at!==goal)frame=requestAnimationFrame(tick)}
+  }
+  addEventListener('scroll',story,{passive:true});addEventListener('resize',story);
+  if(document.fonts)document.fonts.ready.then(story);
+  story();
+
+  // Show the flag for India, the dial code for other countries
+  var cc=root.querySelector('.hl__cc'),sel=cc.querySelector('select');
+  function sync(){cc.classList.toggle('is-other',sel.value!=='+91')}
+  sel.addEventListener('change',sync);sync();
+
+  // Video
+  var media=root.querySelector('.hl__media'),id=media.getAttribute('data-yt'),play=media.querySelector('.hl__play');
+  if(id){
+    play.hidden=false;
+    play.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';
+      f.title='Video from Arun Prakash';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+      media.replaceChildren(f);
+    });
+  }
+})();
+</script>
+<script>
+// Numbers count up when the mouse enters the section, and once when they first scroll into view (phones have no mouse)
+(function(){
+  var TIME=1600; // ms
+  var root=document.querySelector('.wk'),nums=[].slice.call(root.querySelectorAll('[data-to]'));
+  var calm=matchMedia('(prefers-reduced-motion:reduce)'),running=false;
+  function show(t){nums.forEach(function(n){n.textContent=(n.dataset.to*t).toFixed(n.dataset.dec)+n.dataset.end})}
+  function run(){
+    if(running||calm.matches)return;
+    running=true;root.classList.add('is-counting');var start=0;
+    requestAnimationFrame(function step(now){
+      start=start||now;var t=Math.min(1,(now-start)/TIME);
+      show(1-Math.pow(1-t,3)); // slows down towards the end
+      if(t<1)requestAnimationFrame(step);else{running=false;root.classList.remove('is-counting')}
+    });
+  }
+  root.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')run()});
+  var seen=new IntersectionObserver(function(e){if(e[0].isIntersecting){seen.disconnect();run()}},{threshold:.6});
+  seen.observe(root.querySelector('.wk__stats'));
+})();
+</script>
+<script>
+// Curriculum: lessons, topics, accordion and role tabs
+(function(){
+const SIM='software-developer/index.html',DOC='syllabus/index.html';
+const D=[
+['Lesson 0','Setup: tools and a first test call','3hrs',[
+['Python 3.11 or newer','Check your version and install it if it is missing.'],
+['VS Code and Git','Set up the editor and the tool you use to submit work.'],
+['Ollama and two local models','Pull qwen2.5:3b to write answers and all-minilm for embeddings.'],
+['One test call','Run a short prompt and confirm your toolchain works.']],
+['1 skills check','1 quiz (3 of 4 to pass)'],0],
+['Project 1','HR Policy Assistant: your first RAG chatbot','10hrs',[
+['What an LLM does, and choosing models','Explain next-token prediction and temperature, and pick models by quality, speed, cost and data rules.'],
+['Prompts and system instructions','Write a prompt that answers only from given text, cites it and refuses otherwise.'],
+['Tokens and the context window','Count tokens, estimate cost and see why sending every document fails.'],
+['Loading and chunking documents','Read PDF, Word and Markdown files and split them into chunks that keep meaning.'],
+['Embeddings and vector databases','Turn text into vectors, then store, search and update them.'],
+['Retrieval, generation and grounding','Pick top-K, build the prompt and give cited answers or “I don’t know”.']],
+['11 quizzes','7 simulators','1 Project'],1],
+['Project 2','HR Voice Helpline: talk to your RAG bot','9hrs',[
+['How a voice agent works','Explain the speech-to-text, model and text-to-speech pipeline.'],
+['Speech-to-text','Choose and test a model for English spoken with Indian accents.'],
+['Turn-taking and interruptions','Explain how the agent knows when to speak and when to stop.'],
+['RAG in a voice pipeline','Reuse your Project 1 search and write answers that sound natural aloud.'],
+['Text-to-speech','Choose a voice and make numbers, names and acronyms sound right.'],
+['Latency, live audio and cost','Get the first word under about a second and estimate cost per call.']],
+['10 quizzes','3 simulators','1 Project'],1],
+['Project 3','GitHub PR Reviewer Agent: tools, agents and evals','20.5hrs',[
+['Calling LLM APIs and streaming','Call models reliably with retries and logging, and stream output token by token.'],
+['Few-shot, structured output and validation','Get JSON your code can trust, and repair or drop what fails.'],
+['Reading code changes and searching code','Read diffs, chunk code, and combine keyword and meaning search with reranking.'],
+['Measuring retrieval, cost and model choice','Build a golden set, measure recall and route models to control cost.'],
+['Agents, tool calling and the agent loop','Know when you need an agent, give it tools and build the loop with stop rules.'],
+['Harness, sandboxes, approval and MCP','Add budgets and permissions, run code safely and gate risky actions.'],
+['When agents go wrong','Defend against prompt injection and contain the damage.'],
+['Agent evals','Measure agents with repeated trials, pass@k and a suite that runs on every change.']],
+['23 quizzes','16 simulators','1 Project'],1],
+['Module 4','Multi-agent Architecture','4hrs',[
+['When to use more than one agent','Decide between one call, one agent and a team.'],
+['Multi-agent patterns','Build pipeline, supervisor, parallel and evaluator-loop teams.'],
+['Handoffs and the shared case file','Pass work between agents without losing facts or flooding context.'],
+['When agent teams go wrong','Recognise and stop the ways agent teams fail.'],
+['Agent frameworks','Know what LangGraph, OpenAI Agents SDK and CrewAI do, and when one is worth it.'],
+['Guided lab','Run, read and change a working agent team.']],
+['5 quizzes','4 simulators','1 guided lab'],1],
+['Project 5','Secure and Ship the HR Assistant','11hrs',[
+['Sign-in and roles','Know who is asking and what role they have.'],
+['Document-level permissions','Filter search so the model never sees what the user may not.'],
+['Prompt injection','Spot hidden instructions in questions and documents and limit what they can do.'],
+['Personal data, secrets and audit logs','Mask personal data, keep keys safe and record who saw what.'],
+['Evals, in tests and in CI','Score answers with test sets and an LLM judge, and block a release when scores drop.'],
+['Tracing, caching, fallbacks and deployment','See inside every request, cut cost and survive spikes and outages.']],
+['9 quizzes','8 simulators','1 Project'],1]
+];
+const S=b=>`<svg viewBox="0 0 340 170" aria-hidden="true">${b}</svg>`;
+const ILL=[
+[S(`<rect class="f" x="62" y="20" width="216" height="112" rx="8"/><path class="f" d="M44 138h252l-12 16H56z"/><text class="t" x="78" y="52">$ ollama pull qwen2.5:3b</text><text class="t" x="78" y="74">$ ollama run qwen2.5:3b</text><text class="t" x="78" y="98">Hello there, nice to meet!</text><circle class="g" cx="270" cy="26" r="17"/><path d="M262 26l6 6 10-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),'Your toolbox, ready','Python, VS Code, Git and a local model answering a first prompt.'],
+[S(`<rect class="f" x="12" y="50" width="52" height="68" rx="5"/><path class="o" d="M22 68h32M22 80h32M22 92h22"/><path class="o" d="M70 84h22m-6-5 6 5-6 5"/><rect class="f" x="98" y="48" width="44" height="18" rx="4"/><rect class="f" x="98" y="76" width="44" height="18" rx="4"/><rect class="f" x="98" y="104" width="44" height="18" rx="4"/><path class="o" d="M148 84h22m-6-5 6 5-6 5"/><circle class="f" cx="190" cy="58" r="6"/><circle class="f" cx="206" cy="98" r="6"/><circle class="g" cx="224" cy="72" r="7"/><circle class="f" cx="236" cy="110" r="6"/><circle class="f" cx="182" cy="108" r="6"/><path class="o" d="M252 84h14m-6-5 6 5-6 5"/><rect class="f" x="272" y="58" width="58" height="46" rx="10"/><path class="gl" d="M282 74h38M282 88h24"/>`),'From documents to cited answers','Policies are chunked, turned into vectors, searched and quoted in a reply.'],
+[S(`<rect class="f" x="40" y="36" width="34" height="62" rx="17"/><path class="o" d="M28 84a29 29 0 0 0 58 0M57 113v20M42 133h30"/><path class="o" d="M112 78v16" style="stroke-width:4"/><path class="o" d="M126 64v44" style="stroke-width:4"/><path class="o" d="M140 50v72" style="stroke-width:4"/><path class="o" d="M154 68v36" style="stroke-width:4"/><path class="o" d="M168 58v56" style="stroke-width:4"/><path class="o" d="M182 74v24" style="stroke-width:4"/><path class="o" d="M196 82v8" style="stroke-width:4"/><path class="gl" d="M210 86h20m-6-5 6 5-6 5"/><path class="f" d="M246 70h18l24-20v70l-24-20h-18z"/><path class="o" d="M300 74a14 14 0 0 1 0 22M308 64a26 26 0 0 1 0 42"/>`),'From a spoken question to a spoken answer','Speech in, your RAG search in the middle, speech out in about a second.'],
+[S(`<rect class="f" x="12" y="20" width="176" height="132" rx="8"/><rect x="20" y="58" width="160" height="20" rx="3" fill="var(--ok)" opacity=".28"/><rect x="20" y="98" width="160" height="20" rx="3" fill="var(--ok)" opacity=".28"/><path class="o" d="M28 40h70M28 68h110M28 88h80M28 108h124M28 134h56"/><path class="gl" d="M20 68h4M22 66v4"/><path class="o" d="M188 88l22-6"/><rect class="f" x="210" y="62" width="122" height="56" rx="10"/><path class="o" d="M224 82h78M224 96h54"/><circle class="g" cx="314" cy="50" r="14"/><path d="M307 50l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),'A reviewer that reads the diff','A read-only agent drafts line-level comments and waits for your approval.'],
+[S(`<path class="o" d="M170 56L70 108M170 56v54M170 56l100 52"/><path class="o" d="M92 124h56M192 124h56" stroke-dasharray="5 5"/><circle class="g" cx="170" cy="38" r="22"/><circle class="f" cx="62" cy="122" r="20"/><circle class="f" cx="170" cy="126" r="20"/><circle class="f" cx="278" cy="122" r="20"/><text class="t" x="128" y="12">supervisor</text><text class="t" x="52" y="160">fix</text><text class="t" x="160" y="164">test</text><text class="t" x="262" y="160">review</text>`),'A team with a supervisor','Agents hand work along a shared case file, with a developer approving.'],
+[S(`<rect class="f" x="12" y="46" width="84" height="22" rx="4"/><rect class="f" x="12" y="76" width="84" height="22" rx="4"/><rect class="f" x="12" y="106" width="84" height="22" rx="4"/><circle class="g" cx="26" cy="57" r="4"/><circle class="g" cx="26" cy="87" r="4"/><circle class="g" cx="26" cy="117" r="4"/><path class="o" d="M102 87h16m-6-5 6 5-6 5"/><path class="f" d="M170 16l52 18v46c0 30-22 50-52 64-30-14-52-34-52-64V34z"/><rect class="g" x="156" y="76" width="28" height="24" rx="4"/><path class="o" d="M161 76v-8a9 9 0 0 1 18 0v8"/><path class="o" d="M232 87h16m-6-5 6 5-6 5"/><rect class="f" x="254" y="48" width="76" height="78" rx="6"/><path class="o" d="M266 68h40M266 84h28"/><path class="gl" d="M266 108l7 7 14-16"/>`),'Safe on launch day','Roles, masking and audit logs wrap the assistant before 2,000 staff use it.']
+];
+const X=[
+["lesson-0","Everyday computer skills. No AI knowledge is needed.","A working local toolchain and one successful test call.","Install Python 3.11 or newer;Install VS Code and Git;Install Ollama and pull two models;Run one test call"],
+["project-1","Python basics, pip and venv, a terminal, JSON, REST calls and Git. No maths or machine learning.","A chat screen that answers HR questions from policy files, shows its sources and refuses what it cannot answer.","Meet the problem and play the finished bot|25;What an LLM actually does|25;Choosing models|30;Prompts and system instructions|30;Tokens|20;Context window|25;Loading and chunking documents|35;Embeddings|30;Vector databases|30;Retrieval and generation|35;Grounding, citations and “I don’t know”|25;Build your own RAG|190;Test and improve|70"],
+["project-2","A working Project 1, async Python, .env files, a microphone and headphones.","A voice agent that hears a question, searches the policies and answers aloud, with interruptions handled.","Meet the problem|25;How a voice agent works|25;Speech-to-text|30;Turn-taking and interruptions|30;RAG in a voice pipeline|35;Writing for the ear|25;Text-to-speech|20;Latency budget|35;WebRTC and LiveKit|20;Cost and privacy of voice|20;Build the voice helpline|190;Test and improve|70"],
+["project-3","Your Project 1 build, Pydantic and type hints, HTTP status codes, GitHub basics, regex, reading a diff, pytest and GitHub Actions.","A read-only agent that reviews a pull request, comments on the right lines and posts after you approve.","Meet the problem|25;Calling LLM APIs well|35;Streaming answers|25;Few-shot prompting|35;Structured output and JSON schema|50;Validation, repair and confidence|35;Duplicate detection with embeddings|30;Reading diffs, parsing and chunking|40;Keyword search (BM25)|30;Hybrid search and filters|35;Reranking|25;Measuring retrieval|35;Cost per task and model choice|30;What an agent is|35;Tool calling|50;The agent loop|50;The agent harness|50;Context engineering for agents|35;Sandboxes|35;Human approval and autonomy|35;MCP and connectors|40;When agents go wrong|35;Agent evals|55;Build the PR reviewer agent|315;Test and improve|70"],
+["module-4","Your Project 3 build and Python threads.","No new app: run, read and change a working agent team.","When to use more than one agent|20;Multi-agent patterns|40;Handoffs and the shared case file|30;When agent teams go wrong|25;Agent frameworks|30;Guided lab: run an agent team|65"],
+["project-5","Your Project 1 build, sign-in and JWT basics, FastAPI, Docker, Redis basics and GitHub Actions.","A signed-in, audited, containerised assistant with caching, fallbacks, tracing and CI evals.","Meet the problem: launch day|25;Sign-in and roles|25;Document-level permissions|30;Prompt injection|40;Personal data, secrets and audit logs|30;Evals and LLM-as-a-judge|40;Evals in CI|25;Tracing and monitoring|30;Caching, routing and cost|30;Fallbacks, load tests and deployment|35;Build: ship it|250;Test and improve|70"]
+];
+const fm=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+const T=[
+["Install Python 3.11 or newer|Check your version first and install it if it is missing.","Install VS Code and Git|The editor used in every lesson, and the tool you submit work with.","Install Ollama and pull two models|Run models locally: qwen2.5:3b writes answers and all-minilm creates embeddings.","Run one test call|Send a short prompt and confirm the toolchain works."],
+["1.1 x"],
+["2.1 x"],
+[],[],[]
+];
+T[1]=["Meet the problem and play the finished bot|Feel the HR team’s problem and see exactly what you will build.|25|s","What an LLM actually does|Explain next-token prediction and temperature, and why the same question gets different answers.|25|s","Choosing models: chat, embedding, local and API|Pick a chat model and an embedding model on quality, speed, cost and data rules.|30","Prompts and system instructions|Write a system prompt that answers only from given text, cites it, and refuses otherwise.|30","Tokens|Count tokens, read token IDs, and estimate cost from token counts.|20|s","Context window|Explain the context window and show why sending every document fails.|25|s","Loading and chunking documents|Read PDF, Word and Markdown files and split them into chunks that keep meaning together.|35|s","Embeddings|Turn text into vectors and explain why similar meanings land close together.|30|s","Vector databases|Store vectors with text and metadata, search them, and update them when a policy changes.|30","Retrieval and generation|Connect search and answer: pick top-K, build the prompt, and generate a cited answer.|35|s","Grounding, citations and “I don’t know”|Make every answer come from the documents, show where, and refuse when nothing fits.|25","Build your own RAG|Build the Sunleaf HR Assistant from scratch, locally, following the build guide.|190","Test and improve|Prove the bot works on new questions, and fix what fails.|70"];
+T[2]=["Meet the problem: HR’s phone rings all day|Feel why voice needs a different design, and hear the finished helpline.|25","How a voice agent works|Explain the speech-to-text, model and text-to-speech pipeline, and when a realtime model fits.|25|s","Speech-to-text|Choose and test a speech-to-text model for English spoken with Indian accents.|30|s","Turn-taking and interruptions|Explain how the agent knows when to speak and when to stop.|30","RAG in a voice pipeline|Add your Project 1 search so every answer comes from the policies.|35","Writing for the ear|Write instructions so answers sound natural when spoken.|25","Text-to-speech|Choose a voice and make numbers, names and acronyms sound right.|20|s","Latency budget|Measure each stage’s delay and get the first word under about a second.|35","Live audio: WebRTC and LiveKit rooms|Explain how audio travels between the caller and your agent.|20","Cost and privacy of voice|Estimate the cost per call and decide where callers’ voices may go.|20","Build: HR voice helpline|Build the voice agent on top of your Project 1 code.|190","Test and improve|Pass the spoken test set with fast, grounded answers.|70"];
+T[3]=["Meet the problem: pull requests waiting for review|Describe the code-review bottleneck, what a good review checks, and what an AI reviewer can and cannot take over.|25|s","Calling LLM APIs well|Call any chat model reliably: messages, parameters, timeouts, retries and usage logging.|35|s","Streaming answers|Stream output token by token and know when it helps and when it gets in the way.|25","Few-shot prompting|Steer a model with well-chosen examples, and prove they help.|35|s","Structured output and JSON schema|Get output your code can trust: a fixed shape, guaranteed by a schema, checked by a validator.|50|s","Validation, repair and confidence|Check output against real rules, repair what is fixable, and know how far to trust each answer.|35","Duplicate detection with embeddings|Find items that mean the same thing in different words, and stop an agent repeating itself.|30|s","Reading code changes: diffs, parsing and chunking|Read a unified diff, map its lines to file line numbers, and split code into meaningful chunks.|40|s","Keyword search (BM25)|Explain how BM25 ranks documents, and when keyword search beats meaning search.|30","Hybrid search and filters|Combine keyword and meaning search with reciprocal rank fusion, and narrow results with filters.|35|s","Reranking|Improve the top of a result list with a reranker, and know when it is worth the cost.|25|s","Measuring retrieval|Build a golden set, measure recall@k and MRR, and choose between search designs.|35|s","Cost per task and model choice|Measure what each task costs and route models to keep quality up and cost down.|30|s","What an agent is, and when you need one|Explain what makes a system an agent, and when a simpler design is better.|35","Tool calling|Give a model tools it uses correctly: clear definitions, validated arguments and recoverable errors.|50|s","The agent loop|Build the loop that makes a model an agent, with stop rules and guards.|50|s","The agent harness|Wrap the loop in permissions, budgets, context trimming, logging and a validated result.|50","Context engineering for agents|Decide what goes into the model’s context at each step, and what to drop.|35|s","Sandboxes: when agents run code|Isolate untrusted code, cut its network and secrets, and treat its output as data.|35|s","Human approval and autonomy|Choose how much an agent may do alone, and gate the actions that matter.|35|s","MCP and connectors|Explain the Model Context Protocol, use existing servers like GitHub’s, and publish your own tools.|40","When agents go wrong|Recognise how agents fail, defend against prompt injection, and contain the damage.|35|s","Agent evals|Measure an agent with repeated trials, pass@k and pass^k, and a suite that runs on every change.|55","Build: GitHub PR Reviewer Agent|Build, run and ship the reviewer: read a PR, review it, approve and post, then run it in GitHub Actions.|315","Test and improve|Prove the reviewer works on hard cases, measure it, and improve it with evidence.|70"];
+T[4]=["When to use more than one agent|Decide between one call, one agent and a team, and justify it.|20|s","Multi-agent patterns|Name and build the four team shapes: pipeline, supervisor, parallel and evaluator loop.|40|s","Handoffs and the shared case file|Pass work between agents without losing facts or flooding their context.|30|s","When agent teams go wrong|Recognise and stop the ways agent teams fail.|25|s","Agent frameworks: LangGraph, OpenAI Agents SDK, CrewAI|Know what agent frameworks do, and when one is worth it.|30","Guided lab: run an agent team|Run, read and change a working multi-agent team.|65"];
+T[5]=["Meet the problem: launch day for 2,000 staff|See your Project 1 bot leak and buckle, then the secured production version.|25|s","Sign-in and roles|Know who is asking and what role they have.|25","Document-level permissions|Filter search so the model never receives what the user may not see.|30|s","Prompt injection: attack and defend|Spot hidden instructions in questions and documents, and limit what they can do.|40|s","Personal data, secrets and audit logs|Mask personal data, keep keys safe, and record who saw what.|30|s","Evals: test sets, metrics and LLM-as-a-judge|Score answers for correctness, faithfulness and relevance.|40|s","Evals in CI|Block a release when the score drops.|25","Tracing and monitoring|See inside every request.|30|s","Caching, routing and cost|Stop paying twice and stay inside limits.|30","Fallbacks, load tests and deployment|Survive spikes, outages and upgrades, and run in containers.|35|s","Build: ship it|Secure the assistant and run it in production with all the safety nets.|250","Test and improve|Pass the attack set and launch day.|70|s"];
+const PH=['local-setup','hr-policy-assistant','hr-voice-helpline','pr-reviewer-agent','agent-team','secure-hr-assistant'].map(n=>`assets/curriculum/${n}.webp`); // one picture per module
+const root=document.querySelector('.cu'),list=root.querySelector('.cu__list'),at=document.getElementById('curriculum');
+const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0;
+const cards=i=>T[i].map((s,j)=>{const[t,o,m,sim]=s.split('|');return `<div class="c" style="--d:${Math.min(j,8)*.05}s"><i>${i}.${j+1}</i><div><b>${t}</b><span>${o}</span>${m?`<small>${fm(+m)}${sim?'<em>Simulator</em>':''}</small>`:''}</div></div>`}).join('');
+list.innerHTML=D.map((p,i)=>{const open=i===1,did=p[4].filter(x=>!/project|lab/i.test(x));return `<section class="proj${open?' open':''}" id="${X[i][0]}"><h3><button class="hd" type="button" aria-expanded="${open}" aria-controls="cu-b${i}"><span><small>Module ${i+1}</small><b>${/^Project/.test(p[0])?p[0]+': '+p[1]:p[1]}</b></span><span class="hr2">${p[2]}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h3>
+<div class="b2" id="cu-b${i}"${open?'':' hidden'}><div class="stk"><div class="top2"><div class="ill a${i}">${PH[i]?`<img src="${PH[i]}" width="1200" height="675" alt="">`:ILL[i][0]}</div>
+<div><h4>About the Project</h4><p class="ds">${ILL[i][2]}</p><p class="ds"><b>You build:</b> ${X[i][2]}</p>
+<h4 class="pt">What do you practice?</h4><ul class="pr">${did.map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="btns">${p[5]?`<a class="dk" href="${SIM}">Try simulator</a>`:''}<a href="${DOC}" target="_blank" rel="noopener">Download curriculum</a></div></div></div>
+<h4 class="tc">Topics covered</h4></div><div class="g2">${cards(i)}</div></div></section>`}).join('');
+// short list: the first SHOWN modules, then one faded out. "View all modules" (or a click on the faded one) shows the rest
+const SHOWN=3,all=root.querySelector('.cu__all'),faded=list.children[SHOWN];
+function short(on){
+  if(on)setOpen(faded,false);
+  list.classList.toggle('is-short',on);faded.inert=on;
+  all.setAttribute('aria-expanded',!on);all.firstChild.textContent=on?'View all modules':'View fewer modules';
+}
+all.addEventListener('click',()=>{const on=!list.classList.contains('is-short'),y=all.getBoundingClientRect().top;short(on);if(on)scrollBy({top:all.getBoundingClientRect().top-y,behavior:'instant'})}); // closing: the button stays under the finger
+list.addEventListener('click',e=>{if(e.target===list&&list.classList.contains('is-short'))short(false)});
+const head=()=>{const h=list.querySelector('.open .hd');if(h)list.style.setProperty('--h2h',h.offsetHeight+'px')};
+function setOpen(s,o){s.classList.toggle('open',o);s.classList.add('was-clicked');s.querySelector('.hd').setAttribute('aria-expanded',o);s.querySelector('.b2').hidden=!o;head()}
+list.addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;const s=b.closest('.proj'),o=s.classList.contains('open'),stuck=o&&s.getBoundingClientRect().top<navH();setOpen(s,!o);if(stuck)s.scrollIntoView()});
+// links such as #project-1 open that lesson
+function go(){const s=location.hash&&[...list.children].find(p=>'#'+p.id===location.hash);if(!s)return;short(false);setOpen(s,true);at.scrollIntoView();s.scrollIntoView()}
+addEventListener('hashchange',go);
+// keyboard focus must not land on tabs that are still hidden behind the people section
+root.addEventListener('focusin',()=>{if(root.parentNode.classList.contains('is-live')&&at.getBoundingClientRect().top>navH()+2)at.scrollIntoView()});
+
+const tabs=root.querySelector('.cu__tabs'),prev=root.querySelector('.is-prev'),next=root.querySelector('.is-next');
+const centre=(t,how)=>tabs.scrollTo({left:t.offsetLeft-(tabs.clientWidth-t.offsetWidth)/2,behavior:how});
+const ends=()=>{const st=tabs.scrollLeft<=4,e=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-4;tabs.classList.toggle('ls',!st);tabs.classList.toggle('rs',!e);prev.hidden=st;next.hidden=e};
+tabs.addEventListener('click',e=>{const t=e.target.closest('.cu__tab');if(!t)return;tabs.querySelectorAll('.cu__tab').forEach(b=>b.setAttribute('aria-selected',b===t));centre(t)});
+prev.addEventListener('click',()=>tabs.scrollBy({left:-tabs.clientWidth*.6}));
+next.addEventListener('click',()=>tabs.scrollBy({left:tabs.clientWidth*.6}));
+tabs.addEventListener('scroll',ends);
+const fit=()=>{head();if(innerWidth<=700)centre(tabs.querySelector('[aria-selected=true]'),'instant');ends()};
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;fit()}else{head();ends()}});
+short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+// People and roles. The section plays by itself when it arrives; only the pills' trip to the curriculum follows the scroll
+(function(){
+  // First everything except the pills fades out (FADE, in screens of scrolling), then the pills leave
+  var FADE=.34,TRAVEL=[.55,.7],LEAVE=[.14,.1,.04,.18,.2,.02],LEAVE_PHONE=[0.18,0.0,0.06,0.14,0.1,0.2],GLIDE=90; // LEAVE: each pill's own delay, chosen so their paths don't cross on top of each other
+  // The automatic part, in milliseconds: [start, length, delay between items]. SHOW = total length.
+  // Background fades in, photos pop up, pills appear NEAR their place and glide in, each photo turns to colour as its pill arrives
+  var BACK=[0,600,30],POP=[200,600,70],FLY=[300,1300,90],COLOUR=[1340,600,90],SHOW=2400,NEAR=170,NEAR_PHONE=70;
+  var HEAD=[0,500,0]; // phones: heading, photos and pills start together, see times()
+  var PLAY=-.08,REWIND=-.3,small=null,LANDED=1.53+FADE; // where it starts, where it resets, and where the pills have landed, in screens from the point the section locks
+  var wrap=document.querySelector('.pc'),root=wrap.querySelector('.pp'),stage=root.querySelector('.pp__stage'),title=root.querySelector('.pp__title');
+  function all(q){return [].slice.call(root.querySelectorAll(q))}
+  var cells=all('.pp__cell'),glows=all('.pp__glow'),photos=all('.pp__photo'),tags=all('.pp__tag');
+  var dim=glows.map(function(g){return parseFloat(g.style.opacity)||1});
+  var phone=matchMedia('(max-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  var cu=wrap.querySelector('.cu'),row=cu.querySelector('.cu__tabs'),tabs=[].slice.call(row.children),HOLD=parseFloat(getComputedStyle(wrap).getPropertyValue('--hold'));
+  var bg=root.querySelector('.pp__bg'),side=root.querySelector('.pp__frame'),intro=[].slice.call(cu.querySelectorAll('.cu__eb,h2')),list=cu.querySelector('.cu__body'),arrows=[].slice.call(cu.querySelectorAll('.cu__go'));
+  // one flying pill per role: it carries both names and swaps them on the way
+  var flies=tags.map(function(tag,i){
+    var tab=row.querySelector('[data-from="'+i+'"]'),el=document.createElement('div');
+    el.className='pp__fly';el.setAttribute('aria-hidden','true');el.style.display='none';
+    el.innerHTML='<span></span><span></span>';el.firstChild.textContent=tag.textContent;el.lastChild.textContent=tab.textContent;
+    stage.appendChild(el);
+    return {el:el,a:el.firstChild,b:el.lastChild,tag:tag,pill:tag.querySelector('span'),cursor:tag.querySelector('img'),tab:tab};
+  });
+  var goal=0,at=null,frame=0,last=0,moved=false,show=0,want=0,done=false;
+  // phones: one short, shared start while the section is still scrolling in
+  function times(){
+    if(small===phone.matches)return;
+    var full=show===SHOW;small=phone.matches;
+    if(small){BACK=[0,500,12];POP=[0,500,25];FLY=[0,650,25];COLOUR=[450,400,25];SHOW=1000;PLAY=-.42;REWIND=-.7}
+    else{BACK=[0,600,30];POP=[200,600,70];FLY=[300,1300,90];COLOUR=[1340,600,90];SHOW=2400;PLAY=-.08;REWIND=-.3}
+    if(full)show=want=SHOW;else show=Math.min(show,SHOW);
+  }
+  function clamp(x){return Math.min(1,Math.max(0,x))}
+  function timed(t,i){return clamp((show-t[0]-i*t[2])/t[1])}
+  function out(t){return 1-Math.pow(1-t,3)}
+  function pop(t){var c=1.6;t-=1;return 1+(c+1)*t*t*t+c*t*t} // overshoots a little, then settles
+  function draw(){
+    var arrive=clamp((at+.62)/.5);
+    title.style.opacity=(small?out(timed(HEAD,0)):.1+.9*arrive).toFixed(3);
+    cells.forEach(function(e,i){var t=out(timed(BACK,i));e.style.opacity=t.toFixed(3);e.style.scale=(.7+.3*t).toFixed(3)});
+    glows.forEach(function(e,i){e.style.opacity=(dim[i]*out(timed(BACK,i))).toFixed(3)});
+    photos.forEach(function(e,i){
+      var t=timed(POP,i),c=timed(COLOUR,i);
+      e.style.opacity=clamp(t*3).toFixed(3);e.style.scale=(t?Math.max(0,pop(t)):0).toFixed(3);
+      e.style.filter=c<1?'grayscale('+(1-c).toFixed(3)+')':'none';
+    });
+    // pills fade in a short way out, always inside the screen, then ease into place
+    var half=innerWidth/2/(parseFloat(stage.style.getPropertyValue('--k'))||1),mid=tags[0].offsetParent.offsetWidth/2,near=phone.matches?NEAR_PHONE:NEAR;
+    var room=tags.map(function(e){
+      var w=e.offsetWidth,x=e.offsetLeft-(phone.matches?w/2:0)-mid;
+      return Math.max(0,Math.min(near,(e.classList.contains('is-right')?half-x-w:half+x)-10));
+    });
+    tags.forEach(function(e,i){
+      var t=timed(FLY,i),left=t<.5?1-4*t*t*t:4*Math.pow(1-t,3),side=e.classList.contains('is-right')?1:-1;
+      e.style.opacity=clamp(t*4).toFixed(3);
+      e.style.translate=left?(side*left*room[i]).toFixed(1)+'px '+(left*near*(i<2?-.3:i<4?.25:.35)).toFixed(1)+'px':'none';
+    });
+    travel();
+  }
+  function mix(a,b,t){return a+(b-a)*t}
+  function rgba(a,b,t){return 'rgba('+a.map(function(v,i){return mix(v,b[i],t).toFixed(i<3?0:3)}).join()+')'}
+  // people section clears while the pills stay, then each pill glides onto its curriculum tab, the rest of the curriculum fades in around them
+  function travel(){
+    var on=at>TRAVEL[0];
+    if(!on&&!moved)return;
+    moved=on;
+    cu.style.pointerEvents=at<HOLD-.2?'none':'';
+    if(!on){rest(true);return}
+    var S=stage.getBoundingClientRect(),C=cu.getBoundingClientRect(),R=row.getBoundingClientRect(),k=parseFloat(stage.style.getPropertyValue('--k'))||1,fade=innerWidth<=700?44:110;
+    var spots=flies.map(function(f){
+      var a=f.pill.getBoundingClientRect(),b=f.tab.getBoundingClientRect(),ca=getComputedStyle(f.pill),cb=getComputedStyle(f.tab);
+      return {x:a.left-S.left,y:a.top-S.top,w:a.width,h:a.height,X:b.left-C.left,Y:b.top-C.top,W:b.width,H:b.height,s:parseFloat(ca.fontSize)*k,z:parseFloat(cb.fontSize),
+        dark:f.tab.getAttribute('aria-selected')==='true',
+        whole:b.left>=R.left+(row.classList.contains('ls')?fade:0)-1&&b.right<=R.right-(row.classList.contains('rs')?fade:0)+1}; // false = tab sits in the faded edge of the row
+    });
+    var go=TRAVEL[0]+FADE,gone=clamp((at-TRAVEL[0])/FADE),stay=(1-gone).toFixed(3);
+    stage.style.background='none';
+    bg.style.opacity=title.style.opacity=side.style.opacity=stay;
+    photos.forEach(function(e){e.style.opacity=(e.style.opacity*stay).toFixed(3);e.style.scale=(e.style.scale*(1-.14*gone)).toFixed(3)});
+    var r=clamp((at-go-.42)/.4),u=clamp((at-go-.6)/.36),lone=clamp((at-go-.75)/.16);
+    intro.forEach(function(e){e.style.opacity=r.toFixed(3);e.style.translate=r<1?'0 '+(28*(1-out(r))).toFixed(1)+'px':''});
+    list.style.opacity=u<1?u.toFixed(3):'';list.style.translate=u<1?'0 '+(56*(1-out(u))).toFixed(1)+'px':'';
+    arrows.forEach(function(e){e.style.opacity=u.toFixed(3)});
+    tabs.forEach(function(e){if(!e.dataset.from)e.style.opacity=lone.toFixed(3)});
+    flies.forEach(function(f,i){
+      var p=spots[i],t=clamp((at-go-(phone.matches?LEAVE_PHONE:LEAVE)[i])/TRAVEL[1]),e=t*t*(3-2*t),n=clamp((t-.25)/.35),same=f.a.textContent===f.b.textContent,size=mix(p.s,p.z,e),there=t===1;
+      f.pill.style.visibility=t?'hidden':'';
+      f.cursor.style.opacity=stay;
+      f.el.style.display=t&&!there?'':'none';
+      f.tab.style.opacity=there?'':p.whole?0:clamp((t-.7)/.3).toFixed(3);
+      if(!t||there)return;
+      f.el.style.opacity=(f.tag.style.opacity*(p.whole?1:1-clamp((t-.55)/.35))).toFixed(3);
+      f.el.style.width=mix(p.w,p.W,e).toFixed(2)+'px';f.el.style.height=mix(p.h,p.H,e).toFixed(2)+'px';
+      f.el.style.transform='translate('+mix(p.x,p.X,e).toFixed(2)+'px,'+mix(p.y,p.Y,e).toFixed(2)+'px)';
+      f.el.style.background=rgba([74,74,74,.8],p.dark?[10,10,10,1]:[255,255,255,1],n);
+      f.el.style.borderColor=rgba([74,74,74,0],p.dark?[10,10,10,1]:[231,233,232,1],n);
+      f.a.style.cssText='color:#fff;font-size:'+p.s+'px;font-weight:500;opacity:'+(same?0:1-clamp(n*1.5)).toFixed(3)+';transform:translate(-50%,-50%) scale('+(size/p.s).toFixed(4)+')';
+      f.b.style.cssText='color:'+(p.dark?'#fff':rgba([255,255,255,1],[20,24,27,1],n))+';font-size:'+p.z+'px;opacity:'+(same?1:clamp(n*1.5-.5)).toFixed(3)+';transform:translate(-50%,-50%) scale('+(size/p.z).toFixed(4)+')';
+    });
+  }
+  // back to the state before the pills leave; waiting = curriculum stays invisible under the people section
+  function rest(waiting){
+    var o=waiting?0:'';
+    stage.style.background=bg.style.opacity=side.style.opacity='';
+    intro.concat(list,arrows,tabs).forEach(function(e){e.style.opacity=o;e.style.translate=''});
+    flies.forEach(function(f){f.el.style.display='none';f.pill.style.visibility=f.cursor.style.opacity=''});
+  }
+  function tick(t){
+    if(Math.abs(goal-at)>1.4){at=goal;if(at>TRAVEL[0])show=SHOW} // a jump (menu link), not a scroll
+    var dt=last?Math.min(50,t-last):16;last=t;
+    at+=(goal-at)*(1-Math.exp(-dt/GLIDE));
+    if(Math.abs(goal-at)<.0008)at=goal;
+    if(at>=PLAY)want=SHOW;else if(at<REWIND)want=0; // scrolling back above the section rewinds it, so it can play again
+    if(show<want)show=Math.min(want,show+dt);else if(show>want)show=Math.max(want,show-dt*4);
+    if(show===SHOW)hold(false);
+    draw();
+    if(at>=LANDED){settle();return}
+    if(at!==goal||show!==want)frame=requestAnimationFrame(tick);else{frame=0;last=0}
+  }
+  // while the section plays, scrolling further down waits; scrolling up always works
+  var held=false,touch=0;
+  function hold(on){
+    if(on===held)return;held=on;
+    var f=on?addEventListener:removeEventListener;
+    f('wheel',onWheel,{passive:false});f('touchstart',onTouch,{passive:true});f('touchmove',onMove,{passive:false});f('keydown',onKey);
+  }
+  function onWheel(e){if(e.deltaY>0&&!e.ctrlKey&&e.cancelable)e.preventDefault()}
+  function onTouch(e){touch=e.touches[0].clientY}
+  function onMove(e){if(e.touches.length===1&&e.touches[0].clientY<touch&&e.cancelable)e.preventDefault()}
+  function onKey(e){if(/^(ArrowDown|PageDown|End)$/.test(e.key)||e.key===' '&&!e.shiftKey&&e.target===document.body)e.preventDefault()}
+  // plays once per visit: when the pills have landed, the people section turns into a normal, still section in its
+  // finished state above the curriculum; the scroll position is corrected so nothing moves on screen
+  function settle(ref){
+    done=true;ref=ref||cu;
+    var y=ref.getBoundingClientRect().top;
+    update();
+    var shift=ref.getBoundingClientRect().top-y;
+    scrollTo({top:scrollY+shift,behavior:'instant'});
+  }
+  // a link is about to glide past this section: go to the finished state first, so nothing holds the scroll
+  wrap.addEventListener('finish',function(){if(!done&&!calm.matches)settle(at<TRAVEL[0]?stage:cu)});
+  function update(){
+    times();
+    var live=!calm.matches&&!done;wrap.classList.toggle('is-live',live);
+    var w=stage.clientWidth,h=stage.clientHeight;
+    if(phone.matches){ // heading (real size) + 58px + photos, centred together in the screen
+      var th=title.offsetHeight,k=Math.min(1.5,w/372,(h-th-86)/330);
+      stage.style.setProperty('--k',k);stage.style.setProperty('--sy',(th+58+Math.max(14,(h-th-58-360*k)/2)).toFixed(1)+'px');
+    }else stage.style.setProperty('--k',Math.min(1,w/1160,h/745));
+    if(!live){
+      cancelAnimationFrame(frame);frame=0;at=null;
+      cells.concat(photos,tags,title).forEach(function(e){e.style.opacity=e.style.scale=e.style.translate=e.style.filter=''});
+      glows.forEach(function(e,i){e.style.opacity=dim[i]});rest();hold(false);cu.style.pointerEvents='';moved=false;return;
+    }
+    var nav=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0;
+    var before=goal,pos=goal=Math.min(HOLD,Math.max(-1,(nav-root.getBoundingClientRect().top)/h));
+    if(at===null){at=goal;show=want=at>=PLAY?SHOW:0;moved=true;draw();if(at>=LANDED){settle();return}}
+    else if(pos-before>1&&pos>TRAVEL[0])show=want=SHOW; // a menu link jumped past: don't hold it back
+    var playing=pos>=PLAY&&show<SHOW;
+    hold(playing&&pos>=0);
+    if(playing&&pos>.3){goal=.3;scrollTo({top:scrollY-(pos-.05)*h,behavior:'instant'})} // the stage is pinned here, so this is not visible
+    if(at!==goal&&!frame)frame=requestAnimationFrame(tick);
+  }
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);calm.addEventListener('change',update);
+  if(document.fonts)document.fonts.ready.then(update);
+  update();
+})();
+</script>
+<script>
+// Career path: [role, 4 AI skills to build, 5 roles to target] - edit the words here
+(function(){
+  var ROLES=[
+    ["Senior Software Engineer", ["LLM APIs & prompting", "Embeddings & RAG", "AI agents & tool calling", "LLM evaluation & deployment"], ["Senior AI Software Engineer", "Generative AI Engineer", "Applied AI Engineer", "AI Platform Engineer", "AI Solutions Architect"]],
+    ["HR Manager", ["AI-assisted hiring", "HR policy chatbots", "People analytics with AI", "Responsible AI in HR"], ["People Analytics Lead", "HR Technology Manager", "AI Talent Acquisition Lead", "HR Transformation Manager", "AI Learning Lead"]],
+    ["Marketing Manager", ["Prompting for content", "AI campaign automation", "Customer insights with AI", "AI personalisation"], ["AI Marketing Manager", "Growth Marketing Lead", "Marketing Automation Manager", "AI Content Strategist", "Marketing Analytics Lead"]],
+    ["Program Manager", ["AI project scoping", "AI agents for planning", "Risk forecasting with AI", "AI governance & rollout"], ["AI Program Manager", "AI Product Manager", "AI Transformation Lead", "AI Delivery Manager", "AI Governance Lead"]],
+    ["Operations Manager", ["Process mapping for AI", "Workflow automation", "Demand forecasting with AI", "AI agents for operations"], ["AI Operations Manager", "Intelligent Automation Lead", "Process Excellence Manager", "Supply Chain Analytics Lead", "Transformation Manager"]],
+    ["Finance Manager", ["AI financial modelling", "Forecasting with AI", "Automated reporting", "Fraud & risk detection"], ["AI Finance Manager", "FP&A Analytics Lead", "Finance Automation Manager", "Risk Analytics Manager", "Finance Transformation Lead"]]
+  ];
+  var root=document.querySelector('.cp'),pick=root.querySelector('.cp__pick'),menu=root.querySelector('.cp__menu'),opts=[].slice.call(menu.children);
+  var skills=root.querySelectorAll('.cp__skills span'),goals=root.querySelectorAll('.cp__goals span');
+  var calm=matchMedia('(prefers-reduced-motion:reduce)'),now=0,timer=0;
+  function fill(){
+    ROLES[now][1].forEach(function(t,i){skills[i].textContent=t});
+    ROLES[now][2].forEach(function(t,i){goals[i].textContent=t});
+  }
+  // restarts the whole flow: lines to the skills, skills, lines to the roles, roles
+  function play(){root.classList.remove('is-wait','is-out','is-play');void root.offsetWidth;root.classList.add('is-play')}
+  function choose(i){
+    toggle(false);pick.focus({preventScroll:true});
+    if(i===now)return;
+    now=i;
+    opts.forEach(function(o,j){o.setAttribute('aria-selected',j===i)});
+    pick.firstElementChild.textContent=ROLES[i][0];pick.setAttribute('aria-label','Your role: '+ROLES[i][0]);
+    if(seen)seen.disconnect();clearTimeout(timer);
+    if(calm.matches){fill();return}
+    root.classList.remove('is-play');root.classList.add('is-out');
+    timer=setTimeout(function(){fill();play()},190);
+  }
+  function toggle(on){
+    menu.hidden=!on;pick.setAttribute('aria-expanded',on);
+    if(on){opts[now].focus({preventScroll:true});menu.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'})}
+  }
+  pick.addEventListener('click',function(){toggle(menu.hidden)});
+  pick.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();toggle(true)}});
+  menu.addEventListener('click',function(e){var i=opts.indexOf(e.target.closest('li'));if(i>=0)choose(i)});
+  menu.addEventListener('keydown',function(e){
+    var i=opts.indexOf(document.activeElement),n=opts.length,to={ArrowDown:(i+1)%n,ArrowUp:(i+n-1)%n,Home:0,End:n-1}[e.key];
+    if(to!==undefined){e.preventDefault();opts[to].focus()}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}
+    else if(e.key==='Escape'){toggle(false);pick.focus()}
+    else if(e.key==='Tab')toggle(false);
+  });
+  document.addEventListener('click',function(e){if(!menu.hidden&&!pick.parentNode.contains(e.target))toggle(false)});
+  // first run when the diagram comes into view
+  var seen=null;
+  if(!calm.matches&&window.IntersectionObserver){
+    root.classList.add('is-wait');
+    seen=new IntersectionObserver(function(a){if(a[0].isIntersecting){seen.disconnect();play()}},{threshold:.35});
+    seen.observe(root.querySelector('.cp__map'));
+  }
+})();
+</script>
+<script>
+// Program highlights: plays once when it comes into view. ROWS = when each row of cards starts, in seconds
+(function(){
+  var ROWS=[1.05,1.95],root=document.querySelector('.ph'),items=[].slice.call(root.querySelectorAll('[data-a]'));
+  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  root.classList.add('is-ready');
+  var wide=matchMedia('(min-width:1001px)').matches;
+  function show(e){e.classList.add('is-in')}
+  if(wide){
+    items.forEach(function(e){if(e.dataset.i)e.style.setProperty('--d',(ROWS[e.dataset.i>2?1:0]+(e.dataset.i%3)*.08).toFixed(2)+'s')});
+    var o=new IntersectionObserver(function(a){if(a[0].isIntersecting){o.disconnect();items.forEach(show)}},{threshold:.35});
+    o.observe(root.querySelector('.ph__map'));
+  }else{ // small screens: each card plays when it is reached
+    var each=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){each.unobserve(x.target);[].forEach.call(x.target.matches('li')?x.target.children:items.filter(function(e){return !e.dataset.i}),show)}})},{threshold:.3});
+    each.observe(root.querySelector('.ph__top'));
+    [].forEach.call(root.querySelectorAll('.ph__grid li'),function(e){each.observe(e)});
+  }
+})();
+</script>
+<script>
+// AI course bundle and mentors: the green bar follows the row; the row can also be dragged with the mouse, or moved from the bar
+['.bn','.mt'].forEach(function(name){
+  var row=document.querySelector(name+'__row'),bar=document.querySelector(name+'__bar'),thumb=bar.querySelector('b');
+  function max(){return row.scrollWidth-row.clientWidth}
+  function follow(){thumb.style.transform='translateX('+(max()>0?Math.min(1,Math.max(0,row.scrollLeft/max()))*(bar.clientWidth-thumb.offsetWidth):0).toFixed(1)+'px)'}
+  row.addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);follow();
+  function drag(el,start,move){
+    el.addEventListener('pointerdown',function(e){
+      if(e.button||(el===row&&e.pointerType!=='mouse'))return;
+      var from=start(e);row.classList.add('is-drag');
+      function go(ev){move(ev,from)}
+      function end(){removeEventListener('pointermove',go);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);
+        // glide to the nearest card instead of jumping when snapping comes back
+        var step=row.children[1].offsetLeft-row.children[0].offsetLeft,to=Math.min(max(),Math.round(row.scrollLeft/step)*step);
+        row.scrollTo({left:to,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+        setTimeout(function(){row.classList.remove('is-drag')},450);
+      }
+      addEventListener('pointermove',go);addEventListener('pointerup',end);addEventListener('pointercancel',end);
+      if(el===bar)go(e);
+    });
+  }
+  drag(row,function(e){return {x:e.clientX,left:row.scrollLeft}},function(e,f){row.scrollLeft=f.left-(e.clientX-f.x)});
+  drag(bar,function(){return 0},function(e){var r=bar.getBoundingClientRect(),w=thumb.offsetWidth;row.scrollLeft=(e.clientX-r.left-w/2)/(r.width-w)*max()});
+});
+</script>
+<script>
+// FAQ topics, and the floating apply bar
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.qa__tabs button'));
+  function show(i,focus){
+    tabs.forEach(function(t,j){
+      t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=j!==i;
+    });
+    if(focus)tabs[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i)});
+    t.addEventListener('keydown',function(e){
+      var to={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+      if(to===undefined)return;
+      e.preventDefault();show((to+tabs.length)%tabs.length,true);
+    });
+  });
+  // the bar stays away from the form and the curriculum animation, which come before the career path
+  var bar=document.querySelector('.gb'),from=document.getElementById('career'),wait=0;
+  function check(){wait=0;bar.classList.toggle('is-on',from.getBoundingClientRect().top<innerHeight*.5)}
+  function ask(){if(!wait)wait=requestAnimationFrame(check)}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);check();
+})();
+</script>
+<script>
+// Career path cards: the stories play only while a card is on screen
+(function(){
+  var root=document.querySelector('.sc'),cards=[].slice.call(root.querySelectorAll('.sc__card'));
+  if(window.IntersectionObserver){
+    root.classList.add('is-ready');
+    var see=new IntersectionObserver(function(list){list.forEach(function(e){e.target.classList.toggle('is-on',e.isIntersecting)})},{threshold:.2});
+    cards.forEach(function(c){see.observe(c)});
+  }
+  // a card opens its course page: a sheet slides up over this page, then the course page takes over from the top
+  var sheet=document.createElement('div');sheet.className='sc__sheet';sheet.setAttribute('aria-hidden','true');document.body.appendChild(sheet);
+  function rise(e,href,name){
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    e.preventDefault();
+    sheet.innerHTML='<p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><em>Go back to homepage</em><i>Homepage</i><span>/</span><b>'+name+'</b></p>';
+    sheet.offsetHeight;sheet.classList.add('is-up');
+    setTimeout(function(){location.href=href+'?from=paths'},560);
+  }
+  cards.forEach(function(card){
+    var go=card.querySelector('.sc__go');
+    go.addEventListener('click',function(e){rise(e,go.getAttribute('href'),card.querySelector('h3').textContent)});
+  });
+  // "Try simulator" inside the curriculum opens the Software Developer page the same way
+  document.querySelector('.cu').addEventListener('click',function(e){
+    var a=e.target.closest('.btns .dk');
+    if(a)rise(e,a.getAttribute('href'),'Software Developer');
+  });
+  // coming back with the browser's back button: put the sheet away
+  addEventListener('pageshow',function(){sheet.classList.remove('is-up')});
+})();
+</script>
+<script>
+// Every link to a section of this page glides there (plain jump with reduced motion)
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var to=document.getElementById(a.getAttribute('href').slice(1)),people=document.querySelector('.pp'),page=document.documentElement;
+  if(!to)return;
+  if(people.compareDocumentPosition(to)&4)people.parentNode.dispatchEvent(new Event('finish')); // 4 = the target comes after the people section
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  page.style.scrollBehavior='smooth';
+  setTimeout(function(){page.style.scrollBehavior=''},100);
+});
+</script>
+<script src="lead-popup.js"></script>
+</body>
+</html>

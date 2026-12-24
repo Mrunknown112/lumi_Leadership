@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumi developer curriculum</title>
+<meta name="claude:search" content="An accordion curriculum for a developer AI course: setup, a RAG chatbot, a voice helpline, a GitHub pull request reviewer agent, a multi-agent module and a secured production launch. Each project lists its prerequisites, what you build, topic cards, every step as a card with its time and a simulator marker, hours, quizzes and project, with simulator and download buttons, plus a progress tracker. Similar to a course syllabus or learning path page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/static/split/WantedSans.min.css">
+<style>
+@font-face{font-family:'Jones';src:url('fonts/Jones-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#14181b;--soft:#5d6770;--line:#e7e9e8;--panel:#f8f9f8;--card:#f5f9f6;--cline:#dce5de;--chip:#e6eee8;--ok:#2f7d4f;--btn:#0a0a0a;--btnink:#fff;--focus:#2b6fd6;--tag:#edfad7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151716;--ink:#ecefed;--soft:#a3adb0;--line:#2a2e2c;--panel:#1b1e1c;--card:#202522;--cline:#2f3632;--chip:#2a312d;--ok:#5fcf8c;--btn:#f2f4f3;--btnink:#111;--focus:#7aa7ff;--tag:#24392b}}
+:root[data-theme="dark"]{--bg:#151716;--ink:#ecefed;--soft:#a3adb0;--line:#2a2e2c;--panel:#1b1e1c;--card:#202522;--cline:#2f3632;--chip:#2a312d;--ok:#5fcf8c;--btn:#f2f4f3;--btnink:#111;--focus:#7aa7ff;--tag:#24392b}
+html:root:root:root{color-scheme:light;--bg:#fff;--ink:#14181b;--soft:#5d6770;--line:#e7e9e8;--panel:#f8f9f8;--card:#f5f9f6;--cline:#dce5de;--chip:#e6eee8;--ok:#2f7d4f;--btn:#0a0a0a;--btnink:#fff;--focus:#2b6fd6;--tag:#edfad7}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Outfit',system-ui,Arial,sans-serif}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.top{display:flex;justify-content:center;padding:28px 16px 24px}
+select{width:min(520px,100%);height:56px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:19px}
+.list{border-top:1px solid var(--line)}
+.proj{border-bottom:1px solid var(--line)}
+.proj.open{background:var(--panel)}
+.hd{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px max(20px,calc((100% - 1040px)/2));background:none;border:0;text-align:left;cursor:pointer}
+.hd small{display:block;color:var(--soft);font-size:15px}
+.hd b{font-weight:500;font-size:21px}
+.hd .r{display:flex;align-items:center;gap:14px;color:var(--soft);font-size:15px;white-space:nowrap}
+.hd svg{width:18px;height:18px;transition:transform .2s}
+.open .hd svg{transform:rotate(180deg)}
+.open .hd{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bd{padding:24px max(20px,calc((100% - 1040px)/2)) 28px}
+.bd h4{font-weight:500;font-size:18px;margin:6px 0 16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.c{display:flex;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--cline);border-radius:10px}
+.c i{flex:none;font-style:normal;font-size:14px;color:var(--soft);background:var(--chip);border-radius:6px;height:30px;min-width:34px;display:grid;place-items:center}
+.c b{display:block;font-weight:500;font-size:19px;line-height:1.3}
+.c span{display:block;color:var(--soft);margin-top:4px;line-height:1.55}
+.pr{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 24px;padding:0;list-style:none;color:var(--soft)}
+.pr li::before{content:"✓";color:var(--ok);margin-right:8px}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:24px}
+.ft p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btns a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:500}
+.btns a.dk{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.ill{display:flex;gap:28px;align-items:center;margin:0 0 28px;padding:18px 24px;border:1px solid var(--cline);border-radius:12px;background:var(--card)}
+.ill svg{flex:none;width:min(340px,46%);height:auto}
+.ill b{display:block;font-weight:500;font-size:20px;line-height:1.3}
+.ill p{margin:6px 0 0;color:var(--soft)}
+.o{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:var(--chip);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.g{fill:var(--ok);stroke:none}
+.gl{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.t{fill:var(--soft);font:11px 'Outfit',system-ui,sans-serif}
+.c i{padding:0 8px;min-width:44px;white-space:nowrap}
+.c small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.c small em{font-style:normal;color:var(--ok);margin-left:10px}
+.hero{max-width:1040px;margin:0 auto;padding:4px 20px 24px;text-align:center}
+.hero h1{font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0}
+.hero p{margin:10px auto 0;color:var(--soft);max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:18px 0;color:var(--soft)}
+.stats b{color:var(--ink);font-weight:500;font-size:20px;margin-right:6px}
+.prog{display:flex;align-items:center;gap:14px;max-width:600px;margin:0 auto}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+#pc{white-space:nowrap;color:var(--soft);font-size:15px}
+#all{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.how{max-width:1040px;margin:0 auto 28px;padding:0 20px}
+.how summary{cursor:pointer;font-weight:500;font-size:19px;padding:8px 0}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;padding:14px 16px;border:1px solid var(--cline);border-radius:10px;background:var(--card);color:var(--soft)}
+.how li::before{content:counter(s) ". ";color:var(--ink);font-weight:500}
+.how li b{color:var(--ink);font-weight:500}
+.pre{margin:0 0 22px;color:var(--soft)}
+.pre b,.ill strong{color:var(--ink);font-weight:500}
+.ill .bld{margin-top:10px}
+.all{margin:0 0 26px;border:1px solid var(--cline);border-radius:10px;background:var(--bg)}
+.all summary{cursor:pointer;padding:12px 18px;font-weight:500}
+.all ol{margin:0;padding:4px 18px 14px 44px;columns:2;column-gap:36px;color:var(--soft)}
+.all li{break-inside:avoid;padding:3px 0}
+.all em{font-style:normal;margin-left:8px;color:var(--ink);font-size:14px}
+@media(max-width:700px){.all ol{columns:1}.prog{flex-wrap:wrap}}
+@media (prefers-reduced-motion:no-preference){
+.ill svg *{transform-box:fill-box;transform-origin:center}
+.bd:not([hidden]){animation:fadeIn .35s}
+.open .c{animation:cardIn .4s var(--d,0s) backwards}
+.btns a{transition:transform .15s}.btns a:hover{transform:translateY(-1px)}.btns a:active{transform:scale(.97)}
+.ill svg{transition:transform .3s}.ill:hover svg{transform:scale(1.03)}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes rise{0%,6%{opacity:0;transform:translateY(6px)}18%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes pop{0%,8%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.15)}28%,86%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fade{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes blink{0%,100%{opacity:.08}50%{opacity:.45}}
+@keyframes flow{to{stroke-dashoffset:-10}}
+@keyframes lock{0%,15%{transform:translateY(-5px)}30%,100%{transform:none}}
+@keyframes draw{0%,35%{stroke-dashoffset:34}55%,100%{stroke-dashoffset:0}}
+.a0 svg>:nth-child(3){animation:rise 5s infinite backwards}
+.a0 svg>:nth-child(4){animation:rise 5s .5s infinite backwards}
+.a0 svg>:nth-child(5){animation:rise 5s 1s infinite backwards}
+.a0 svg>:nth-child(n+6){animation:pop 5s 1.6s infinite backwards}
+.a1 svg>:nth-child(3),.a1 svg>:nth-child(7),.a1 svg>:nth-child(13){animation:nudge 1.6s ease-in-out infinite}
+.a1 svg>:nth-child(4){animation:rise 5s infinite backwards}
+.a1 svg>:nth-child(5){animation:rise 5s .3s infinite backwards}
+.a1 svg>:nth-child(6){animation:rise 5s .6s infinite backwards}
+.a1 svg>:nth-child(8),.a1 svg>:nth-child(11){animation:pulse 2.4s ease-in-out infinite}
+.a1 svg>:nth-child(9),.a1 svg>:nth-child(12){animation:pulse 2.4s -1.2s ease-in-out infinite}
+.a1 svg>:nth-child(10){animation:pulse 1.6s ease-in-out infinite}
+.a1 svg>:nth-child(n+14){animation:pop 5s 1.4s infinite backwards}
+.a2 svg>:nth-child(1),.a2 svg>:nth-child(11){animation:breathe 2s ease-in-out infinite}
+.a2 svg>:nth-child(n+3):nth-child(-n+9){animation:bar 1.1s ease-in-out infinite}
+.a2 svg>:nth-child(even){animation-delay:-.4s}
+.a2 svg>:nth-child(3n){animation-delay:-.7s}
+.a2 svg>:nth-child(10){animation:nudge 1.6s ease-in-out infinite}
+.a2 svg>:nth-child(12){animation:fade 1.6s ease-in-out infinite}
+.a3 svg>:nth-child(2){animation:blink 2.4s infinite}
+.a3 svg>:nth-child(3){animation:blink 2.4s 1.2s infinite}
+.a3 svg>:nth-child(7),.a3 svg>:nth-child(8){animation:rise 5s .8s infinite backwards}
+.a3 svg>:nth-child(9),.a3 svg>:nth-child(10){animation:pop 5s 1.6s infinite backwards}
+.a4 svg>:nth-child(2){animation:flow 1s linear infinite}
+.a4 svg>:nth-child(3){animation:breathe 2s ease-in-out infinite}
+.a4 svg>:nth-child(n+4):nth-child(-n+6){animation:bob 2.2s ease-in-out infinite}
+.a4 svg>:nth-child(5){animation-delay:-.7s}
+.a4 svg>:nth-child(6){animation-delay:-1.4s}
+.a5 svg>:nth-child(n+4):nth-child(-n+6){animation:fade 1.6s ease-in-out infinite}
+.a5 svg>:nth-child(5){animation-delay:-.5s}
+.a5 svg>:nth-child(6){animation-delay:-1s}
+.a5 svg>:nth-child(7),.a5 svg>:nth-child(11){animation:nudge 1.6s ease-in-out infinite}
+.a5 svg>:nth-child(8){animation:breathe 3s ease-in-out infinite}
+.a5 svg>:nth-child(10){animation:lock 4s ease-out infinite}
+.a5 svg>:nth-child(14){stroke-dasharray:34;animation:draw 4s ease-out infinite}
+}
+@media(max-width:700px){.ill{flex-direction:column;align-items:stretch;padding:16px}.ill svg{width:100%}.cards{grid-template-columns:1fr}.hd b{font-size:19px}.btns{width:100%}.btns a{flex:1}}
+
+/* Figma: Project expanded (280:2573) */
+.hd{padding:26px max(20px,calc((100% - 1056px)/2))}
+.hd small{font-size:14px;margin-bottom:8px;line-height:1.2}
+.hd b{display:block;font-size:16px;line-height:1.3}
+.hd .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin-top:8px;color:var(--soft);font-size:14px;line-height:1.2}
+.hd .m span+span::before{content:"";display:inline-block;width:5px;height:5px;margin:0 10px;border-radius:50%;background:var(--line);vertical-align:middle}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;padding:24px max(20px,calc((100% - 1056px)/2)) 28px}
+.bd h4{font-weight:500;font-size:14px;line-height:1.3;margin:0 0 16px}
+.bd[hidden]{display:none}
+.ab{display:flex;flex-direction:column}
+.ill{height:250px;margin:0 0 28px;padding:23px 31px;justify-content:center;border-radius:15px}
+.ill svg{width:100%;max-width:438px;height:100%}
+.ds{margin:0 0 13px;color:var(--soft);font-size:16px;line-height:1.5}
+.ds b{color:var(--ink);font-weight:400}
+.ab h4.pt{margin:4px 0 16px}
+.pr{font-size:14px;margin:0 0 32px}
+.ab .btns{margin-top:auto}
+.btns a{min-height:41px;padding:0 20px;font-size:14px}
+.btns a.dk{min-width:188px;border-radius:6px;font-size:16px;box-shadow:inset 0 3px 2px #636363}
+.tp{position:relative;min-height:320px}
+.tp .cards{position:absolute;inset:34px 0 0;display:flex;flex-direction:column;align-items:stretch;gap:16px;overflow-y:auto;padding-bottom:40px;-webkit-mask-image:linear-gradient(#000 calc(100% - 60px),transparent);mask-image:linear-gradient(#000 calc(100% - 60px),transparent);scrollbar-width:thin}
+.tp .cards.end{-webkit-mask-image:none;mask-image:none}
+.c{flex:none}
+.c b{font-size:16px}
+.c span{font-size:14px}
+.c small{display:flex;align-items:center;gap:10px;margin-top:8px}
+.c small em{margin:0;padding:0 6px;border-radius:2px;background:var(--tag)}
+@media(max-width:700px){
+.hd{padding:20px 16px;align-items:flex-start}
+.bd{grid-template-columns:1fr;gap:32px;padding:4px 16px 24px}
+.ill{height:auto;aspect-ratio:2/1;padding:16px;flex-direction:row}
+.ill svg{width:100%}
+.tp{min-height:0}
+.tp .cards{position:static;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}
+.btns{flex-direction:column;align-items:stretch}
+.btns a{width:100%}
+}
+
+/* Figma: expanded colours (Project 1 – expanded) */
+.proj.open,.open .hd{background:#fcfcfc}
+.ds{margin:0 0 16px}
+.ab .ill{margin:16px 0 28px;height:292px;padding:0;overflow:hidden;background:#f5f9f6;border:1.3px solid #dce5de;border-radius:15.5px}
+.ab .ill.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.tp .cards .c{background:#fff;border:1px solid #dce5de;border-radius:10px}
+.c i{background:#f3f3f3;color:#5d6770}
+.c small{display:inline-flex;align-items:center;gap:0;margin-top:8px;padding:2px 6px;border-radius:5px;background:#f3f3f3;color:#415c15;font-size:14px;line-height:17px;font-family:'Wanted Sans',system-ui,sans-serif;font-weight:400}
+.c small span{display:inline;margin:0;color:inherit;line-height:inherit}
+.c small em{font-weight:400;margin:0;padding:0 0 0 8px;background:none;color:#415c15;border-left:1px solid #c9cfc4;margin-left:8px}
+.btns a{background:#fff;border:1px solid #e7e9e8;color:#14181b}
+.btns a.dk{background:#0a0a0a;color:#fcfcfd;border:1.5px solid #313335;box-shadow:inset 0 3px 2px #636363}
+.tp .cards{-webkit-mask-image:linear-gradient(#000 calc(100% - 85px),transparent);mask-image:linear-gradient(#000 calc(100% - 85px),transparent)}
+@media(max-width:700px){.ab .ill{height:auto;aspect-ratio:16/9}}
+
+/* Top: heading + role tabs */
+.top{display:block;max-width:1056px;margin:0 auto;padding:40px 20px 28px;text-align:center}
+.top .eb{margin:0 0 10px;font-size:13px;letter-spacing:.08em;color:var(--soft);font-weight:500}
+.top h1{margin:0 0 32px;font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.1;color:var(--ink)}
+.tabs-wrap{position:relative}
+.tabs{--lf:#000;--rf:#000;display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:2px 30px 2px 2px;scroll-padding:0 60px;-webkit-mask-image:linear-gradient(90deg,var(--lf) 20px,#000 110px,#000 calc(100% - 110px),var(--rf) calc(100% - 20px));mask-image:linear-gradient(90deg,var(--lf) 20px,#000 110px,#000 calc(100% - 110px),var(--rf) calc(100% - 20px))}
+.tabs.ls{--lf:transparent}.tabs.rs{--rf:transparent}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;height:42px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+.tnext,.tprev{position:absolute;right:0;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:-8px 0 16px 6px #fff,0 1px 3px rgba(0,0,0,.08)}
+.tprev{right:auto;left:0;box-shadow:8px 0 16px 6px #fff,0 1px 3px rgba(0,0,0,.08)}
+.tnext svg,.tprev svg{width:20px;height:20px}
+.tnext[hidden],.tprev[hidden]{display:none}
+@media(max-width:700px){.top{padding:28px 16px 20px}.top h1{margin-bottom:24px}.tabs{gap:10px}.tab{height:38px;padding:0 16px;font-size:14px}}
+
+/* Topic titles: Jones */
+body,button,select,input,.c span,.ds,.pr,.hd small,.hd .m,.btns a,.tab{font-family:'Wanted Sans',system-ui,Arial,sans-serif}
+.ds,.c span,.pr,.hd small,.hd .m,.c small{font-weight:400}
+h1,h2,h3,h4,.hd b,.c b,.top .eb{font-family:'Jones','Jones*','Outfit',system-ui,sans-serif;font-weight:500}
+
+/* Variation 2 */
+.v2 .b2{padding:0 max(20px,calc((100% - 1056px)/2)) 28px}
+.v2 .b2[hidden]{display:none}
+.v2 .b2:not([hidden]){animation:fadeIn .35s}
+.v2 .top2{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:24px;align-items:start;margin-bottom:28px}
+.v2 .ill{height:250px;margin:0;padding:0;overflow:hidden;justify-content:center;background:#f5f9f6;border:1.3px solid #dce5de;border-radius:15.5px}
+.v2 .ill svg{width:100%;max-width:360px;height:100%}
+.v2 .ill.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.v2 h4{font-weight:500;font-size:14px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+.v2 .ds{margin:0 0 4px;color:var(--soft);font-size:16px;line-height:1.5}
+.v2 .ds b{color:var(--ink);font-weight:400}
+.v2 h4.pt{margin:20px 0 12px}
+.v2 .pr{font-size:14px;margin:0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.v2 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.v2 .cta p{margin:0 auto 0 0;font-size:14px;color:var(--ink)}
+.v2 .btns a{min-height:41px;padding:0 24px;font-size:14px}
+.v2 .btns a.dk{min-width:144px;border-radius:6px}
+.v2 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;max-height:560px;overflow-y:auto;padding:0 4px 40px 0;scrollbar-width:thin;-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
+.v2 .g2.end{-webkit-mask-image:none;mask-image:none}
+.v2 .g2 .c{background:#fff;border:1px solid #dce5de;border-radius:10px}
+.v2 .g2 .c>div{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.v2 .g2 .c small{margin-top:auto;position:relative;top:0}
+.v2 .g2 .c>div>span{margin-bottom:10px}
+@media(max-width:700px){
+.v2 .b2{padding:20px 16px 24px}
+.v2 .top2{grid-template-columns:1fr}
+.v2 .ill{height:auto;aspect-ratio:16/9}
+.v2 .cta p{flex-basis:100%}
+.v2 .cta .btns{width:100%;flex-direction:column}
+.v2 .g2{grid-template-columns:1fr;max-height:70vh}
+}
+
+/* Variation 2: header + project info stay pinned while topics scroll */
+@media(min-width:701px){
+.v2 .stk{position:sticky;top:var(--h2h,104px);z-index:4;background:#fcfcfc;padding-top:28px}
+.v2 .stk .tc{margin:0;padding:0 0 2px}
+.v2 .stk::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(#fcfcfc,rgba(252,252,252,0))}
+.v2 .g2{max-height:none;overflow:visible;padding:12px 0 0;-webkit-mask-image:none;mask-image:none}
+.v2 .top2{margin-bottom:24px}
+}
+</style>
+</head>
+<body>
+<header class="top"><p class="eb">CURRICULUM</p><h1>What’s Inside our Program?</h1>
+<div class="tabs-wrap"><button class="tprev" id="tprev" aria-label="Previous roles" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="tabs" id="tabs" role="tablist" aria-label="Role"><button class="tab" role="tab" aria-selected="false">Finance Manager</button><button class="tab" role="tab" aria-selected="true">Senior software developer</button><button class="tab" role="tab" aria-selected="false">Operation manager</button><button class="tab" role="tab" aria-selected="false">Data analyst</button><button class="tab" role="tab" aria-selected="false">HR Manager</button><button class="tab" role="tab" aria-selected="false">Product manager</button><button class="tab" role="tab" aria-selected="false">Marketing lead</button></div><button class="tnext" id="tnext" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<div class="list v2" id="list"></div>
+<script>
+const SIM='../software-developer/index.html';
+const D=[
+['Lesson 0','Setup: tools and a first test call','3hrs',[
+['Python 3.11 or newer','Check your version and install it if it is missing.'],
+['VS Code and Git','Set up the editor and the tool you use to submit work.'],
+['Ollama and two local models','Pull qwen2.5:3b to write answers and all-minilm for embeddings.'],
+['One test call','Run a short prompt and confirm your toolchain works.']],
+['1 skills check','1 quiz (3 of 4 to pass)'],0],
+['Project 1','HR Policy Assistant: your first RAG chatbot','10hrs',[
+['What an LLM does, and choosing models','Explain next-token prediction and temperature, and pick models by quality, speed, cost and data rules.'],
+['Prompts and system instructions','Write a prompt that answers only from given text, cites it and refuses otherwise.'],
+['Tokens and the context window','Count tokens, estimate cost and see why sending every document fails.'],
+['Loading and chunking documents','Read PDF, Word and Markdown files and split them into chunks that keep meaning.'],
+['Embeddings and vector databases','Turn text into vectors, then store, search and update them.'],
+['Retrieval, generation and grounding','Pick top-K, build the prompt and give cited answers or “I don’t know”.']],
+['11 quizzes','7 simulators','1 Project'],1],
+['Project 2','HR Voice Helpline: talk to your RAG bot','9hrs',[
+['How a voice agent works','Explain the speech-to-text, model and text-to-speech pipeline.'],
+['Speech-to-text','Choose and test a model for English spoken with Indian accents.'],
+['Turn-taking and interruptions','Explain how the agent knows when to speak and when to stop.'],
+['RAG in a voice pipeline','Reuse your Project 1 search and write answers that sound natural aloud.'],
+['Text-to-speech','Choose a voice and make numbers, names and acronyms sound right.'],
+['Latency, live audio and cost','Get the first word under about a second and estimate cost per call.']],
+['10 quizzes','3 simulators','1 Project'],1],
+['Project 3','GitHub PR Reviewer Agent: tools, agents and evals','20.5hrs',[
+['Calling LLM APIs and streaming','Call models reliably with retries and logging, and stream output token by token.'],
+['Few-shot, structured output and validation','Get JSON your code can trust, and repair or drop what fails.'],
+['Reading code changes and searching code','Read diffs, chunk code, and combine keyword and meaning search with reranking.'],
+['Measuring retrieval, cost and model choice','Build a golden set, measure recall and route models to control cost.'],
+['Agents, tool calling and the agent loop','Know when you need an agent, give it tools and build the loop with stop rules.'],
+['Harness, sandboxes, approval and MCP','Add budgets and permissions, run code safely and gate risky actions.'],
+['When agents go wrong','Defend against prompt injection and contain the damage.'],
+['Agent evals','Measure agents with repeated trials, pass@k and a suite that runs on every change.']],
+['23 quizzes','16 simulators','1 Project'],1],
+['Module 4','Multi-agent Architecture','4hrs',[
+['When to use more than one agent','Decide between one call, one agent and a team.'],
+['Multi-agent patterns','Build pipeline, supervisor, parallel and evaluator-loop teams.'],
+['Handoffs and the shared case file','Pass work between agents without losing facts or flooding context.'],
+['When agent teams go wrong','Recognise and stop the ways agent teams fail.'],
+['Agent frameworks','Know what LangGraph, OpenAI Agents SDK and CrewAI do, and when one is worth it.'],
+['Guided lab','Run, read and change a working agent team.']],
+['5 quizzes','4 simulators','1 guided lab'],1],
+['Project 5','Secure and Ship the HR Assistant','11hrs',[
+['Sign-in and roles','Know who is asking and what role they have.'],
+['Document-level permissions','Filter search so the model never sees what the user may not.'],
+['Prompt injection','Spot hidden instructions in questions and documents and limit what they can do.'],
+['Personal data, secrets and audit logs','Mask personal data, keep keys safe and record who saw what.'],
+['Evals, in tests and in CI','Score answers with test sets and an LLM judge, and block a release when scores drop.'],
+['Tracing, caching, fallbacks and deployment','See inside every request, cut cost and survive spikes and outages.']],
+['9 quizzes','8 simulators','1 Project'],1]
+];
+const S=b=>`<svg viewBox="0 0 340 170" aria-hidden="true">${b}</svg>`;
+const ILL=[
+[S(`<rect class="f" x="62" y="20" width="216" height="112" rx="8"/><path class="f" d="M44 138h252l-12 16H56z"/><text class="t" x="78" y="52">$ ollama pull qwen2.5:3b</text><text class="t" x="78" y="74">$ ollama run qwen2.5:3b</text><text class="t" x="78" y="98">Hello there, nice to meet!</text><circle class="g" cx="270" cy="26" r="17"/><path d="M262 26l6 6 10-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),'Your toolbox, ready','Python, VS Code, Git and a local model answering a first prompt.'],
+[S(`<rect class="f" x="12" y="50" width="52" height="68" rx="5"/><path class="o" d="M22 68h32M22 80h32M22 92h22"/><path class="o" d="M70 84h22m-6-5 6 5-6 5"/><rect class="f" x="98" y="48" width="44" height="18" rx="4"/><rect class="f" x="98" y="76" width="44" height="18" rx="4"/><rect class="f" x="98" y="104" width="44" height="18" rx="4"/><path class="o" d="M148 84h22m-6-5 6 5-6 5"/><circle class="f" cx="190" cy="58" r="6"/><circle class="f" cx="206" cy="98" r="6"/><circle class="g" cx="224" cy="72" r="7"/><circle class="f" cx="236" cy="110" r="6"/><circle class="f" cx="182" cy="108" r="6"/><path class="o" d="M252 84h14m-6-5 6 5-6 5"/><rect class="f" x="272" y="58" width="58" height="46" rx="10"/><path class="gl" d="M282 74h38M282 88h24"/>`),'From documents to cited answers','Policies are chunked, turned into vectors, searched and quoted in a reply.'],
+[S(`<rect class="f" x="40" y="36" width="34" height="62" rx="17"/><path class="o" d="M28 84a29 29 0 0 0 58 0M57 113v20M42 133h30"/><path class="o" d="M112 78v16" style="stroke-width:4"/><path class="o" d="M126 64v44" style="stroke-width:4"/><path class="o" d="M140 50v72" style="stroke-width:4"/><path class="o" d="M154 68v36" style="stroke-width:4"/><path class="o" d="M168 58v56" style="stroke-width:4"/><path class="o" d="M182 74v24" style="stroke-width:4"/><path class="o" d="M196 82v8" style="stroke-width:4"/><path class="gl" d="M210 86h20m-6-5 6 5-6 5"/><path class="f" d="M246 70h18l24-20v70l-24-20h-18z"/><path class="o" d="M300 74a14 14 0 0 1 0 22M308 64a26 26 0 0 1 0 42"/>`),'From a spoken question to a spoken answer','Speech in, your RAG search in the middle, speech out in about a second.'],
+[S(`<rect class="f" x="12" y="20" width="176" height="132" rx="8"/><rect x="20" y="58" width="160" height="20" rx="3" fill="var(--ok)" opacity=".28"/><rect x="20" y="98" width="160" height="20" rx="3" fill="var(--ok)" opacity=".28"/><path class="o" d="M28 40h70M28 68h110M28 88h80M28 108h124M28 134h56"/><path class="gl" d="M20 68h4M22 66v4"/><path class="o" d="M188 88l22-6"/><rect class="f" x="210" y="62" width="122" height="56" rx="10"/><path class="o" d="M224 82h78M224 96h54"/><circle class="g" cx="314" cy="50" r="14"/><path d="M307 50l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),'A reviewer that reads the diff','A read-only agent drafts line-level comments and waits for your approval.'],
+[S(`<path class="o" d="M170 56L70 108M170 56v54M170 56l100 52"/><path class="o" d="M92 124h56M192 124h56" stroke-dasharray="5 5"/><circle class="g" cx="170" cy="38" r="22"/><circle class="f" cx="62" cy="122" r="20"/><circle class="f" cx="170" cy="126" r="20"/><circle class="f" cx="278" cy="122" r="20"/><text class="t" x="128" y="12">supervisor</text><text class="t" x="52" y="160">fix</text><text class="t" x="160" y="164">test</text><text class="t" x="262" y="160">review</text>`),'A team with a supervisor','Agents hand work along a shared case file, with a developer approving.'],
+[S(`<rect class="f" x="12" y="46" width="84" height="22" rx="4"/><rect class="f" x="12" y="76" width="84" height="22" rx="4"/><rect class="f" x="12" y="106" width="84" height="22" rx="4"/><circle class="g" cx="26" cy="57" r="4"/><circle class="g" cx="26" cy="87" r="4"/><circle class="g" cx="26" cy="117" r="4"/><path class="o" d="M102 87h16m-6-5 6 5-6 5"/><path class="f" d="M170 16l52 18v46c0 30-22 50-52 64-30-14-52-34-52-64V34z"/><rect class="g" x="156" y="76" width="28" height="24" rx="4"/><path class="o" d="M161 76v-8a9 9 0 0 1 18 0v8"/><path class="o" d="M232 87h16m-6-5 6 5-6 5"/><rect class="f" x="254" y="48" width="76" height="78" rx="6"/><path class="o" d="M266 68h40M266 84h28"/><path class="gl" d="M266 108l7 7 14-16"/>`),'Safe on launch day','Roles, masking and audit logs wrap the assistant before 2,000 staff use it.']
+];
+const X=[
+["lesson-0","Everyday computer skills. No AI knowledge is needed.","A working local toolchain and one successful test call.","Install Python 3.11 or newer;Install VS Code and Git;Install Ollama and pull two models;Run one test call"],
+["project-1","Python basics, pip and venv, a terminal, JSON, REST calls and Git. No maths or machine learning.","A chat screen that answers HR questions from policy files, shows its sources and refuses what it cannot answer.","Meet the problem and play the finished bot|25;What an LLM actually does|25;Choosing models|30;Prompts and system instructions|30;Tokens|20;Context window|25;Loading and chunking documents|35;Embeddings|30;Vector databases|30;Retrieval and generation|35;Grounding, citations and “I don’t know”|25;Build your own RAG|190;Test and improve|70"],
+["project-2","A working Project 1, async Python, .env files, a microphone and headphones.","A voice agent that hears a question, searches the policies and answers aloud, with interruptions handled.","Meet the problem|25;How a voice agent works|25;Speech-to-text|30;Turn-taking and interruptions|30;RAG in a voice pipeline|35;Writing for the ear|25;Text-to-speech|20;Latency budget|35;WebRTC and LiveKit|20;Cost and privacy of voice|20;Build the voice helpline|190;Test and improve|70"],
+["project-3","Your Project 1 build, Pydantic and type hints, HTTP status codes, GitHub basics, regex, reading a diff, pytest and GitHub Actions.","A read-only agent that reviews a pull request, comments on the right lines and posts after you approve.","Meet the problem|25;Calling LLM APIs well|35;Streaming answers|25;Few-shot prompting|35;Structured output and JSON schema|50;Validation, repair and confidence|35;Duplicate detection with embeddings|30;Reading diffs, parsing and chunking|40;Keyword search (BM25)|30;Hybrid search and filters|35;Reranking|25;Measuring retrieval|35;Cost per task and model choice|30;What an agent is|35;Tool calling|50;The agent loop|50;The agent harness|50;Context engineering for agents|35;Sandboxes|35;Human approval and autonomy|35;MCP and connectors|40;When agents go wrong|35;Agent evals|55;Build the PR reviewer agent|315;Test and improve|70"],
+["module-4","Your Project 3 build and Python threads.","No new app: run, read and change a working agent team.","When to use more than one agent|20;Multi-agent patterns|40;Handoffs and the shared case file|30;When agent teams go wrong|25;Agent frameworks|30;Guided lab: run an agent team|65"],
+["project-5","Your Project 1 build, sign-in and JWT basics, FastAPI, Docker, Redis basics and GitHub Actions.","A signed-in, audited, containerised assistant with caching, fallbacks, tracing and CI evals.","Meet the problem: launch day|25;Sign-in and roles|25;Document-level permissions|30;Prompt injection|40;Personal data, secrets and audit logs|30;Evals and LLM-as-a-judge|40;Evals in CI|25;Tracing and monitoring|30;Caching, routing and cost|30;Fallbacks, load tests and deployment|35;Build: ship it|250;Test and improve|70"]
+];
+const fm=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+const ls=s=>s.split(';').map(l=>{const[t,m]=l.split('|');return `<li>${t}${m?`<em>${fm(+m)}</em>`:''}</li>`}).join('');
+const T=[
+["Install Python 3.11 or newer|Check your version first and install it if it is missing.","Install VS Code and Git|The editor used in every lesson, and the tool you submit work with.","Install Ollama and pull two models|Run models locally: qwen2.5:3b writes answers and all-minilm creates embeddings.","Run one test call|Send a short prompt and confirm the toolchain works."],
+["1.1 x"],
+["2.1 x"],
+[],[],[]
+];
+T[1]=["Meet the problem and play the finished bot|Feel the HR team’s problem and see exactly what you will build.|25|s","What an LLM actually does|Explain next-token prediction and temperature, and why the same question gets different answers.|25|s","Choosing models: chat, embedding, local and API|Pick a chat model and an embedding model on quality, speed, cost and data rules.|30","Prompts and system instructions|Write a system prompt that answers only from given text, cites it, and refuses otherwise.|30","Tokens|Count tokens, read token IDs, and estimate cost from token counts.|20|s","Context window|Explain the context window and show why sending every document fails.|25|s","Loading and chunking documents|Read PDF, Word and Markdown files and split them into chunks that keep meaning together.|35|s","Embeddings|Turn text into vectors and explain why similar meanings land close together.|30|s","Vector databases|Store vectors with text and metadata, search them, and update them when a policy changes.|30","Retrieval and generation|Connect search and answer: pick top-K, build the prompt, and generate a cited answer.|35|s","Grounding, citations and “I don’t know”|Make every answer come from the documents, show where, and refuse when nothing fits.|25","Build your own RAG|Build the Sunleaf HR Assistant from scratch, locally, following the build guide.|190","Test and improve|Prove the bot works on new questions, and fix what fails.|70"];
+T[2]=["Meet the problem: HR’s phone rings all day|Feel why voice needs a different design, and hear the finished helpline.|25","How a voice agent works|Explain the speech-to-text, model and text-to-speech pipeline, and when a realtime model fits.|25|s","Speech-to-text|Choose and test a speech-to-text model for English spoken with Indian accents.|30|s","Turn-taking and interruptions|Explain how the agent knows when to speak and when to stop.|30","RAG in a voice pipeline|Add your Project 1 search so every answer comes from the policies.|35","Writing for the ear|Write instructions so answers sound natural when spoken.|25","Text-to-speech|Choose a voice and make numbers, names and acronyms sound right.|20|s","Latency budget|Measure each stage’s delay and get the first word under about a second.|35","Live audio: WebRTC and LiveKit rooms|Explain how audio travels between the caller and your agent.|20","Cost and privacy of voice|Estimate the cost per call and decide where callers’ voices may go.|20","Build: HR voice helpline|Build the voice agent on top of your Project 1 code.|190","Test and improve|Pass the spoken test set with fast, grounded answers.|70"];
+T[3]=["Meet the problem: pull requests waiting for review|Describe the code-review bottleneck, what a good review checks, and what an AI reviewer can and cannot take over.|25|s","Calling LLM APIs well|Call any chat model reliably: messages, parameters, timeouts, retries and usage logging.|35|s","Streaming answers|Stream output token by token and know when it helps and when it gets in the way.|25","Few-shot prompting|Steer a model with well-chosen examples, and prove they help.|35|s","Structured output and JSON schema|Get output your code can trust: a fixed shape, guaranteed by a schema, checked by a validator.|50|s","Validation, repair and confidence|Check output against real rules, repair what is fixable, and know how far to trust each answer.|35","Duplicate detection with embeddings|Find items that mean the same thing in different words, and stop an agent repeating itself.|30|s","Reading code changes: diffs, parsing and chunking|Read a unified diff, map its lines to file line numbers, and split code into meaningful chunks.|40|s","Keyword search (BM25)|Explain how BM25 ranks documents, and when keyword search beats meaning search.|30","Hybrid search and filters|Combine keyword and meaning search with reciprocal rank fusion, and narrow results with filters.|35|s","Reranking|Improve the top of a result list with a reranker, and know when it is worth the cost.|25|s","Measuring retrieval|Build a golden set, measure recall@k and MRR, and choose between search designs.|35|s","Cost per task and model choice|Measure what each task costs and route models to keep quality up and cost down.|30|s","What an agent is, and when you need one|Explain what makes a system an agent, and when a simpler design is better.|35","Tool calling|Give a model tools it uses correctly: clear definitions, validated arguments and recoverable errors.|50|s","The agent loop|Build the loop that makes a model an agent, with stop rules and guards.|50|s","The agent harness|Wrap the loop in permissions, budgets, context trimming, logging and a validated result.|50","Context engineering for agents|Decide what goes into the model’s context at each step, and what to drop.|35|s","Sandboxes: when agents run code|Isolate untrusted code, cut its network and secrets, and treat its output as data.|35|s","Human approval and autonomy|Choose how much an agent may do alone, and gate the actions that matter.|35|s","MCP and connectors|Explain the Model Context Protocol, use existing servers like GitHub’s, and publish your own tools.|40","When agents go wrong|Recognise how agents fail, defend against prompt injection, and contain the damage.|35|s","Agent evals|Measure an agent with repeated trials, pass@k and pass^k, and a suite that runs on every change.|55","Build: GitHub PR Reviewer Agent|Build, run and ship the reviewer: read a PR, review it, approve and post, then run it in GitHub Actions.|315","Test and improve|Prove the reviewer works on hard cases, measure it, and improve it with evidence.|70"];
+T[4]=["When to use more than one agent|Decide between one call, one agent and a team, and justify it.|20|s","Multi-agent patterns|Name and build the four team shapes: pipeline, supervisor, parallel and evaluator loop.|40|s","Handoffs and the shared case file|Pass work between agents without losing facts or flooding their context.|30|s","When agent teams go wrong|Recognise and stop the ways agent teams fail.|25|s","Agent frameworks: LangGraph, OpenAI Agents SDK, CrewAI|Know what agent frameworks do, and when one is worth it.|30","Guided lab: run an agent team|Run, read and change a working multi-agent team.|65"];
+T[5]=["Meet the problem: launch day for 2,000 staff|See your Project 1 bot leak and buckle, then the secured production version.|25|s","Sign-in and roles|Know who is asking and what role they have.|25","Document-level permissions|Filter search so the model never receives what the user may not see.|30|s","Prompt injection: attack and defend|Spot hidden instructions in questions and documents, and limit what they can do.|40|s","Personal data, secrets and audit logs|Mask personal data, keep keys safe, and record who saw what.|30|s","Evals: test sets, metrics and LLM-as-a-judge|Score answers for correctness, faithfulness and relevance.|40|s","Evals in CI|Block a release when the score drops.|25","Tracing and monitoring|See inside every request.|30|s","Caching, routing and cost|Stop paying twice and stay inside limits.|30","Fallbacks, load tests and deployment|Survive spikes, outages and upgrades, and run in containers.|35|s","Build: ship it|Secure the assistant and run it in production with all the safety nets.|250","Test and improve|Pass the attack set and launch day.|70|s"];
+const cards=i=>T[i].map((s,j)=>{const[t,o,m,sim]=s.split('|');return `<div class="c" style="--d:${Math.min(j,8)*.05}s"><i>${i}.${j+1}</i><div><b>${t}</b><span>${o}</span>${m?`<small><span>${fm(+m)}</span>${sim?'<em>Simulator</em>':''}</small>`:''}</div></div>`}).join('');
+const PH={1:'images/hr-policy-assistant.png'};
+const chev='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+const list=document.getElementById('list');
+list.innerHTML=D.map((p,i)=>`<section class="proj${i===1?' open':''}" id="${X[i][0]}"><button class="hd" aria-expanded="${i===1}" aria-controls="b${i}"><span><small>Lesson ${i+1}</small><b>${i===0?p[1]:p[0]+': '+p[1]}</b><span class="m">${[...p[4].filter(x=>!/project|lab/i.test(x)),p[2]].map(x=>`<span>${x}</span>`).join('')}</span></span><span class="r">${chev}</span></button>
+<div class="b2" id="b${i}"${i===1?'':' hidden'}><div class="stk"><div class="top2"><div class="ill a${i}${PH[i]?' ph':''}">${PH[i]?`<img src="${PH[i]}" alt="">`:ILL[i][0]}</div>
+<div><h4>About the Project</h4><p class="ds">${ILL[i][2]}</p><p class="ds"><b>You build:</b> ${X[i][2]}</p>
+<h4 class="pt">What do you practice?</h4><ul class="pr">${p[4].filter(x=>!/project|lab/i.test(x)).map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="cta"><div class="btns">${p[5]?`<a class="dk" href="${SIM}" target="_blank" rel="noopener">Try simulator</a>`:''}</div></div></div></div>
+<h4 class="tc">Topics covered</h4></div><div class="g2">${cards(i)}</div></div></section>`).join('');
+const hdh=()=>{const h=list.querySelector('.open .hd')||list.querySelector('.hd');if(h&&h.offsetHeight)list.style.setProperty('--h2h',h.offsetHeight+'px')};
+function setOpen(s,o){s.classList.toggle('open',o);s.querySelector('.hd').setAttribute('aria-expanded',o);s.querySelector('.b2').hidden=!o;requestAnimationFrame(hdh)}
+list.addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;const s=b.parentElement,o=s.classList.contains('open'),stuck=o&&s.getBoundingClientRect().top<0;setOpen(s,!o);if(stuck)s.scrollIntoView()});
+addEventListener('resize',hdh);hdh();
+
+function go(){const h=location.hash.slice(1);const k=X.findIndex(x=>x[0]===h);if(k<0)return;setOpen(list.children[k],true);list.children[k].scrollIntoView()}
+addEventListener('hashchange',go);go();
+
+const tabs=document.getElementById('tabs'),tnext=document.getElementById('tnext'),tprev=document.getElementById('tprev');
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b===t));t.scrollIntoView({inline:'nearest',block:'nearest'})});
+const tend=()=>{const st=tabs.scrollLeft<=4,e=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-4;tabs.classList.toggle('ls',!st);tabs.classList.toggle('rs',!e);tprev.hidden=st;tnext.hidden=e};
+tprev.addEventListener('click',()=>tabs.scrollBy({left:-tabs.clientWidth*.6}));
+tnext.addEventListener('click',()=>tabs.scrollBy({left:tabs.clientWidth*.6}));
+tabs.addEventListener('scroll',tend);addEventListener('resize',tend);tend();
+</script>
+</body>
+</html>
