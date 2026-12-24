@@ -1,11 +1,13 @@
 /* The two popup forms, shared by index.html, product-manager/index.html and software-developer/index.html.
    openLead('syllabus')               "Download Syllabus" popup (every link to #syllabus opens it)
-   openLead('course','Product Manager')  "Get this course" popup for paid topics
+   openLead('course','Senior Product Manager',then)  "Get this course" popup for paid topics.
+     Submitting it opens every paid topic of both courses in this browser (localStorage 'lumi-unlocked') and
+     sends a 'lumi-unlock' event; then() runs when the popup closes. This is a lead gate, not payment protection.
    It lives in a shadow root, so page styles and popup styles never touch each other. */
 (function(){
   var base=document.currentScript.src.replace(/[^\/]*$/,'');
   // Syllabus file per course, relative to this script. '' = no file yet
-  var SYLLABUS={'Software Developer':'syllabus/index.html','Product Manager':''};
+  var SYLLABUS={'Senior Software Developer':'syllabus/index.html','Senior Product Manager':'syllabus/index.html?role=product-manager'};
   var PHONE='+91 9736097320';
   function options(list){return list.map(function(o){return '<option>'+o+'</option>'}).join('')}
 
@@ -37,7 +39,8 @@
   '<input class="f" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" required>'+
   '<div class="tel"><select class="f" name="country" aria-label="Country code"><option value="+91" selected>🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+971">🇦🇪 +971</option><option value="+65">🇸🇬 +65</option></select>'+
   '<input class="f" type="tel" name="phone" placeholder="Mobile Number" aria-label="Mobile Number" autocomplete="tel-national" inputmode="numeric" required></div>'+
-  '<select class="f" name="profile" aria-label="Current Profile" required><option value="" disabled selected hidden>Current Profile</option>'+options(['Student','Working Professional','Career Switcher','Freelancer / Other'])+'</select>'+
+  '<select class="f" name="profile" aria-label="Current Profile" required><option value="" disabled selected hidden>Current Profile</option>'+options(['Tech','Non-tech'])+'</select>'+
+  '<select class="f" name="experience" aria-label="Years of experience" required><option value="" disabled selected hidden>Years of experience</option>'+options(['2+ years','5+ years','10+ years','15+ years'])+'</select>'+
   '<select class="f" name="course" aria-label="Select Course" required><option value="" disabled selected hidden>Select Course</option>'+options(Object.keys(SYLLABUS))+'</select></div>'+
   '<div class="code"><span>Have a Coupon code? <button type="button">Redeem</button></span><input class="f" name="coupon" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off" hidden></div>'+
   '<button class="go" type="submit"></button>'+
@@ -47,11 +50,11 @@
   document.body.appendChild(host);
 
   function q(s){return root.querySelector(s)}
-  var box=q('dialog'),form=q('form'),done=q('.done'),code=q('.code'),coupon=form.elements.coupon,page=document.documentElement,kind='syllabus';
+  var box=q('dialog'),form=q('form'),done=q('.done'),code=q('.code'),coupon=form.elements.coupon,page=document.documentElement,kind='syllabus',after=null;
 
-  window.openLead=function(which,course){
+  window.openLead=function(which,course,then){
     if(box.open)return;
-    kind=which;
+    kind=which;after=null;box.then=then;
     box.setAttribute('aria-label',kind==='course'?'Get this course':'Download syllabus');
     form.querySelector('.go').textContent=kind==='course'?'Get this course':'Download Syllabus';
     code.hidden=kind==='course';
@@ -61,7 +64,8 @@
     page.style.overflow='hidden';if(bar)page.style.paddingRight=bar+'px';
     box.showModal();box.scrollTop=0;
   };
-  box.addEventListener('close',function(){page.style.overflow=page.style.paddingRight=''});
+  box.addEventListener('close',function(){page.style.overflow=page.style.paddingRight='';var f=after;after=null;if(f)f()});
+  done.querySelector('.go').addEventListener('click',function(e){if(kind==='course'){e.preventDefault();box.close()}});
   q('.x').addEventListener('click',function(){box.close()});
   box.addEventListener('mousedown',function(e){if(e.target===box)box.close()}); // a press outside the card
   code.querySelector('button').addEventListener('click',function(){this.parentNode.hidden=true;coupon.hidden=false;coupon.focus()});
@@ -79,7 +83,13 @@
     var file=kind==='syllabus'&&SYLLABUS[form.elements.course.value],link=done.querySelector('.go');
     done.querySelector('h2').textContent='Thank you, '+form.elements.name.value.trim();
     done.querySelector('p').innerHTML=(file?'Your syllabus is ready. ':'')+'Have a question? Call our program counselor on <a href="tel:'+PHONE.replace(/ /g,'')+'">'+PHONE+'</a>.';
-    link.hidden=!file;if(file)link.href=base+encodeURI(file);
+    link.hidden=!file;link.textContent='Open syllabus';if(file)link.href=base+encodeURI(file);
+    if(kind==='course'){
+      try{localStorage.setItem('lumi-unlocked','1')}catch(e){}
+      window.dispatchEvent(new Event('lumi-unlock'));after=box.then;
+      done.querySelector('p').insertAdjacentText('afterbegin','All modules are now open. ');
+      link.hidden=false;link.textContent='Start learning';link.href='#';
+    }
     form.hidden=true;done.hidden=false;done.focus();
   });
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lumi developer curriculum</title>
+<title>Lumi curriculum</title>
 <meta name="claude:search" content="An accordion curriculum for a developer AI course: setup, a RAG chatbot, a voice helpline, a GitHub pull request reviewer agent, a multi-agent module and a secured production launch. Each project lists its prerequisites, what you build, topic cards, every step as a card with its time and a simulator marker, hours, quizzes and project, with simulator and download buttons, plus a progress tracker. Similar to a course syllabus or learning path page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/static/split/WantedSans.min.css">
@@ -196,7 +196,7 @@ select{width:min(520px,100%);height:56px;padding:0 18px;border:1px solid var(--l
 .top .eb{margin:0 0 10px;font-size:13px;letter-spacing:.08em;color:var(--soft);font-weight:500}
 .top h1{margin:0 0 32px;font-weight:500;font-size:clamp(28px,4vw,44px);line-height:1.1;color:var(--ink)}
 .tabs-wrap{position:relative}
-.tabs{--lf:#000;--rf:#000;display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:2px 30px 2px 2px;scroll-padding:0 60px;-webkit-mask-image:linear-gradient(90deg,var(--lf) 20px,#000 110px,#000 calc(100% - 110px),var(--rf) calc(100% - 20px));mask-image:linear-gradient(90deg,var(--lf) 20px,#000 110px,#000 calc(100% - 110px),var(--rf) calc(100% - 20px))}
+.tabs{justify-content:safe center;--lf:#000;--rf:#000;display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;padding:2px;scroll-padding:0 60px;-webkit-mask-image:linear-gradient(90deg,var(--lf) 20px,#000 110px,#000 calc(100% - 110px),var(--rf) calc(100% - 20px));mask-image:linear-gradient(90deg,var(--lf) 20px,#000 110px,#000 calc(100% - 110px),var(--rf) calc(100% - 20px))}
 .tabs.ls{--lf:transparent}.tabs.rs{--rf:transparent}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;height:42px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;cursor:pointer;white-space:nowrap}
@@ -205,7 +205,7 @@ select{width:min(520px,100%);height:56px;padding:0 18px;border:1px solid var(--l
 .tprev{right:auto;left:0;box-shadow:8px 0 16px 6px #fff,0 1px 3px rgba(0,0,0,.08)}
 .tnext svg,.tprev svg{width:20px;height:20px}
 .tnext[hidden],.tprev[hidden]{display:none}
-@media(max-width:700px){.top{padding:28px 16px 20px}.top h1{margin-bottom:24px}.tabs{gap:10px}.tab{height:38px;padding:0 16px;font-size:14px}}
+@media(max-width:700px){.top{padding:28px 16px 20px}.top h1{margin-bottom:24px}.tabs{gap:10px}.tab{height:38px;padding:0 clamp(9px,3.7vw,16px);font-size:clamp(12px,3.6vw,14px)}}
 
 /* Topic titles: Jones */
 body,button,select,input,.c span,.ds,.pr,.hd small,.hd .m,.btns a,.tab{font-family:'Wanted Sans',system-ui,Arial,sans-serif}
@@ -256,8 +256,9 @@ h1,h2,h3,h4,.hd b,.c b,.top .eb{font-family:'Jones','Jones*','Outfit',system-ui,
 </head>
 <body>
 <header class="top"><p class="eb">CURRICULUM</p><h1>What’s Inside our Program?</h1>
-<div class="tabs-wrap"><button class="tprev" id="tprev" aria-label="Previous roles" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="tabs" id="tabs" role="tablist" aria-label="Role"><button class="tab" role="tab" aria-selected="false">Finance Manager</button><button class="tab" role="tab" aria-selected="true">Senior software developer</button><button class="tab" role="tab" aria-selected="false">Operation manager</button><button class="tab" role="tab" aria-selected="false">Data analyst</button><button class="tab" role="tab" aria-selected="false">HR Manager</button><button class="tab" role="tab" aria-selected="false">Product manager</button><button class="tab" role="tab" aria-selected="false">Marketing lead</button></div><button class="tnext" id="tnext" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<div class="tabs-wrap"><button class="tprev" id="tprev" aria-label="Previous roles" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="tabs" id="tabs" role="tablist" aria-label="Role"><button class="tab" role="tab" aria-selected="false" data-role="product-manager">Product manager</button><button class="tab" role="tab" aria-selected="true" data-role="developer">Senior software developer</button></div><button class="tnext" id="tnext" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
 <div class="list v2" id="list"></div>
+<script src="../curriculum-product-manager.js"></script>
 <script>
 const SIM='../software-developer/index.html';
 const D=[
@@ -344,22 +345,33 @@ const cards=i=>T[i].map((s,j)=>{const[t,o,m,sim]=s.split('|');return `<div class
 const PH={1:'images/hr-policy-assistant.png'};
 const chev='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const list=document.getElementById('list');
-list.innerHTML=D.map((p,i)=>`<section class="proj${i===1?' open':''}" id="${X[i][0]}"><button class="hd" aria-expanded="${i===1}" aria-controls="b${i}"><span><small>Lesson ${i+1}</small><b>${i===0?p[1]:p[0]+': '+p[1]}</b><span class="m">${[...p[4].filter(x=>!/project|lab/i.test(x)),p[2]].map(x=>`<span>${x}</span>`).join('')}</span></span><span class="r">${chev}</span></button>
+const devHTML=()=>D.map((p,i)=>`<section class="proj${i===1?' open':''}" id="${X[i][0]}"><button class="hd" aria-expanded="${i===1}" aria-controls="b${i}"><span><small>Lesson ${i+1}</small><b>${i===0?p[1]:p[0]+': '+p[1]}</b><span class="m">${[...p[4].filter(x=>!/project|lab/i.test(x)),p[2]].map(x=>`<span>${x}</span>`).join('')}</span></span><span class="r">${chev}</span></button>
 <div class="b2" id="b${i}"${i===1?'':' hidden'}><div class="stk"><div class="top2"><div class="ill a${i}${PH[i]?' ph':''}">${PH[i]?`<img src="${PH[i]}" alt="">`:ILL[i][0]}</div>
 <div><h4>About the Project</h4><p class="ds">${ILL[i][2]}</p><p class="ds"><b>You build:</b> ${X[i][2]}</p>
 <h4 class="pt">What do you practice?</h4><ul class="pr">${p[4].filter(x=>!/project|lab/i.test(x)).map(x=>`<li>${x}</li>`).join('')}</ul>
 <div class="cta"><div class="btns">${p[5]?`<a class="dk" href="${SIM}" target="_blank" rel="noopener">Try simulator</a>`:''}</div></div></div></div>
 <h4 class="tc">Topics covered</h4></div><div class="g2">${cards(i)}</div></div></section>`).join('');
+// the Product Manager modules live in ../curriculum-product-manager.js
+const pmHTML=()=>PM_CURRICULUM.map((m,i)=>`<section class="proj${i===0?' open':''}" id="${m.id}"><button class="hd" aria-expanded="${i===0}" aria-controls="b${i}"><span><small>Module ${i+1}</small><b>${m.title}</b><span class="m">${[...m.practice,m.topics.length+' topics'].map(x=>`<span>${x}</span>`).join('')}</span></span><span class="r">${chev}</span></button>
+<div class="b2" id="b${i}"${i===0?'':' hidden'}><div class="stk"><div class="top2"><div class="ill ph"><img src="../${m.img}" loading="lazy" alt=""></div>
+<div><h4>About the Module</h4><p class="ds">${m.about}</p><p class="ds"><b>You build:</b> ${m.build}</p>
+<h4 class="pt">What do you practice?</h4><ul class="pr">${m.practice.map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="cta"><div class="btns"><a class="dk" href="../product-manager/index.html" target="_blank" rel="noopener">Try simulator</a></div></div></div></div>
+<h4 class="tc">Topics covered</h4></div><div class="g2">${m.topics.map(([t,o,tags],j)=>`<div class="c" style="--d:${Math.min(j,8)*.05}s"><i>${i+1}.${j+1}</i><div><b>${t}</b><span>${o}</span>${tags.length?`<small><span>${tags[0]}</span>${tags.slice(1).map(x=>`<em>${x}</em>`).join('')}</small>`:''}</div></div>`).join('')}</div></div></section>`).join('');
+let role;
+function show(name){role=name;list.innerHTML=name==='product-manager'?pmHTML():devHTML();document.querySelectorAll('#tabs .tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.role===name))}
+// syllabus/index.html?role=product-manager opens the Product Manager curriculum
+show(/^#pm-/.test(location.hash)||new URLSearchParams(location.search).get('role')==='product-manager'?'product-manager':'developer');
 const hdh=()=>{const h=list.querySelector('.open .hd')||list.querySelector('.hd');if(h&&h.offsetHeight)list.style.setProperty('--h2h',h.offsetHeight+'px')};
 function setOpen(s,o){s.classList.toggle('open',o);s.querySelector('.hd').setAttribute('aria-expanded',o);s.querySelector('.b2').hidden=!o;requestAnimationFrame(hdh)}
 list.addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;const s=b.parentElement,o=s.classList.contains('open'),stuck=o&&s.getBoundingClientRect().top<0;setOpen(s,!o);if(stuck)s.scrollIntoView()});
 addEventListener('resize',hdh);hdh();
 
-function go(){const h=location.hash.slice(1);const k=X.findIndex(x=>x[0]===h);if(k<0)return;setOpen(list.children[k],true);list.children[k].scrollIntoView()}
+function go(){const h=location.hash.slice(1),pm=/^pm-/.test(h),k=(pm?PM_CURRICULUM.map(m=>m.id):X.map(x=>x[0])).indexOf(h);if(k<0)return;if(pm!==(role==='product-manager'))show(pm?'product-manager':'developer');setOpen(list.children[k],true);list.children[k].scrollIntoView()}
 addEventListener('hashchange',go);go();
 
 const tabs=document.getElementById('tabs'),tnext=document.getElementById('tnext'),tprev=document.getElementById('tprev');
-tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b===t));t.scrollIntoView({inline:'nearest',block:'nearest'})});
+tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;if(t.dataset.role!==role){show(t.dataset.role);hdh()}t.scrollIntoView({inline:'nearest',block:'nearest'})});
 const tend=()=>{const st=tabs.scrollLeft<=4,e=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-4;tabs.classList.toggle('ls',!st);tabs.classList.toggle('rs',!e);tprev.hidden=st;tnext.hidden=e};
 tprev.addEventListener('click',()=>tabs.scrollBy({left:-tabs.clientWidth*.6}));
 tnext.addEventListener('click',()=>tabs.scrollBy({left:tabs.clientWidth*.6}));

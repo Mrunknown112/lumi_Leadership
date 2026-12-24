@@ -120,7 +120,7 @@ body{margin:0;background:#fff}
   --body:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ink:#171717;--muted:#687382;--faint:#98a4ae;--line:rgba(153,166,180,.2);--field:#ebedf0;
   --nav:var(--nav-h);   /* the pinned overview starts below the fixed navbar */
-  --form-h:557px;
+  --form-h:623px;
   --view:calc(100svh - var(--nav));
   background:#fff;color:var(--ink);border-block:1px solid var(--line);font-family:var(--body)
 }
@@ -195,7 +195,7 @@ select.hl__f option{color:#0a0f14}
 
 /* Short laptop screens: tighten the form */
 @media (min-width:1101px) and (max-height:700px){
-  .hl{--form-h:468px}
+  .hl{--form-h:520px}
   .hl__lead{font-size:60px}
   .hl__intro{padding-block:20px}
   .hl__form{padding-top:14px}
@@ -273,7 +273,7 @@ select.hl__f option{color:#0a0f14}
   .wk .wk__title{margin-top:10px;font-size:clamp(30px,8.6vw,48px);line-height:1.15}
   .wk__logos{margin-top:32px}
   .wk__logos li{height:84px}
-  .wk__stats{grid-template-columns:1fr 1fr;margin-top:20px}
+  .wk__stats{grid-template-columns:1fr 1fr;margin-top:40px}
   .wk__stats>div{height:120px}
   .wk__stats>div:last-child{grid-column:1/-1}
   .wk__line{font-size:24px;line-height:32px}
@@ -285,7 +285,7 @@ select.hl__f option{color:#0a0f14}
 .pp__stage{position:relative;background:#fff;height:max(var(--view),620px);overflow:hidden}
 /* People + curriculum share one wrapper. JS adds .is-live: both hold still for --hold screens of scrolling
    (people on top, curriculum waiting underneath), so the role pills can land exactly on the curriculum tabs */
-.pc{--view:calc(100svh - var(--nav-h));--hold:2.02;position:relative}
+.pc{--view:calc(100svh - var(--nav-h));--hold:1.68;position:relative}
 .pc__at{display:block;scroll-margin-top:var(--nav-h)}
 .pc.is-live .pc__at{position:absolute;top:calc(var(--view)*var(--hold))}
 .pc.is-live:after{content:"";display:block;height:calc(var(--view)*var(--hold))}
@@ -305,11 +305,12 @@ select.hl__f option{color:#0a0f14}
 .pp__glow{border-radius:50%;width:207.7px;height:256.34px;background:#fbfbfb;filter:blur(22.6px);transform:translate(-50%,-50%) rotate(var(--r,0deg))}
 .pp__photo{width:123.57px;height:123.57px;border-radius:22.24px;object-fit:cover}
 .pp__scene>.pp__title{left:496px;top:359px;width:447px;margin:0;font:500 32.08px/1.3 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center;color:#000}
+.pp__short{display:none}
 .pp__title em{font-style:normal;padding-bottom:.12em;background:linear-gradient(199.35deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pp__tag{z-index:1}
 .pp__tag span{display:flex;align-items:center;height:41.24px;padding:0 13.5px;border-radius:30px;background:rgba(74,74,74,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff;font-size:16px;font-weight:500;line-height:1;white-space:nowrap}
-.pp__tag img{position:absolute;left:calc(var(--cx)*1px);top:calc(var(--cy)*1px);width:12.9px;height:12.9px;transform:translate(-50%,-50%) rotate(9.7deg)}
-.pp__tag.is-right img{transform:translate(-50%,-50%) rotate(170.3deg) scaleY(-1)}
+.pp__tag img{position:absolute;left:calc(100% + 13px);top:calc(var(--cy)*1px);width:12.9px;height:12.9px;transform:translate(-50%,-50%) rotate(9.7deg)}
+.pp__tag.is-right img{left:-13px;transform:translate(-50%,-50%) rotate(170.3deg) scaleY(-1)}
 @media (max-width:900px){
   /* heading on top, photos in a honeycomb around the logo. --k (scale) and --sy (top of the photos) are set by the script */
   .pp__scene{top:var(--sy,240px);width:360px;height:300px;margin:0 0 0 -180px;transform-origin:50% 0}
@@ -326,13 +327,17 @@ select.hl__f option{color:#0a0f14}
   .pp__tag{transform:translateX(-50%)}
   /* divided by the scale, so the words are always 12px on screen */
   .pp__tag span{height:calc(26px/var(--k,1));padding:0 calc(10px/var(--k,1));font-size:calc(12px/var(--k,1))}
-  .pp__tag img{left:calc(100% - 4px);top:-7px}
-  .pp__tag.is-right img{left:4px}
+  .pp__tag img{left:calc(100% + 1px);top:-9px}
+  .pp__tag.is-right img{left:-1px}
+  .pp__tag.is-long img{left:36px;top:-13px} /* long label: arrow over the photo, clear of the logo */
 }
 
 /* ===== Curriculum: role tabs + lesson accordion ===== */
 .cu{--ink:#14181b;--soft:#5d6770;--line:#e7e9e8;--chip:#e6eee8;--ok:#2f7d4f;--wide:max(20px,calc((100% - 1056px)/2));position:relative;z-index:0;min-height:calc(100svh - var(--nav-h));background:#fff;color:var(--ink);font:400 17px/1.5 "Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .cu *{box-sizing:border-box;min-width:0}
+/* side lines like the other sections; the module list stays between them */
+.cu:before{content:"";position:absolute;inset:0;box-sizing:border-box;max-width:1202px;margin:0 auto;border-inline:1px solid rgba(153,166,180,.2);pointer-events:none}
+.cu__body{position:relative;max-width:1200px;margin:0 auto}
 .cu button{font:inherit;color:inherit}
 .cu :focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
 .cu__top{max-width:1056px;margin:0 auto;padding:40px 20px 28px;text-align:center}
@@ -340,7 +345,7 @@ select.hl__f option{color:#0a0f14}
 .cu__eb{margin:0 0 10px;font-size:13px;letter-spacing:.08em;color:var(--soft)}
 .cu__top h2{margin:0 0 32px;font-size:clamp(28px,4vw,44px);line-height:1.1}
 .cu__row{position:relative}
-.cu__tabs{--fade:110px;--lf:#000;--rf:#000;position:relative;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:2px 30px 2px 2px;-webkit-mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px));mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px))}
+.cu__tabs{justify-content:safe center;--fade:110px;--lf:#000;--rf:#000;position:relative;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px));mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px))}
 .cu__tabs.ls{--lf:transparent}.cu__tabs.rs{--rf:transparent}
 .cu__tabs::-webkit-scrollbar{display:none}
 .cu .cu__tab{flex:none;height:42px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer}
@@ -363,9 +368,9 @@ select.hl__f option{color:#0a0f14}
 .cu .hd svg{flex:none;width:18px;height:18px;color:var(--soft);transition:transform .2s}
 .cu .open .hd svg{transform:rotate(180deg)}
 .cu__list{position:relative}
-.cu .is-short .proj:nth-child(n+5){display:none}
-.cu .is-short .proj:nth-child(4){border-color:transparent}
-.cu__list.is-short:after{content:"";position:absolute;z-index:6;inset:auto 0 0;height:80px;background:linear-gradient(rgba(255,255,255,.4),#fff);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);cursor:pointer}
+.cu .is-short .proj.is-faded{border-color:transparent}
+.cu .is-short .is-faded~.proj{display:none}
+.cu__list.is-short:after{content:"";position:absolute;z-index:6;inset:auto 0 0;height:var(--last,80px);background:linear-gradient(rgba(255,255,255,.4),#fff);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);cursor:pointer}
 .cu__more{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 16px 48px}
 .cu .cu__all{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 20px;border:0;border-radius:6px;background:none;color:#000;font-size:16px;line-height:24px;cursor:pointer}
 .cu__all svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.333;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
@@ -411,7 +416,7 @@ select.hl__f option{color:#0a0f14}
   .cu__top{padding:28px 0 20px}
   .cu__top h2{margin:0 16px 24px}
   .cu__tabs{--fade:44px;gap:10px;padding-inline:16px}
-  .cu .cu__tab{height:38px;padding:0 16px;font-size:14px}
+  .cu .cu__tab{height:38px;padding:0 clamp(9px,3.7vw,16px);font-size:clamp(12px,3.6vw,14px)}
   .cu .cu__go{display:none}
   .cu .hd{gap:12px}
   .cu .stk{padding-top:20px}
@@ -485,7 +490,7 @@ select.hl__f option{color:#0a0f14}
 .cp h2 em{padding-bottom:.12em;background:linear-gradient(182.7deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
 .cp__map{display:grid;grid-template-columns:minmax(0,330fr) 66px minmax(0,309fr) 68px minmax(0,309fr);align-items:center;max-width:1082px;margin:91px auto 0}
 .cp__col{position:relative}
-.cp h3{position:absolute;inset:auto 0 100%;margin-bottom:14px;font:500 14px/1.2 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.cp h3{position:absolute;inset:auto 0 100%;margin-bottom:14px;font:500 16px/1.2 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
 .cp__list{display:grid;gap:32px}
 .cp__list li,.cp__pick{height:60px;border:1px solid #eaecef;border-radius:5px;background:#fafafa}
 .cp__list li{display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:16px;font-weight:500;line-height:1.2;text-align:center}
@@ -603,6 +608,13 @@ select.hl__f option{color:#0a0f14}
   .ph.is-ready .is-in .ph__star.in{animation:ph-star .7s calc(var(--d) + .95s) cubic-bezier(.3,1.7,.5,1) both}
   .ph.is-ready .is-in .ph__star i{animation:ph-spark .8s calc(var(--d) + 1.2s) ease-out 2 both}
   .ph.is-ready .is-in .ph__star i+i{animation-delay:calc(var(--d) + 1.35s)}
+  @media (max-width:767px){
+    .ph.is-ready .is-in[data-a=name]{animation-delay:var(--d)}
+    .ph.is-ready .is-in[data-a=card]{animation-delay:calc(var(--d) + .25s)}
+    .ph.is-ready .is-in .in{--e:.45s!important}.ph.is-ready .ph__name.is-in .in{--e:.2s!important}
+    .ph.is-ready .is-in .ph__star.in{animation-delay:calc(var(--d) + .25s)}
+    .ph.is-ready .is-in .ph__star i{animation-delay:calc(var(--d) + .5s)}.ph.is-ready .is-in .ph__star i+i{animation-delay:calc(var(--d) + .65s)}
+  }
   .ph [data-a]{--d:0s}
 }
 @keyframes ph-v{from{opacity:0;transform:translateX(calc((var(--x) - 504)*.45px))}}
@@ -626,21 +638,20 @@ select.hl__f option{color:#0a0f14}
 .bn__row::-webkit-scrollbar{display:none}
 .bn__row.is-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
 .bn__row:focus-visible{outline:3px solid #2b6fd6;outline-offset:4px}
-.bn__card{position:relative;flex:none;width:284px;overflow:hidden;border:1px solid #ebeced;border-radius:10px;background:#fff;scroll-snap-align:start}
-.bn__pic{position:relative;height:156px;overflow:hidden}
-.bn__pic img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.bn__tag{position:absolute;left:8px;bottom:16px;display:flex;align-items:center;gap:4px;height:26px;padding:0 12px 0 8px;border-radius:6px;background:#fff;font-size:12px;font-weight:500}
-.bn .bn__tag img{width:12px;height:12px}
-.bn__body{padding:13px 12px 0}
-.bn h3{min-height:52px;font-size:18px;font-weight:600;line-height:26.1px}
-.bn__meta{margin-top:8px!important;color:#505962;font-size:14px;line-height:17px;white-space:nowrap}
-.bn__facts{display:flex;gap:14px;margin-top:15px}
-.bn__facts span{display:flex;align-items:center;gap:6px;height:35px;padding:0 10px;border-radius:6px;background:#f7f8f9;font-size:14px;font-weight:500;white-space:nowrap}
-.bn__facts span+span{padding-right:15px}
-.bn__facts img{width:14px;height:14px;object-fit:contain}
-.bn .bn__price{height:49px;margin-top:17px;padding:8px 5px 0;border-top:1px solid #e1e1e1;font-size:23.8px;font-weight:600;line-height:34px}
-.bn__card:after{content:"";position:absolute;z-index:0;inset:auto 0 0;height:36px;background:linear-gradient(#fff,#f5ffee)}
-.bn__price span{position:relative;z-index:1}
+.bn__card{position:relative;display:flex;flex-direction:column;flex:none;width:min(297px,calc(100vw - 44px));min-height:361px;overflow:hidden;border:1px solid #ebeced;border-radius:10px;background:linear-gradient(#fff,#f1ebff);scroll-snap-align:start}
+.bn__pic{position:relative;flex:none;height:157px;overflow:hidden}
+.bn__pic>img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.bn__mod{position:absolute;left:8px;bottom:16px;display:flex;align-items:center;gap:4px;height:26px;padding:0 11px 0 8px;border-radius:6px;background:#fff;font-size:12px;font-weight:500;line-height:18px}
+.bn__mod img{width:12px;height:12px;object-fit:contain}
+.bn__in{display:flex;flex-direction:column;flex:1;padding:12px 12px 16px;border-top:1px solid #ebeced;background:#fff}
+.bn h3{font-size:18px;font-weight:600;line-height:26px}
+.bn .bn__inc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0 16px;color:#505962;font-size:14px;line-height:17px}
+.bn__inc span+span:before{content:"";display:inline-block;width:4px;height:4px;margin-right:8px;border-radius:50%;background:#b9c0c7;vertical-align:middle}
+.bn .bn__fact{display:flex;gap:14px;margin-top:auto}
+.bn__fact span{display:flex;align-items:center;gap:6px;height:35px;padding:0 10px;border-radius:6px;background:#f7f8f9;font-size:14px;font-weight:500;line-height:21px;white-space:nowrap}
+.bn__fact img{width:16px;height:16px;padding:1px;object-fit:contain}
+.bn .bn__cost{position:relative;flex:none;padding:12px 12px 12px;background:linear-gradient(#fff,#f5ffee);font-size:23.8px;font-weight:600;line-height:35px}
+.bn__cost:before{content:"";position:absolute;inset:0 12px auto;height:1px;background:#e1e1e1}
 .bn__bar{position:relative;width:244px;margin:42px auto 20px;padding:12px 0;cursor:pointer;touch-action:none}
 .bn__bar i{display:block;height:4px;overflow:hidden;border-radius:30px;background:#e1e3e4}
 .bn__bar b{display:block;width:55px;height:4px;border-radius:30px;background:#a3e635}
@@ -789,15 +800,26 @@ select.hl__f option{color:#0a0f14}
   .hr h1,.sm h2,.hl .hl__title,.hl .hl__lead,.sc h2,.wk .wk__title,.pp__scene>.pp__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(32px,calc((100vw - var(--pad,36px))/var(--w,12)))!important;line-height:1.15!important;text-align:left!important;white-space:nowrap}
   .hr h1{--w:12.65;--pad:42px}
   .sm h2{--w:12.49;--pad:42px}
+  /* tall phone video: always fits on the screen below the navbar */
+  .sm{--vw:min(100vw - 40px,360px,(100svh - 104px)*.532)}
+  .sm .sm__video{aspect-ratio:694/1304;border-radius:14px}
   .hl .hl__title{--w:10.7;--pad:84px}
   .hl .hl__lead{--w:11.39;--pad:84px}
   .sc h2{--w:10.76}
   .wk .wk__title{--w:6.56}
-  .pp__scene>.pp__title{--w:11.69}
+  .pp__scene>.pp__title{--w:10.6;text-align:center!important}.pp__wide{display:none}.pp__short{display:inline}
+  .pp__stage{height:clamp(500px,145vw,700px)}
+  .pp__tag{transform:translateX(calc(-50% - 14px))}.pp__tag.is-right{transform:translateX(calc(-50% + 14px))} /* labels sit a little further out, clear of the logo */
+  .pp__tag.is-long img{left:30px}
   .cu h2{--w:7.03}
+  .cu .cu__tabs{justify-content:flex-start;padding-inline:16px}.cu .cu__top h2{margin-inline:16px}
   .cp h2{--w:10.81}
   .ct h2{--w:7.81}
   .ph h2{--w:10.78}
+  /* highlights on phones: green heading bar first, its content box below; every bar has the same gradient and dark star */
+  .ph__grid li{display:flex;flex-direction:column}
+  .ph .ph__name{order:-1;margin:0 0 7px;background:linear-gradient(114deg,#c8f086,#82b82a)}.ph__name:before{display:none}
+  .ph__star img{content:url(assets/highlights/star-dark.svg)}.ph .ph__star i{background-image:url(assets/highlights/star-dark.svg)}
   .bn h2{--w:10.96}
   .mt h2{--w:8.51}
   .hb h2{--w:11.92}
@@ -805,12 +827,23 @@ select.hl__f option{color:#0a0f14}
   .qa h2{--w:7.01}
   .hl .hl__eyebrow,.sc .sc__eb,.wk .wk__eyebrow,.cu .cu__eb,.cp .cp__eb,.ct .ct__eyebrow,.ph .ph__eb,.bn .bn__eb,.mt .mt__eb,.hb .hb__eb,.fe .fe__eb,.qa .qa__eb,.sm__head>p{font-size:12px!important;text-align:left!important}
   .cu .cu__eb,.ct .ct__eyebrow,.ct h2,.bn .bn__eb,.mt .mt__eb,.qa .qa__eb{padding-inline:16px!important}
-  .hr__copy,.hr__copy p{text-align:left!important}
-  .hr__acts{justify-content:flex-start!important}
-  .hr__acts a[href="#pricing"],.hr__acts>:last-child{margin-left:-16px}
+  /* the hero is the one section that stays centred on phones */
+  .hr h1{line-height:1.35!important;text-align:center!important}
+  .hr__copy p{font-size:14px;line-height:1.45;text-wrap:balance}
+  .hr__acts .hr__fees{flex:1 0 100%;text-align:center}
   .on-m,.on-p{display:inline}.off-m,.pp .pp__title .on-m{display:none}
 }
+@media (max-width:350px){.cu .cu__tabs{gap:6px}.cu .cu__tab{padding:0 7px}}
 @media (max-width:360px){.pp .pp__tag span{padding:0 calc(6px/var(--k,1))}}
+@media (max-width:340px){.pp .pp__tag span{font-size:calc(11px/var(--k,1))}}
+
+@media (max-width:600px){.ph .ph__grid{row-gap:44px}} /* phones: more space between the highlights */
+
+/* letter spacing of every section heading: -2px, and in proportion to the smaller size on phones */
+@media (min-width:768px){.hr h1,.sm h2,.hl .hl__title,.hl .hl__lead,.sc h2,.wk .wk__title,.pp__scene>.pp__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{letter-spacing:-2px!important}}
+@media (max-width:767px){.cu h2{letter-spacing:-.05em}}
+/* phones: every section heading has 130% line spacing */
+@media (max-width:767px){.hr h1,.sm h2,.hl .hl__title,.hl .hl__lead,.sc h2,.wk .wk__title,.pp__scene>.pp__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{line-height:1.3!important}}
 
 /* ===== Select your career path: two cards with small product stories ===== */
 .sc{border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -823,9 +856,9 @@ select.hl__f option{color:#0a0f14}
 .sc__pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:52px}
 .sc__card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e6eae0;border-radius:16px;background:#fff;transition:border-color .3s}
 .sc__card:hover{border-color:#cbdab2}
-.sc__pic{position:relative;display:flex;align-items:center;justify-content:center;height:320px;overflow:hidden;border-bottom:1px dashed #dfe5d6;background:#fbfff8}
+.sc__pic{aspect-ratio:1264/720;overflow:hidden;background:#fbfff8}
 .sc__body{display:flex;flex:1;flex-direction:column;padding:28px}
-.sc h3{color:#0a0f14;font-size:24px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.sc h3{color:#0a0f14;font-family:Jones,"Wanted Sans",system-ui,sans-serif;font-size:24px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
 .sc .sc__text{margin:8px 0 24px;color:#56616d;font-size:16px;line-height:1.55}
 .sc__go{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;margin-top:auto;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;box-shadow:inset 0 3px 2px #636363;color:#fcfcfd;font-size:16px;font-weight:500;text-decoration:none;transition:background .2s}
 .sc__go:hover{background:#262829}
@@ -842,85 +875,10 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:600px){.sc__sheet p{height:54px;padding:0 16px;font-size:14px}.sc__sheet span{margin:0 6px}}
 @media (max-width:480px){.sc__sheet em{display:none}.sc__sheet i{display:inline}}
 .sc__card:hover .sc__go svg,.sc__go:hover svg{transform:translateX(4px)}
-.sc__pic{--kx:1;--lime:#91d52c;--deep:#628a20}
-.sc__stage{position:absolute;inset:0;scale:.74;color:#2c440c;user-select:none}
-.sc__stage svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* --- Software Developer: files gather around a turning burst and become one finished project --- */
-.sc__doc,.sc__tag,.sc__burst,.sc__bar{position:absolute;top:50%;left:50%}
-.sc__doc{width:88px;height:112px;margin:-56px 0 0 -44px;padding:11px 10px;border:1px solid #d5e3bd;border-radius:7px;background:#fff;transform:translate(calc(var(--x)*var(--kx)),var(--y))}
-.sc__doc b{display:block;margin-bottom:9px;overflow:hidden;color:#4c6f17;font-size:9.5px;font-weight:600;line-height:1;white-space:nowrap}
-.sc__doc i{display:block;height:3px;margin-top:6px;border-radius:2px;background:#dfe7d1}
-.sc__doc i.is-lit{background:#b5e464}
-.sc__doc.is-pale{background:#f3fae6;border-color:#e2edcf}
-.sc__doc.is-d{width:98px;height:124px;margin:-62px 0 0 -49px;padding:13px 11px}
-.sc__tag{display:flex;align-items:center;height:26px;margin:-13px 0 0 -44px;padding:0 10px;border:1px solid #dbe6c8;border-radius:6px;background:#fff;color:#56634a;font-size:12px;font-weight:500;white-space:nowrap;transform:translate(calc(var(--x)*var(--kx)),var(--y))}
-.sc__tag.is-2{border-color:#c6ea86;background:#edfad7;color:#4c6f17}
-.sc__burst{width:0;height:0}
-.sc__burst i{position:absolute;left:-2.5px;top:-88px;width:5px;height:54px;transform:rotate(var(--a));transform-origin:50% 88px;background:linear-gradient(var(--c),var(--c)) 50% 0/5px 50% no-repeat,linear-gradient(var(--c),var(--c)) 50% 100%/2px 50% no-repeat;border-radius:2px}
-.sc__burst .is-lime{--c:#91d52c}.sc__burst .is-deep{--c:#628a20}.sc__burst .is-ink{--c:#b5d67a}
-.sc__burst .is-thin{--c:#d3e0bd;clip-path:inset(0 1.500px)}
-.sc__bar{width:min(390px,calc(100% - 40px));height:78px;margin-top:-39px;transform:translateX(-50%);border:1px solid #bfd894;border-radius:12px;background:linear-gradient(#fff,#fafdf4);opacity:0}
-.sc__res{position:absolute;inset:0 52px 0 15px;display:flex;align-items:center;gap:14px}
-.sc__res.is-2{opacity:0}
-.sc__ico{display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:9px;background:linear-gradient(200deg,#c8f56f,#91d52c);color:#2c440c}
-.sc__ico svg{width:23px;height:23px}
-.sc__res div{min-width:0}
-.sc__res b{display:block;color:#1c2b0a;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}
-.sc__res em{color:#628a20;font-size:13.5px;font-style:normal;font-weight:500}
-.sc__res small{display:block;margin-top:3px;color:#74806a;font-size:13px;line-height:1.3;white-space:nowrap}
-.sc__next{position:absolute;top:50%;right:16px;display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin-top:-13px;border:1px solid #cbdab2;border-radius:50%;color:#628a20}
-.sc__next svg{width:16px;height:16px}
-/* --- Product Manager: a marker runs along the roadmap and lights one stage at a time --- */
-.sc__stage.is-pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
-.sc__ruler{position:absolute;top:calc(50% - 22px);right:0;left:0;height:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.sc__ruler i{position:absolute;top:0;width:1px;height:14px;background:#cbd8b5}
-.sc__ruler i::before,.sc__ruler i::after{content:"";position:absolute;top:0;left:-1.500px;width:4px;height:14px;border-radius:1px;background:var(--lime);opacity:0}
-.sc__stop{position:relative;display:flex;flex-direction:column;align-items:center;opacity:.34}
-.sc__stop b{position:absolute;bottom:calc(50% + 62px);color:#1c2b0a;font-size:34px;font-weight:500;line-height:1;letter-spacing:-.035em;transform:scale(.62);transform-origin:50% 100%}
-.sc .sc__stop small{position:absolute;bottom:calc(50% + 40px);color:#56634a;font-size:13px;line-height:1.2;white-space:nowrap}
-.sc__stop u{position:absolute;top:calc(50% - 34px);left:50%;width:4px;height:26px;margin-left:-1.500px;background:linear-gradient(var(--lime),var(--lime)) 50% 0/1px 12px no-repeat,linear-gradient(var(--lime),var(--lime)) 0 100%/4px 14px no-repeat;opacity:0}
-.sc__stop span{position:absolute;top:calc(50% + 16px);display:flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 10px;border:1px solid #d5e3bd;border-radius:8px;background:#fff;color:#3b5712;font-size:14.500px;font-weight:500;white-space:nowrap}
-.sc__stop span svg{width:17px;height:17px;color:var(--deep)}
-.sc .sc__stop p{position:absolute;top:calc(50% + 78px);margin:0;color:#7d8973;font-size:12.500px;line-height:1.3;white-space:nowrap;opacity:0}
-.sc__stop p strong{display:block;margin-top:4px;color:#3b5712;font-size:14.500px;font-weight:500}
-/* without animation the first stage is the lit one */
-.sc__ruler+.sc__stop{opacity:1}.sc__ruler+.sc__stop b{transform:none}.sc__ruler+.sc__stop u,.sc .sc__ruler+.sc__stop p{opacity:1}
-@media (prefers-reduced-motion:no-preference){
-  .sc__stage.is-dev *{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-  .sc__burst{animation-name:sc-burst}
-  .sc__doc{animation-name:sc-doc}
-  .sc__doc.is-a{animation-name:sc-pale}.sc__doc.is-e{animation-name:sc-pale;animation-delay:.3s;animation-fill-mode:backwards}
-  .sc__doc.is-c{animation-delay:.15s;animation-fill-mode:backwards}.sc__doc.is-b{animation-delay:.35s;animation-fill-mode:backwards}
-  .sc__tag{animation-name:sc-tag}.sc__tag.is-2{animation-delay:.25s;animation-fill-mode:backwards}
-  .sc__bar{animation-name:sc-bar}
-  .sc__res.is-1{animation-name:sc-res1}.sc__res.is-2{animation-name:sc-res2}
-  .sc__res.is-1 div{animation-name:sc-text1}.sc__res.is-2 div{animation-name:sc-text2}
-  .sc__next{animation-name:sc-next}
-  .sc .sc__stop,.sc .sc__stop b,.sc .sc__stop u,.sc .sc__stop p{animation:sc-stop 10.5s cubic-bezier(.3,.7,.2,1) var(--n) infinite backwards}
-  .sc .sc__stop b{animation-name:sc-big}.sc .sc__stop u{animation-name:sc-mark}.sc .sc__stop p{animation-name:sc-out}
-  .sc__ruler i[style*="--f"]::before{animation:sc-tick 10.5s ease-out var(--f) infinite backwards}
-  .sc__ruler i[style*="--f"]::after{animation:sc-tick 10.5s ease-out calc(var(--b) + 10.5s) infinite backwards}
-  .sc.is-ready .sc__card:not(.is-on) .sc__stage :is(*,*::before,*::after){animation-play-state:paused}
-}
-@keyframes sc-burst{0%{opacity:0;transform:rotate(-150deg) scale(.1)}2%{opacity:1}10%,33%{opacity:1;transform:none}45%{opacity:1;transform:rotate(110deg) scale(.72)}49%,100%{opacity:0;transform:rotate(180deg) scale(.05)}}
-@keyframes sc-doc{0%,5%{opacity:0;transform:translate(calc(var(--x)*var(--kx)*1.12),calc(var(--y)*1.12)) scale(.72)}13%{opacity:1;transform:translate(calc(var(--x)*var(--kx)),var(--y))}31%{opacity:1;transform:translate(calc(var(--x)*var(--kx)*.92),calc(var(--y)*.92));animation-timing-function:cubic-bezier(.6,0,.6,1)}41%{opacity:1;transform:translate(calc(var(--x)*var(--kx)*.12),calc(var(--y)*.12)) scale(.92)}46%,100%{opacity:0;transform:scale(.3)}}
-@keyframes sc-pale{0%,8%{opacity:0;transform:translate(calc(var(--x)*var(--kx)),var(--y)) scale(.8)}17%{opacity:1;transform:translate(calc(var(--x)*var(--kx)),var(--y))}31%{opacity:1;transform:translate(calc(var(--x)*var(--kx)*.92),calc(var(--y)*.92));animation-timing-function:cubic-bezier(.6,0,.6,1)}42%,100%{opacity:0;transform:scale(.5)}}
-@keyframes sc-tag{0%,17%{opacity:0;transform:translate(calc(var(--x)*var(--kx)),calc(var(--y) + 10px))}21%,33%{opacity:1;transform:translate(calc(var(--x)*var(--kx)),var(--y));animation-timing-function:cubic-bezier(.6,0,.6,1)}42%{opacity:1}45%,100%{opacity:0;transform:scale(.6)}}
-@keyframes sc-bar{0%,45%{opacity:0;clip-path:inset(47% 38% 47% 38%)}46.5%{opacity:1;clip-path:inset(47% 20% 47% 20%)}50%,94%{opacity:1;clip-path:inset(0 0 0 0 round 12px)}98%{opacity:1;clip-path:inset(48% 30% 48% 30%)}100%{opacity:0;clip-path:inset(49% 46% 49% 46%)}}
-@keyframes sc-res1{0%,47%{opacity:0}50%,69%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-14px)}}
-@keyframes sc-res2{0%,71%{opacity:0;transform:translateY(14px)}74%,94%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
-@keyframes sc-text1{0%,49%{clip-path:inset(0 100% 0 0)}56%,100%{clip-path:inset(0 0 0 0)}}
-@keyframes sc-text2{0%,73%{clip-path:inset(0 100% 0 0)}80%,100%{clip-path:inset(0 0 0 0)}}
-@keyframes sc-next{0%,53%{opacity:0;transform:translateX(-8px)}57%,100%{opacity:1;transform:none}}
-@keyframes sc-stop{0%{opacity:.34}6%,30%{opacity:1}35%,100%{opacity:.34}}
-@keyframes sc-big{0%{transform:scale(.62)}7%,30%{transform:none}36%,100%{transform:scale(.62)}}
-@keyframes sc-mark{0%,1%{opacity:0;clip-path:inset(12px 0 0 0)}3%{opacity:1;clip-path:inset(12px 0 0 0)}7%,28%{opacity:1;clip-path:inset(0)}30%,100%{opacity:0;clip-path:inset(12px 0 0 0)}}
-@keyframes sc-out{0%,4%{opacity:0;transform:translateY(8px)}10%,29%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-4px)}}
-@keyframes sc-tick{0%{opacity:0}.8%{opacity:1}4%,100%{opacity:0}}
+.sc__pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.sc__card:hover .sc__pic img{transform:scale(1.03)}}
 @media (max-width:1100px){.sc__frame{padding-inline:32px}.sc h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}.sc__pair{gap:24px;margin-top:40px}.sc__body{padding:24px}}
-@media (max-width:1000px){.sc__pic{--kx:.8;height:290px}.sc__stage{scale:.82}.sc__bar{height:72px}.sc__ico{width:40px;height:40px}.sc__res{gap:11px;right:44px;left:12px}.sc__res b{font-size:14.500px}.sc__res small{font-size:12px}.sc__next{right:12px;width:22px;height:22px;margin-top:-11px}.sc__stop b{font-size:26px}.sc .sc__stop small{font-size:11.500px}.sc__res em{display:none}.sc__stop span,.sc__stop p strong{font-size:13.500px}}
-@media (max-width:767px){.sc__pic{height:270px}.sc__stage{scale:.86}.sc__doc{scale:.86}.sc__frame{padding:56px 16px}.sc__pair{grid-template-columns:1fr;max-width:520px;margin:32px auto 0}.sc__body{padding:20px}.sc h3{font-size:22px}}
-@media (max-width:360px){.sc__stage{scale:.92}.sc__next,.sc__stop span svg{display:none}.sc__res{gap:9px;right:8px;left:10px}.sc__ico{width:36px;height:36px}.sc__res small{font-size:11px}.sc__stop b{font-size:23px}.sc .sc__stop small{font-size:10.500px}.sc__stop span{padding:0 12px}.sc .sc__stop p strong{font-size:12.500px}}
+@media (max-width:767px){.sc__frame{padding:56px 16px}.sc__pair{grid-template-columns:1fr;max-width:520px;margin:32px auto 0}.sc__body{padding:20px}.sc h3{font-size:22px}}
 </style>
 </head>
 <body>
@@ -984,7 +942,8 @@ select.hl__f option{color:#0a0f14}
       <h2 id="sm-title">Most courses teach you AI. <br>We make you <span class="use">use</span> it.</h2>
     </div>
     <div class="sm__box">
-      <video class="sm__video" src="assets/simulator/tokenizer.mp4" poster="assets/simulator/tokenizer-poster.jpg" width="1108" height="577" muted loop playsinline preload="metadata" aria-label="The Tokenizer simulator splitting example sentences into tokens and token IDs"></video>
+      <!-- desktop and phone (up to 767px) have their own video; the script below loads only the one needed -->
+      <video class="sm__video" data-src="assets/simulator/tokenizer.mp4" data-poster="assets/simulator/tokenizer-poster.jpg" data-phone-src="assets/simulator/tokenizer-phone.mp4" data-phone-poster="assets/simulator/tokenizer-phone-poster.jpg" width="1108" height="577" muted loop playsinline preload="metadata" aria-label="The Tokenizer simulator splitting example sentences into tokens and token IDs"></video>
       <a class="sm__btn" href="#paths">Try simulator</a>
     </div>
   </div>
@@ -1025,7 +984,11 @@ select.hl__f option{color:#0a0f14}
             </div>
             <select class="hl__f" name="profile" aria-label="Current Profile" required>
               <option value="" disabled selected hidden>Current Profile</option>
-              <option>Student</option><option>Working Professional</option><option>Career Switcher</option><option>Freelancer / Other</option>
+              <option>Tech</option><option>Non-tech</option>
+            </select>
+            <select class="hl__f" name="experience" aria-label="Years of experience" required>
+              <option value="" disabled selected hidden>Years of experience</option>
+              <option>2+ years</option><option>5+ years</option><option>10+ years</option><option>15+ years</option>
             </select>
             <select class="hl__f" name="role" aria-label="Select Role" required>
               <option value="" disabled selected hidden>Select Role</option>
@@ -1074,7 +1037,7 @@ select.hl__f option{color:#0a0f14}
             <li class="hl__point">
               <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9.5 18 7 30l9-4 9 4-2.5-12z"/><circle cx="16" cy="12" r="10"/><path class="cut" d="m11.5 12.2 3.2 3.2 5.8-6"/></svg></span>
               <h3 class="hl__name">Dual Certification</h3>
-              <p class="hl__desc"><b>You earn two:</b> Certificates from NSDC + IIM PRAVARTAK to add to your resume and your LinkedIn profile.</p>
+              <p class="hl__desc"><b>You earn two:</b> Certificates from IITM Pravartak and HCL GUVI to add to your resume and your LinkedIn profile.</p>
             </li>
           </ul>
         </div>
@@ -1089,19 +1052,19 @@ select.hl__f option{color:#0a0f14}
     <h2 id="sc-title">Select your career path</h2>
     <div class="sc__pair">
       <article class="sc__card">
-        <div class="sc__pic" aria-hidden="true"><div class="sc__stage is-dev"><div class="sc__burst"><i class="is-deep" style="--a:0deg"></i><i class="is-ink" style="--a:90deg"></i><i class="is-lime" style="--a:180deg"></i><i class="is-ink" style="--a:270deg"></i><i class="is-thin" style="--a:45deg"></i><i class="is-thin" style="--a:135deg"></i><i class="is-thin" style="--a:225deg"></i><i class="is-thin" style="--a:315deg"></i></div><div class="sc__doc is-a is-pale" style="--x:-176px;--y:-66px"><b></b></div><div class="sc__doc is-e is-pale" style="--x:134px;--y:98px"><b></b></div><div class="sc__doc is-b" style="--x:142px;--y:-72px"><b>hr-policy.pdf</b><i style="width:88%;margin-left:0%"></i><i style="width:80%;margin-left:0%"></i><i style="width:92%;margin-left:0%"></i><i style="width:56%;margin-left:0%"></i><i style="width:74%;margin-left:0%"></i><i style="width:40%;margin-left:0%"></i></div><div class="sc__doc is-c" style="--x:-134px;--y:72px"><b>test_agent.py</b><i style="width:46%;margin-left:0%"></i><i style="width:62%;margin-left:10%"></i><i style="width:38%;margin-left:10%" class=is-lit></i><i style="width:54%;margin-left:20%"></i><i style="width:30%;margin-left:20%"></i><i style="width:40%;margin-left:0%" class=is-lit></i></div><div class="sc__doc is-d" style="--x:-112px;--y:-84px"><b>pull-request.diff</b><i style="width:70%;margin-left:0%"></i><i style="width:58%;margin-left:0%" class=is-lit></i><i style="width:76%;margin-left:0%" class=is-lit></i><i style="width:44%;margin-left:0%"></i><i style="width:64%;margin-left:0%"></i></div><span class="sc__tag is-1" style="--x:134px;--y:44px">Tool calling</span><span class="sc__tag is-2" style="--x:118px;--y:76px">Evals passed</span><div class="sc__bar"><div class="sc__res is-1"><span class="sc__ico"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.600 4.500l-3.200 15"/></svg></span><div><b>PR Reviewer Agent <em>(Approved by you)</em></b><small>Tools, agents and evals · 20.5 hrs</small></div></div><div class="sc__res is-2"><span class="sc__ico"><svg viewBox="0 0 24 24"><path d="M5 4.500h14a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-6.500L8 20.500V17H5a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2ZM7.500 9h9M7.500 12.500h5.500"/></svg></span><div><b>HR Policy Assistant <em>(Uses RAG)</em></b><small>Your first RAG chatbot · 10 hrs</small></div></div><span class="sc__next"><svg viewBox="0 0 24 24"><path d="m9.500 7 5 5-5 5"/></svg></span></div></div></div>
+        <div class="sc__pic"><img src="assets/paths/senior-software-developer.webp" width="1264" height="720" loading="lazy" alt=""></div>
         <div class="sc__body">
-          <h3>Software Developer</h3>
+          <h3>Senior Software Developer</h3>
           <p class="sc__text">Build real-world applications, master modern technologies, and develop the skills to become a professional software developer.</p>
-          <a class="sc__go" href="software-developer/index.html" aria-label="Explore Program: Software Developer">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="sc__go" href="software-developer/index.html" aria-label="Explore Program: Senior Software Developer">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
       <article class="sc__card">
-        <div class="sc__pic" aria-hidden="true"><div class="sc__stage is-pm"><div class="sc__ruler"><i style="left:0.00%"></i><i style="left:2.78%"></i><i style="left:5.56%"></i><i style="left:8.33%"></i><i style="left:11.11%"></i><i style="left:13.89%"></i><i style="left:16.67%;--f:3.15s;--b:0.25s"></i><i style="left:19.44%;--f:3.20s;--b:0.22s"></i><i style="left:22.22%;--f:3.25s;--b:0.20s"></i><i style="left:25.00%;--f:3.30s;--b:0.18s"></i><i style="left:27.78%;--f:3.35s;--b:0.15s"></i><i style="left:30.56%;--f:3.40s;--b:0.12s"></i><i style="left:33.33%;--f:3.45s;--b:0.10s"></i><i style="left:36.11%;--f:3.50s;--b:0.08s"></i><i style="left:38.89%;--f:3.55s;--b:0.05s"></i><i style="left:41.67%;--f:3.60s;--b:0.03s"></i><i style="left:44.44%;--f:3.65s;--b:0.00s"></i><i style="left:47.22%;--f:3.70s;--b:-0.03s"></i><i style="left:50.00%;--f:3.75s;--b:-0.05s"></i><i style="left:52.78%;--f:6.70s;--b:-0.07s"></i><i style="left:55.56%;--f:6.75s;--b:-0.10s"></i><i style="left:58.33%;--f:6.80s;--b:-0.12s"></i><i style="left:61.11%;--f:6.85s;--b:-0.15s"></i><i style="left:63.89%;--f:6.90s;--b:-0.17s"></i><i style="left:66.67%;--f:6.95s;--b:-0.20s"></i><i style="left:69.44%;--f:7.00s;--b:-0.22s"></i><i style="left:72.22%;--f:7.05s;--b:-0.25s"></i><i style="left:75.00%;--f:7.10s;--b:-0.28s"></i><i style="left:77.78%;--f:7.15s;--b:-0.30s"></i><i style="left:80.56%;--f:7.20s;--b:-0.32s"></i><i style="left:83.33%;--f:7.25s;--b:-0.35s"></i><i style="left:86.11%"></i><i style="left:88.89%"></i><i style="left:91.67%"></i><i style="left:94.44%"></i><i style="left:97.22%"></i><i style="left:100.00%"></i></div><div class="sc__stop" style="--n:0.0s"><b>Problem</b><small>Talk to real users</small><u></u><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg>Discover</span><p>Outcome<strong>User insights</strong></p></div><div class="sc__stop" style="--n:3.5s"><b>Strategy</b><small>Pick what matters</small><u></u><span><svg viewBox="0 0 24 24"><path d="M6 20.500V4M6 5h11.500l-2.500 4 2.500 4H6"/></svg>Define</span><p>Outcome<strong>Product roadmap</strong></p></div><div class="sc__stop" style="--n:7.0s"><b>Product</b><small>Build as a team</small><u></u><span><svg viewBox="0 0 24 24"><path d="M12 3 20 7.300v9.400L12 21l-8-4.300V7.300L12 3ZM4.300 7.500 12 11.700l7.700-4.200M12 11.700V21"/></svg>Deliver</span><p>Outcome<strong>Working product</strong></p></div></div></div>
+        <div class="sc__pic"><img src="assets/paths/senior-product-manager.webp" width="1264" height="720" loading="lazy" alt=""></div>
         <div class="sc__body">
-          <h3>Product Manager</h3>
+          <h3>Senior Product Manager</h3>
           <p class="sc__text">Learn to identify problems, define product strategies, collaborate with teams, and build meaningful digital products.</p>
-          <a class="sc__go" href="product-manager/index.html" aria-label="Explore Program: Product Manager">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="sc__go" href="product-manager/index.html" aria-label="Explore Program: Senior Product Manager">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
     </div>
@@ -1177,19 +1140,19 @@ select.hl__f option{color:#0a0f14}
         <div class="pp__glow" style="--x:981.2;--y:790.5;--r:27.33deg"></div>
         <div class="pp__glow" style="--x:681.7;--y:834.9;--r:91.41deg;height:655.3px"></div>
       </div>
-      <h2 class="pp__title" id="pp-title">A course for people who <br class="on-p">want to upgrade <br class="on-m">their <br class="on-p"><em>AI skills</em> in their <em>own roles.</em></h2>
+      <h2 class="pp__title" id="pp-title"><span class="pp__wide">A course for people who want to upgrade <br class="on-m">their <em>AI skills</em> in their <em>own roles.</em></span><span class="pp__short">Upgrade your <em>AI skills</em><br>in your <em>own role.</em></span></h2>
       <img class="pp__photo" src="assets/people/hr.webp" width="372" height="372" alt="HR manager" style="--x:573.37;--y:201.83;--mx:82;--my:0">
       <img class="pp__photo" src="assets/people/marketing.webp" width="372" height="372" alt="Marketing manager" style="--x:711.4;--y:201.83;--mx:186;--my:0">
-      <img class="pp__photo" src="assets/people/program.webp" width="372" height="372" alt="Program manager" style="--x:337.34;--y:341.17;--mx:30;--my:104">
+      <img class="pp__photo" src="assets/people/program.webp" width="372" height="372" alt="Product manager" style="--x:337.34;--y:341.17;--mx:30;--my:104">
       <img class="pp__photo" src="assets/people/operations.webp" width="372" height="372" alt="Operations manager" style="--x:960.3;--y:341.17;--mx:238;--my:104">
       <img class="pp__photo" src="assets/people/data.webp" width="372" height="372" alt="Senior software developer" style="--x:573.37;--y:512.27;--mx:82;--my:208">
       <img class="pp__photo" src="assets/people/finance.webp" width="372" height="372" alt="Finance manager" style="--x:711.4;--y:512.27;--mx:186;--my:208">
-      <div class="pp__tag" style="--x:440.29;--y:245.95;--mx:50;--my:64;--cx:126.27;--cy:13.52"><span>HR managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag is-right" style="--x:841.12;--y:271.22;--mx:293;--my:70;--cx:-10.42;--cy:30.03"><span>Marketing managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag" style="--x:152.31;--y:451.04;--mx:70;--my:174;--cx:180.05;--cy:36.83"><span>Program managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag is-right" style="--x:1082.17;--y:458.81;--mx:292;--my:174;--cx:-10.42;--cy:30.03"><span>Operations managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag" style="--x:332;--y:614.01;--mx:80;--my:284;--cx:236.81;--cy:30.03"><span>Senior software developer</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag is-right" style="--x:851.81;--y:614.01;--mx:278;--my:284;--cx:-10.42;--cy:30.03"><span>Finance managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag" style="--x:440.29;--y:245.95;--mx:50;--my:64;--cy:13.52"><span>HR managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag is-right" style="--x:841.12;--y:271.22;--mx:293;--my:70;--cy:30.03"><span>Marketing managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag" style="--x:152.31;--y:451.04;--mx:70;--my:174;--cy:36.83"><span>Product managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag is-right is-long" style="--x:1076;--y:458.81;--mx:275;--my:174;--cy:30.03"><span>Senior software developer</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag" style="--x:332;--y:614.01;--mx:80;--my:284;--cy:30.03"><span>Operations managers</span><img src="assets/people/cursor.svg" alt=""></div>
+      <div class="pp__tag is-right" style="--x:851.81;--y:614.01;--mx:278;--my:284;--cy:30.03"><span>Finance managers</span><img src="assets/people/cursor.svg" alt=""></div>
     </div>
     <div class="pp__frame"></div>
   </div>
@@ -1202,15 +1165,10 @@ select.hl__f option{color:#0a0f14}
     <h2 id="cu-title">What’s Inside <br class="on-m">Our Program?</h2>
     <div class="cu__row">
       <button class="cu__go is-prev" type="button" aria-label="Previous roles" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-      <!-- data-from = which people label (0-5, in page order) flies into this tab -->
+      <!-- data-from = which people label (0-5, in page order) flies into this tab. The other labels fade out -->
       <div class="cu__tabs" role="tablist" aria-label="Role">
-        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="5">Finance Manager</button>
-        <button class="cu__tab" role="tab" type="button" aria-selected="true" data-from="4">Senior software developer</button>
-        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="3">Operation manager</button>
-        <button class="cu__tab" role="tab" type="button" aria-selected="false">Data analyst</button>
-        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="0">HR Manager</button>
-        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="2">Product manager</button>
-        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="1">Marketing lead</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="true" data-from="2" data-role="pm">Product manager</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="3" data-role="dev">Senior software developer</button>
       </div>
       <button class="cu__go is-next" type="button" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
@@ -1231,14 +1189,10 @@ select.hl__f option{color:#0a0f14}
     <h2 id="cp-title">See How <em>AI Skills</em> <br class="on-m">Transforms Your Career</h2>
     <div class="cp__map">
       <div class="cp__col">
-        <button class="cp__pick" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cp-menu" aria-label="Your role: Senior Software Engineer"><span>Senior Software Engineer</span><img src="assets/career/chevron-down.svg" width="24" height="24" alt=""></button>
+        <button class="cp__pick" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cp-menu" aria-label="Your role: Software Developer"><span>Software Developer</span><img src="assets/career/chevron-down.svg" width="24" height="24" alt=""></button>
         <ul class="cp__menu" id="cp-menu" role="listbox" aria-label="Your role" hidden>
-          <li role="option" tabindex="-1" aria-selected="true">Senior Software Engineer</li>
-          <li role="option" tabindex="-1" aria-selected="false">HR Manager</li>
-          <li role="option" tabindex="-1" aria-selected="false">Marketing Manager</li>
-          <li role="option" tabindex="-1" aria-selected="false">Program Manager</li>
-          <li role="option" tabindex="-1" aria-selected="false">Operations Manager</li>
-          <li role="option" tabindex="-1" aria-selected="false">Finance Manager</li>
+          <li role="option" tabindex="-1" aria-selected="true">Software Developer</li>
+          <li role="option" tabindex="-1" aria-selected="false">Product Manager</li>
         </ul>
       </div>
       <svg class="cp__link" viewBox="0 0 66 278" preserveAspectRatio="none" aria-hidden="true">
@@ -1282,12 +1236,12 @@ select.hl__f option{color:#0a0f14}
     <h2 id="ct-title">Dual certification</h2>
     <ul class="ct__pair">
       <li class="ct__item">
-        <p>Earn Microsoft Azure AI Fundamentals credentials to strengthen your AI knowledge.</p>
-        <div class="ct__pic"><img src="assets/certificates/microsoft-azure-ai.png" width="417" height="297" loading="lazy" alt="Sample Microsoft Certified: Azure AI Fundamentals certificate"></div>
+        <p>Earn an AI Leadership Program certificate from IITM Pravartak and HCL GUVI.</p>
+        <div class="ct__pic"><img src="assets/certificates/iitm-pravartak.png" width="834" height="589" loading="lazy" alt="Sample IITM Pravartak and HCL GUVI certificate for the AI Leadership Program"></div>
       </li>
       <li class="ct__item">
-        <p>Earn a programme completion certificate showcasing your Cloud and DevOps learning.</p>
-        <div class="ct__pic has-shadow"><img src="assets/certificates/guvi-completion.png" width="438" height="319" loading="lazy" alt="Sample HCL GUVI Certificate of Completion"></div>
+        <p>Earn a program completion certificate showcasing your AI Leadership learning.</p>
+        <div class="ct__pic has-shadow"><img src="assets/certificates/guvi-ai-leadership.png" width="876" height="638" loading="lazy" alt="Sample HCL GUVI Certificate of Completion for the AI Leadership Program"></div>
       </li>
     </ul>
   </div>
@@ -1336,97 +1290,106 @@ select.hl__f option{color:#0a0f14}
   <div class="bn__frame">
     <p class="bn__eb">AI course bundle</p>
     <h2 id="bn-title">Unlock 10+ AI Programs <br class="on-m">Worth ₹25K for Free</h2>
-    <!-- Sample content: replace each card's picture, title, facts and price -->
+    <!-- One card per course. Change the picture, modules, hours, enrolled and price in each card. Pictures: about 1200 x 640 px -->
     <ul class="bn__row" tabindex="0" aria-label="Courses in the bundle">
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-1.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/ethics-and-bias.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__in">
+          <h3>Ethical Consideration and Bias Detection in ChatGPT</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">5 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹1,499</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-2.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/copilot.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">1 Module</span></div>
+        <div class="bn__in">
+          <h3>Microsoft Copilot Complete Course - AI Productivity and Automation</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">2 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹399</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-3.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/rag.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__in">
+          <h3>RAG</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">4 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹1,499</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-4.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/responsible-ai.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__in">
+          <h3>Responsible AI Principles and Practices</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹1,499</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-5.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/ai-agents.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">7 Modules</span></div>
+        <div class="bn__in">
+          <h3>AI Agents Course - Build Autonomous AI Systems with Modern Frameworks</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">16 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹1,999</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-1.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/llm.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">5 Modules</span></div>
+        <div class="bn__in">
+          <h3>Large Language Models (LLMs) and Their Applications - Generative AI Course</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><!-- hours to be confirmed --><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹2,499</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-2.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/generative-media.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__in">
+          <h3>Deep Learning for Generative Media</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹1,499</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-3.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/ai-for-all.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">6 Modules</span></div>
+        <div class="bn__in">
+          <h3>YUVA AI for All</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">5 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹1,999</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-4.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/intro-gen-ai.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">3 Modules</span></div>
+        <div class="bn__in">
+          <h3>Introduction to Generative AI - Foundations of AI Content Generation</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">2 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹499</p>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/ethics-5.svg" width="568" height="312" loading="lazy" draggable="false" alt=""><span class="bn__tag"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
-        <div class="bn__body">
-          <h3>Ethical Considerations and Bias Detection in ChatGPT</h3>
-          <p class="bn__meta">1 Certification&nbsp; • Free Practice Platform</p>
-          <div class="bn__facts"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></div>
-          <p class="bn__price"><span>₹5,999</span></p>
+        <div class="bn__pic"><img src="assets/bundle/courses/work-assistant.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__in">
+          <h3>Claude AI in 90 Minutes Productivity Course: Build Your AI Work Assistant</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">1 Hr</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
+        <p class="bn__cost">₹499</p>
+      </li>
+      <li class="bn__card">
+        <div class="bn__pic"><img src="assets/bundle/courses/prompt-engineering.webp" width="900" height="480" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">5 Modules</span></div>
+        <div class="bn__in">
+          <h3>Prompt Engineering Certification Course with LLM</h3>
+          <p class="bn__inc"><span>Certification</span><span>Practice platform</span></p>
+          <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">5 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
+        </div>
+        <p class="bn__cost">₹799</p>
       </li>
     </ul>
     <div class="bn__bar" aria-hidden="true"><i><b></b></i></div>
@@ -1503,7 +1466,7 @@ select.hl__f option{color:#0a0f14}
       <div class="fe__glow" aria-hidden="true"><span><img src="assets/pricing/glow.svg" alt=""></span></div>
       <div class="fe__fee">
         <p class="fe__label">Program fee</p>
-        <p class="fe__now">₹1,50,999</p>
+        <p class="fe__now">₹1,19,999</p>
         <p class="fe__was"><s aria-label="Earlier price ₹2,39,999">₹2,39,999</s> <span>EMI Options Starts @ 5499</span></p>
         <a class="fe__go" href="#enroll">Apply Now</a>
       </div>
@@ -1537,7 +1500,7 @@ select.hl__f option{color:#0a0f14}
     <div class="qa__list" role="tabpanel" id="qa-p0" aria-labelledby="qa-t0">
       <details name="qa-0">
         <summary>Who is this program for?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>Professionals with 8+ years of experience who want to use AI in the role they already have: HR, marketing, program, operations and finance managers, and senior software developers. The curriculum is customised for each role.</p>
+        <p>Professionals with 8+ years of experience who want to use AI in the role they already have: HR, marketing, product, operations and finance managers, and senior software developers. The curriculum is customised for each role.</p>
       </details>
       <details name="qa-0">
         <summary>Do I need to know coding before I join?<img src="assets/faq/chevron.svg" alt=""></summary>
@@ -1573,11 +1536,11 @@ select.hl__f option{color:#0a0f14}
     <div class="qa__list" role="tabpanel" id="qa-p2" aria-labelledby="qa-t2" hidden>
       <details name="qa-2">
         <summary>Which certificates will I get?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>Two: the Microsoft Azure AI Fundamentals credential, and a program completion certificate from HCL GUVI. You can see a <a href="#certification">sample of both</a>.</p>
+        <p>Two: an AI Leadership Program certificate from IITM Pravartak and HCL GUVI, and a program completion certificate from HCL GUVI. You can see a <a href="#certification">sample of both</a>.</p>
       </details>
       <details name="qa-2">
         <summary>When will I receive them?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>The HCL GUVI certificate comes after you complete the program. The Microsoft credential is earned by passing Microsoft’s own exam. For exam dates and fees, call <a href="tel:+919736097320">+91 9736097320</a>.</p>
+        <p>Both certificates come after you complete the program. For the exact dates, call <a href="tel:+919736097320">+91 9736097320</a>.</p>
       </details>
       <details name="qa-2">
         <summary>Can I add them to my resume and LinkedIn?<img src="assets/faq/chevron.svg" alt=""></summary>
@@ -1591,7 +1554,7 @@ select.hl__f option{color:#0a0f14}
     <div class="qa__list" role="tabpanel" id="qa-p3" aria-labelledby="qa-t3" hidden>
       <details name="qa-3">
         <summary>What is the program fee?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>The program fee is ₹1,50,999, reduced from ₹2,39,999. The <a href="#pricing">pricing section</a> always shows the current fee.</p>
+        <p>The program fee is ₹1,19,999, reduced from ₹2,39,999. The <a href="#pricing">pricing section</a> always shows the current fee.</p>
       </details>
       <details name="qa-3">
         <summary>Can I pay in instalments?<img src="assets/faq/chevron.svg" alt=""></summary>
@@ -1711,10 +1674,18 @@ select.hl__f option{color:#0a0f14}
   update();
 
   // play only while the video is on screen; with reduced motion the visitor starts it
+  var phone=matchMedia('(max-width:767px)'),seen=false;
+  function play(){
+    if(seen&&!calm.matches){var p=video.play();if(p)p.catch(function(){})}else video.pause();
+  }
+  function pick(){
+    video.poster=phone.matches?video.dataset.phonePoster:video.dataset.poster;
+    video.src=phone.matches?video.dataset.phoneSrc:video.dataset.src;
+    play();
+  }
   video.controls=calm.matches;
-  new IntersectionObserver(function(e){
-    if(e[0].isIntersecting&&!calm.matches){var p=video.play();if(p)p.catch(function(){})}else video.pause();
-  }).observe(video);
+  pick();phone.addEventListener('change',pick);
+  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;play()}).observe(video);
 })();
 </script>
 <script>
@@ -1830,6 +1801,7 @@ select.hl__f option{color:#0a0f14}
   seen.observe(root.querySelector('.wk__stats'));
 })();
 </script>
+<script src="curriculum-product-manager.js"></script>
 <script>
 // Curriculum: lessons, topics, accordion and role tabs
 (function(){
@@ -1916,27 +1888,39 @@ T[5]=["Meet the problem: launch day for 2,000 staff|See your Project 1 bot leak 
 const PH=['local-setup','hr-policy-assistant','hr-voice-helpline','pr-reviewer-agent','agent-team','secure-hr-assistant'].map(n=>`assets/curriculum/${n}.webp`); // one picture per module
 const root=document.querySelector('.cu'),list=root.querySelector('.cu__list'),at=document.getElementById('curriculum');
 const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0;
-const cards=i=>T[i].map((s,j)=>{const[t,o,m,sim]=s.split('|');return `<div class="c" style="--d:${Math.min(j,8)*.05}s"><i>${i}.${j+1}</i><div><b>${t}</b><span>${o}</span>${m?`<small>${fm(+m)}${sim?'<em>Simulator</em>':''}</small>`:''}</div></div>`}).join('');
-list.innerHTML=D.map((p,i)=>{const open=i===1,did=p[4].filter(x=>!/project|lab/i.test(x));return `<section class="proj${open?' open':''}" id="${X[i][0]}"><h3><button class="hd" type="button" aria-expanded="${open}" aria-controls="cu-b${i}"><span><small>Module ${i+1}</small><b>${/^Project/.test(p[0])?p[0]+': '+p[1]:p[1]}</b></span><span class="hr2">${p[2]}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h3>
-<div class="b2" id="cu-b${i}"${open?'':' hidden'}><div class="stk"><div class="top2"><div class="ill a${i}">${PH[i]?`<img src="${PH[i]}" width="1200" height="675" alt="">`:ILL[i][0]}</div>
-<div><h4>About the Project</h4><p class="ds">${ILL[i][2]}</p><p class="ds"><b>You build:</b> ${X[i][2]}</p>
-<h4 class="pt">What do you practice?</h4><ul class="pr">${did.map(x=>`<li>${x}</li>`).join('')}</ul>
-<div class="btns">${p[5]?`<a class="dk" href="${SIM}">Try simulator</a>`:''}<a href="${DOC}" target="_blank" rel="noopener">Download curriculum</a></div></div></div>
-<h4 class="tc">Topics covered</h4></div><div class="g2">${cards(i)}</div></div></section>`}).join('');
-// short list: the first SHOWN modules, then one faded out. "View all modules" (or a click on the faded one) shows the rest
-const SHOWN=3,all=root.querySelector('.cu__all'),faded=list.children[SHOWN];
+// both roles in one shape. The Product Manager modules live in curriculum-product-manager.js
+const ROLES={
+dev:{sim:SIM,doc:DOC,name:'Senior Software Developer',about:'About the Project',open:1,mods:D.map((p,i)=>({id:X[i][0],title:/^Project/.test(p[0])?p[0]+': '+p[1]:p[1],right:p[2],img:PH[i],text:ILL[i][2],build:X[i][2],practice:p[4].filter(x=>!/project|lab/i.test(x)),sim:p[5],
+  topics:T[i].map((s,j)=>{const[t,o,m,sim]=s.split('|');return[i+'.'+(j+1),t,o,[m&&fm(+m),sim&&'Simulator'].filter(Boolean)]})}))},
+pm:{sim:'product-manager/index.html',doc:DOC+'?role=product-manager',name:'Senior Product Manager',about:'About the Module',open:0,mods:PM_CURRICULUM.map((m,i)=>({id:m.id,title:m.title,right:m.topics.length+' topics',img:m.img,text:m.about,build:m.build,practice:m.practice,sim:1,
+  topics:m.topics.map((t,j)=>[(i+1)+'.'+(j+1),...t])}))}
+};
+let role;
+function render(name){
+role=name;const R=ROLES[name];
+list.innerHTML=R.mods.map((p,i)=>{const open=i===R.open;return `<section class="proj${open?' open':''}" id="${p.id}"><h3><button class="hd" type="button" aria-expanded="${open}" aria-controls="cu-b${i}"><span><small>Module ${i+1}</small><b>${p.title}</b></span><span class="hr2">${p.right}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h3>
+<div class="b2" id="cu-b${i}"${open?'':' hidden'}><div class="stk"><div class="top2"><div class="ill"><img src="${p.img}" width="1200" height="675" loading="lazy" alt=""></div>
+<div><h4>${R.about}</h4><p class="ds">${p.text}</p><p class="ds"><b>You build:</b> ${p.build}</p>
+<h4 class="pt">What do you practice?</h4><ul class="pr">${p.practice.map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="btns">${p.sim?`<a class="dk" href="${R.sim}" data-name="${R.name}">Try simulator</a>`:''}<a href="${R.doc}" target="_blank" rel="noopener">Download curriculum</a></div></div></div>
+<h4 class="tc">Topics covered</h4></div><div class="g2">${p.topics.map(([n,t,o,tags],j)=>`<div class="c" style="--d:${Math.min(j,8)*.05}s"><i>${n}</i><div><b>${t}</b><span>${o}</span>${tags.length?`<small>${tags[0]}${tags.slice(1).map(x=>`<em>${x}</em>`).join('')}</small>`:''}</div></div>`).join('')}</div></div></section>`}).join('');
+}
+render('pm');
+// short list: the FADED-th module (or the last one, if there are fewer) fades out and the rest are hidden. "View all modules" (or a click on the faded one) shows them
+const FADED=9,all=root.querySelector('.cu__all'),last=()=>list.children[Math.min(FADED,list.children.length)-1];
 function short(on){
+  const faded=last();faded.classList.add('is-faded');
   if(on)setOpen(faded,false);
   list.classList.toggle('is-short',on);faded.inert=on;
   all.setAttribute('aria-expanded',!on);all.firstChild.textContent=on?'View all modules':'View fewer modules';
 }
 all.addEventListener('click',()=>{const on=!list.classList.contains('is-short'),y=all.getBoundingClientRect().top;short(on);if(on)scrollBy({top:all.getBoundingClientRect().top-y,behavior:'instant'})}); // closing: the button stays under the finger
 list.addEventListener('click',e=>{if(e.target===list&&list.classList.contains('is-short'))short(false)});
-const head=()=>{const h=list.querySelector('.open .hd');if(h)list.style.setProperty('--h2h',h.offsetHeight+'px')};
+const head=()=>{const h=list.querySelector('.open .hd');if(h)list.style.setProperty('--h2h',h.offsetHeight+'px');list.style.setProperty('--last',last().offsetHeight-1+'px')};
 function setOpen(s,o){s.classList.toggle('open',o);s.classList.add('was-clicked');s.querySelector('.hd').setAttribute('aria-expanded',o);s.querySelector('.b2').hidden=!o;head()}
 list.addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;const s=b.closest('.proj'),o=s.classList.contains('open'),stuck=o&&s.getBoundingClientRect().top<navH();setOpen(s,!o);if(stuck)s.scrollIntoView()});
 // links such as #project-1 open that lesson
-function go(){const s=location.hash&&[...list.children].find(p=>'#'+p.id===location.hash);if(!s)return;short(false);setOpen(s,true);at.scrollIntoView();s.scrollIntoView()}
+function go(){const id=location.hash.slice(1),to=id&&Object.keys(ROLES).find(k=>ROLES[k].mods.some(m=>m.id===id));if(!to)return;if(to!==role)pick(tabs.querySelector('[data-role='+to+']'));const s=document.getElementById(id);short(false);setOpen(s,true);at.scrollIntoView();s.scrollIntoView()}
 addEventListener('hashchange',go);
 // keyboard focus must not land on tabs that are still hidden behind the people section
 root.addEventListener('focusin',()=>{if(root.parentNode.classList.contains('is-live')&&at.getBoundingClientRect().top>navH()+2)at.scrollIntoView()});
@@ -1944,7 +1928,8 @@ root.addEventListener('focusin',()=>{if(root.parentNode.classList.contains('is-l
 const tabs=root.querySelector('.cu__tabs'),prev=root.querySelector('.is-prev'),next=root.querySelector('.is-next');
 const centre=(t,how)=>tabs.scrollTo({left:t.offsetLeft-(tabs.clientWidth-t.offsetWidth)/2,behavior:how});
 const ends=()=>{const st=tabs.scrollLeft<=4,e=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-4;tabs.classList.toggle('ls',!st);tabs.classList.toggle('rs',!e);prev.hidden=st;next.hidden=e};
-tabs.addEventListener('click',e=>{const t=e.target.closest('.cu__tab');if(!t)return;tabs.querySelectorAll('.cu__tab').forEach(b=>b.setAttribute('aria-selected',b===t));centre(t)});
+function pick(t){tabs.querySelectorAll('.cu__tab').forEach(b=>b.setAttribute('aria-selected',b===t));centre(t);if(t.dataset.role!==role){render(t.dataset.role);short(true);head()}}
+tabs.addEventListener('click',e=>{const t=e.target.closest('.cu__tab');if(t)pick(t)});
 prev.addEventListener('click',()=>tabs.scrollBy({left:-tabs.clientWidth*.6}));
 next.addEventListener('click',()=>tabs.scrollBy({left:tabs.clientWidth*.6}));
 tabs.addEventListener('scroll',ends);
@@ -1956,28 +1941,30 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
 <script>
 // People and roles. The section plays by itself when it arrives; only the pills' trip to the curriculum follows the scroll
 (function(){
-  // First everything except the pills fades out (FADE, in screens of scrolling), then the pills leave
-  var FADE=.34,TRAVEL=[.55,.7],LEAVE=[.14,.1,.04,.18,.2,.02],LEAVE_PHONE=[0.18,0.0,0.06,0.14,0.1,0.2],GLIDE=90; // LEAVE: each pill's own delay, chosen so their paths don't cross on top of each other
+  // Everything except the pills fades out (FADE, in screens of scrolling); the pills set off LEAD screens before that fade ends
+  var FADE=.34,LEAD=.34,TRAVEL=[.55,.7],LEAVE=[.14,.1,.02,.1,.18,.02],LEAVE_PHONE=[0.18,0.0,0.06,0.14,0.1,0.2],GLIDE=90; // LEAVE: each pill's own delay, chosen so their paths don't cross on top of each other
   // The automatic part, in milliseconds: [start, length, delay between items]. SHOW = total length.
   // Background fades in, photos pop up, pills appear NEAR their place and glide in, each photo turns to colour as its pill arrives
   var BACK=[0,600,30],POP=[200,600,70],FLY=[300,1300,90],COLOUR=[1340,600,90],SHOW=2400,NEAR=170,NEAR_PHONE=70;
   var HEAD=[0,500,0]; // phones: heading, photos and pills start together, see times()
-  var PLAY=-.08,REWIND=-.3,small=null,LANDED=1.53+FADE; // where it starts, where it resets, and where the pills have landed, in screens from the point the section locks
+  var PLAY=-.08,REWIND=-.3,small=null,LANDED=1.53+FADE-LEAD; // where it starts, where it resets, and where the pills have landed, in screens from the point the section locks
   var wrap=document.querySelector('.pc'),root=wrap.querySelector('.pp'),stage=root.querySelector('.pp__stage'),title=root.querySelector('.pp__title');
   function all(q){return [].slice.call(root.querySelectorAll(q))}
   var cells=all('.pp__cell'),glows=all('.pp__glow'),photos=all('.pp__photo'),tags=all('.pp__tag');
   var dim=glows.map(function(g){return parseFloat(g.style.opacity)||1});
-  var phone=matchMedia('(max-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  var phone=matchMedia('(max-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),still=matchMedia('(max-width:767px)'); // still: no animation on phones, the curriculum simply follows
   var cu=wrap.querySelector('.cu'),row=cu.querySelector('.cu__tabs'),tabs=[].slice.call(row.children),HOLD=parseFloat(getComputedStyle(wrap).getPropertyValue('--hold'));
   var bg=root.querySelector('.pp__bg'),side=root.querySelector('.pp__frame'),intro=[].slice.call(cu.querySelectorAll('.cu__eb,h2')),list=cu.querySelector('.cu__body'),arrows=[].slice.call(cu.querySelectorAll('.cu__go'));
   // one flying pill per role: it carries both names and swaps them on the way
   var flies=tags.map(function(tag,i){
-    var tab=row.querySelector('[data-from="'+i+'"]'),el=document.createElement('div');
+    var tab=row.querySelector('[data-from="'+i+'"]');if(!tab)return null; // this role has no tab: its label fades out
+    var el=document.createElement('div');
     el.className='pp__fly';el.setAttribute('aria-hidden','true');el.style.display='none';
     el.innerHTML='<span></span><span></span>';el.firstChild.textContent=tag.textContent;el.lastChild.textContent=tab.textContent;
     stage.appendChild(el);
-    return {el:el,a:el.firstChild,b:el.lastChild,tag:tag,pill:tag.querySelector('span'),cursor:tag.querySelector('img'),tab:tab};
-  });
+    return {n:i,el:el,a:el.firstChild,b:el.lastChild,tag:tag,pill:tag.querySelector('span'),cursor:tag.querySelector('img'),tab:tab};
+  }).filter(Boolean);
+  var lost=tags.filter(function(tag){return !flies.some(function(f){return f.tag===tag})});
   var goal=0,at=null,frame=0,last=0,moved=false,show=0,want=0,done=false;
   // phones: one short, shared start while the section is still scrolling in
   function times(){
@@ -2030,17 +2017,18 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
         dark:f.tab.getAttribute('aria-selected')==='true',
         whole:b.left>=R.left+(row.classList.contains('ls')?fade:0)-1&&b.right<=R.right-(row.classList.contains('rs')?fade:0)+1}; // false = tab sits in the faded edge of the row
     });
-    var go=TRAVEL[0]+FADE,gone=clamp((at-TRAVEL[0])/FADE),stay=(1-gone).toFixed(3);
+    var go=TRAVEL[0]+FADE-LEAD,gone=clamp((at-TRAVEL[0])/FADE),stay=(1-gone).toFixed(3);
     stage.style.background='none';
     bg.style.opacity=title.style.opacity=side.style.opacity=stay;
     photos.forEach(function(e){e.style.opacity=(e.style.opacity*stay).toFixed(3);e.style.scale=(e.style.scale*(1-.14*gone)).toFixed(3)});
+    lost.forEach(function(e){e.style.opacity=(e.style.opacity*stay).toFixed(3)});
     var r=clamp((at-go-.42)/.4),u=clamp((at-go-.6)/.36),lone=clamp((at-go-.75)/.16);
     intro.forEach(function(e){e.style.opacity=r.toFixed(3);e.style.translate=r<1?'0 '+(28*(1-out(r))).toFixed(1)+'px':''});
     list.style.opacity=u<1?u.toFixed(3):'';list.style.translate=u<1?'0 '+(56*(1-out(u))).toFixed(1)+'px':'';
     arrows.forEach(function(e){e.style.opacity=u.toFixed(3)});
     tabs.forEach(function(e){if(!e.dataset.from)e.style.opacity=lone.toFixed(3)});
     flies.forEach(function(f,i){
-      var p=spots[i],t=clamp((at-go-(phone.matches?LEAVE_PHONE:LEAVE)[i])/TRAVEL[1]),e=t*t*(3-2*t),n=clamp((t-.25)/.35),same=f.a.textContent===f.b.textContent,size=mix(p.s,p.z,e),there=t===1;
+      var p=spots[i],t=clamp((at-go-(phone.matches?LEAVE_PHONE:LEAVE)[f.n])/TRAVEL[1]),e=t*t*(3-2*t),n=clamp((t-.25)/.35),same=f.a.textContent===f.b.textContent,size=mix(p.s,p.z,e),there=t===1;
       f.pill.style.visibility=t?'hidden':'';
       f.cursor.style.opacity=stay;
       f.el.style.display=t&&!there?'':'none';
@@ -2095,13 +2083,13 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
     scrollTo({top:scrollY+shift,behavior:'instant'});
   }
   // a link is about to glide past this section: go to the finished state first, so nothing holds the scroll
-  wrap.addEventListener('finish',function(){if(!done&&!calm.matches)settle(at<TRAVEL[0]?stage:cu)});
+  wrap.addEventListener('finish',function(){if(!done&&!calm.matches&&!still.matches)settle(at<TRAVEL[0]?stage:cu)});
   function update(){
     times();
-    var live=!calm.matches&&!done;wrap.classList.toggle('is-live',live);
+    var live=!calm.matches&&!still.matches&&!done;wrap.classList.toggle('is-live',live);
     var w=stage.clientWidth,h=stage.clientHeight;
     if(phone.matches){ // heading (real size) + 58px + photos, centred together in the screen
-      var th=title.offsetHeight,k=Math.min(1.5,w/372,(h-th-86)/330);
+      var th=title.offsetHeight,k=Math.min(1.5,w/372,(h-th-86)/330)*(still.matches?.85:1); // phones: photos 15% smaller
       stage.style.setProperty('--k',k);stage.style.setProperty('--sy',(th+58+Math.max(14,(h-th-58-360*k)/2)).toFixed(1)+'px');
     }else stage.style.setProperty('--k',Math.min(1,w/1160,h/745));
     if(!live){
@@ -2127,12 +2115,8 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
 // Career path: [role, 4 AI skills to build, 5 roles to target] - edit the words here
 (function(){
   var ROLES=[
-    ["Senior Software Engineer", ["LLM APIs & prompting", "Embeddings & RAG", "AI agents & tool calling", "LLM evaluation & deployment"], ["Senior AI Software Engineer", "Generative AI Engineer", "Applied AI Engineer", "AI Platform Engineer", "AI Solutions Architect"]],
-    ["HR Manager", ["AI-assisted hiring", "HR policy chatbots", "People analytics with AI", "Responsible AI in HR"], ["People Analytics Lead", "HR Technology Manager", "AI Talent Acquisition Lead", "HR Transformation Manager", "AI Learning Lead"]],
-    ["Marketing Manager", ["Prompting for content", "AI campaign automation", "Customer insights with AI", "AI personalisation"], ["AI Marketing Manager", "Growth Marketing Lead", "Marketing Automation Manager", "AI Content Strategist", "Marketing Analytics Lead"]],
-    ["Program Manager", ["AI project scoping", "AI agents for planning", "Risk forecasting with AI", "AI governance & rollout"], ["AI Program Manager", "AI Product Manager", "AI Transformation Lead", "AI Delivery Manager", "AI Governance Lead"]],
-    ["Operations Manager", ["Process mapping for AI", "Workflow automation", "Demand forecasting with AI", "AI agents for operations"], ["AI Operations Manager", "Intelligent Automation Lead", "Process Excellence Manager", "Supply Chain Analytics Lead", "Transformation Manager"]],
-    ["Finance Manager", ["AI financial modelling", "Forecasting with AI", "Automated reporting", "Fraud & risk detection"], ["AI Finance Manager", "FP&A Analytics Lead", "Finance Automation Manager", "Risk Analytics Manager", "Finance Transformation Lead"]]
+    ["Software Developer", ["LLM APIs & prompting", "Embeddings & RAG", "AI agents & tool calling", "LLM evaluation & deployment"], ["Senior AI Software Engineer", "Generative AI Engineer", "Applied AI Engineer", "AI Platform Engineer", "AI Solutions Architect"]],
+    ["Product Manager", ["Prompt & context engineering", "RAG & AI agents", "AI prototyping & evals", "AI PRD, launch & monitoring"], ["AI Product Manager", "Senior AI Product Manager", "AI Product Owner", "AI Product Lead", "Head of AI Products"]]
   ];
   var root=document.querySelector('.cp'),pick=root.querySelector('.cp__pick'),menu=root.querySelector('.cp__menu'),opts=[].slice.call(menu.children);
   var skills=root.querySelectorAll('.cp__skills span'),goals=root.querySelectorAll('.cp__goals span');
@@ -2250,14 +2234,9 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
 })();
 </script>
 <script>
-// Career path cards: the stories play only while a card is on screen
+// Career path cards
 (function(){
   var root=document.querySelector('.sc'),cards=[].slice.call(root.querySelectorAll('.sc__card'));
-  if(window.IntersectionObserver){
-    root.classList.add('is-ready');
-    var see=new IntersectionObserver(function(list){list.forEach(function(e){e.target.classList.toggle('is-on',e.isIntersecting)})},{threshold:.2});
-    cards.forEach(function(c){see.observe(c)});
-  }
   // a card opens its course page: a sheet slides up over this page, then the course page takes over from the top
   var sheet=document.createElement('div');sheet.className='sc__sheet';sheet.setAttribute('aria-hidden','true');document.body.appendChild(sheet);
   function rise(e,href,name){
@@ -2271,10 +2250,10 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
     var go=card.querySelector('.sc__go');
     go.addEventListener('click',function(e){rise(e,go.getAttribute('href'),card.querySelector('h3').textContent)});
   });
-  // "Try simulator" inside the curriculum opens the Software Developer page the same way
+  // "Try simulator" inside the curriculum opens that role's course page the same way
   document.querySelector('.cu').addEventListener('click',function(e){
     var a=e.target.closest('.btns .dk');
-    if(a)rise(e,a.getAttribute('href'),'Software Developer');
+    if(a)rise(e,a.getAttribute('href'),a.dataset.name);
   });
   // coming back with the browser's back button: put the sheet away
   addEventListener('pageshow',function(){sheet.classList.remove('is-up')});

@@ -8,7 +8,8 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build.
 | `software-developer/index.html` | Software Developer course page |
 | `product-manager/index.html` | Product Manager course page |
 | `syllabus/index.html` | Curriculum page opened by the syllabus popup |
-| `lead-popup.js` | The two popup forms, shared by all pages |
+| `curriculum-product-manager.js` | Product Manager modules and topics, shown on the landing page and the curriculum page |
+| `lead-popup.js` | The two popup forms, shared by all pages. Filling "Get this course" opens all paid topics in that browser |
 | `assets/` | Images, videos, icons and fonts |
 
 ## Publish with GitHub Pages
