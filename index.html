@@ -10,85 +10,107 @@
 @font-face{font-family:"Wanted Sans";src:url(assets/leadership/fonts/WantedSans-Variable.woff2) format("woff2");font-weight:400 1000;font-display:swap}
 @font-face{font-family:Poppins;src:url(assets/hero/fonts/Poppins-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Varela Round";src:url(assets/hero/fonts/VarelaRound-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--nav-h:87px}
-@media (max-width:767px){:root{--nav-h:65px}}
+:root{--nav-h:65px}
 body{margin:0;background:#fff}
 
 /* ===== Navbar ===== */
-.nv{position:sticky;top:0;z-index:100;height:var(--nav-h);box-sizing:border-box;background:#fff;border-bottom:1px solid rgba(35,35,35,.1);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.nv{position:sticky;top:0;z-index:100;height:var(--nav-h);box-sizing:border-box;background:#000;border-bottom:1px solid rgba(199,199,199,.2);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .nv *{box-sizing:border-box}
-.nv__in{display:flex;align-items:center;justify-content:space-between;max-width:1201px;height:100%;margin:0 auto;padding:0 3px 0 40px}
-.nv__logo{position:relative;flex:none;width:166px;height:30px;color:#000;text-decoration:none}
+.nv__in{display:flex;align-items:center;justify-content:space-between;max-width:1202px;height:100%;margin:0 auto;padding:0 32px 0 40px;border-inline:1px solid rgba(199,199,199,.2)}
+.nv__logo{position:relative;flex:none;width:166px;height:30px;color:#fff;text-decoration:none}
 .nv__logo img{position:absolute}
-.nv__logo i{position:absolute;left:78px;top:3px;width:1px;height:15px;background:rgba(0,0,0,.23)}
+.nv__logo i{position:absolute;left:78px;top:3px;width:1px;height:15px;background:rgba(255,255,255,.3)}
 .nv__logo span{position:absolute;left:23.56px;top:0;font:400 18.77px/23px "Varela Round",sans-serif;letter-spacing:.03em}
 .nv__links{display:flex;gap:8px}
-.nv__links a{padding:8px 12px;border-radius:8px;color:#000;font-size:12px;line-height:18px;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;transition:background .2s}
-.nv__links a:hover{background:#f2f4f6}
+.nv__links a{padding:8px 12px;border-radius:8px;color:#fff;font-size:12px;line-height:18px;letter-spacing:.25px;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.nv__links a:hover{background:rgba(255,255,255,.12)}
 .nv__cta{display:flex;align-items:center;gap:20px}
 .nv__burger,.nv__menu{display:none}
 
 /* Buttons shared by the navbar and the hero */
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:44px;padding:0 20px;border:1.4px solid #e1e3e4;border-radius:6px;background:#fff;color:#000;font:500 14px/21px "Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;text-decoration:none;transition:border-color .2s,filter .2s}
 .bt:hover{border-color:#b9bec2}
-.bt--go{height:42px;padding:0;border:0;font-weight:400;background:linear-gradient(190.48deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%)}
+.bt--go{height:42px;padding:0;border:0;background:linear-gradient(190.48deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%)}
 .bt--go:hover{filter:brightness(1.05)}
 .nv .bt--go{width:153px}
-.nv a:focus-visible,.nv button:focus-visible,.hr a:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
+.nv a:focus-visible,.nv button:focus-visible,.hr a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-/* ===== Hero ===== */
-.hr{position:relative;height:max(937px,47vw);overflow:hidden;background:#edf2ee;color:#171717;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-/* The background picture has the same person in it, right behind the sharp portrait.
-   Both are sized from .hr__scene so they always scale together and never show double. */
-.hr__scene{position:absolute;top:min(0px,390px - 27.08vw);left:50%;width:max(1441px,100vw);aspect-ratio:1441.4/1131.1;transform:translateX(-50%)}
-.hr__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hr__man{position:absolute;left:13.47%;top:22.62%;width:73.22%;height:auto}
-.hr__shade{position:absolute;inset:auto -104px -27px;height:192px;opacity:.7;filter:blur(31px);background:linear-gradient(transparent,#000);pointer-events:none}
-.hr__copy{position:relative;padding:79px 20px 0;text-align:center}
-.hr__copy h1{margin:0;font:400 60px/64px Poppins,system-ui,sans-serif;letter-spacing:-1px;text-wrap:balance}
-.hr__copy p{max-width:530px;margin:21px auto 0;font-size:16px;line-height:1.3}
-.hr__acts{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px;transform:translateX(-31.75px)}
-.hr__acts .bt--go{width:199.5px;height:43px;background-image:linear-gradient(188.22deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%)}
-.hr__fees{padding:12px 16px;color:#000;font-size:14px;font-weight:500;line-height:21px;text-underline-position:from-font;text-decoration-skip-ink:none}
+/* ===== Hero: black, copy on the left, glowing crowd on the right ===== */
+.hr{position:relative;overflow:hidden;background:linear-gradient(#000,#010b0a);color:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hr *{box-sizing:border-box}
+.nv,.hr{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.hr:before{content:"";position:absolute;inset:0 0 0 calc(50% + 601px);background:#070809}
+.hr__frame{position:relative;max-width:1202px;height:695px;margin:0 auto;overflow:hidden;border-inline:1px solid rgba(199,199,199,.2);background:linear-gradient(-52.23deg,#000 55.571%,#a0e635 131.15%) padding-box}
+.hr__box{position:absolute;right:0;top:0;width:859px;height:695px} /* the picture; the tool labels use the same box, so they stay in place on it */
+.hr__crowd{display:block;width:100%;height:100%}
+.hr__lay,.hr__lay img{position:absolute;max-width:none;pointer-events:none}
+.hr__lay{inset:0}
+.hr__grid{opacity:.035}
+.hr__fade{position:absolute;left:-3px;top:0;width:633px;height:100%;background:linear-gradient(90deg,#000,transparent)}
+.hr__tool{position:absolute;display:flex;align-items:center;gap:5px;color:#f6f6f6;font-size:16px;line-height:1;white-space:nowrap}
+.hr__tool i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.2);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset -1.1px -1.1px 4.4px #a3e635,inset 0 0 0 1px rgba(205,242,138,.35)}
+.hr__tool i img{width:18px;height:18px}
+.hr__tool b{display:flex;align-items:center;height:28px;padding:0 13px;border-radius:99px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset 1px 1px 1.5px rgba(255,255,255,.4),inset -1px -1px 1.5px rgba(255,255,255,.5),inset 0 0 8px #000;font-weight:400}
+.hr__tool--lg{gap:6px}.hr__tool--lg i{width:37px;height:37px}.hr__tool--lg i img{width:20px;height:20px}.hr__tool--lg b{height:34px;padding:0 15px}
+.hr__copy{position:relative;padding:91px 0 0 41px}
+.hr .hr__eb{width:fit-content;margin:0;background:linear-gradient(182.94deg,#fff 11.6%,#bdf356 107.9%);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
+.hr__copy h1{width:665px;max-width:100%;margin:8px 0 0;background:linear-gradient(98.63deg,#fff 40.78%,#bdf356 100.19%);-webkit-background-clip:text;background-clip:text;color:transparent;font:400 53px/1.3 Poppins,system-ui,sans-serif;letter-spacing:-.04em}
+.hr__txt{max-width:574px;margin:16px 0 0;color:#f6f6f6;font-size:18px;line-height:1.45}
+.hr__txt b{color:#fff;font-weight:600}
+.hr__acts{display:flex;align-items:center;gap:16px;margin-top:30px}
+.hr__acts .bt--go{width:200px;height:43px;background-image:linear-gradient(188.18deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%)}
+.hr__fees{padding:12px 16px;color:#fff;font-size:14px;font-weight:500;line-height:21px;text-underline-position:from-font;text-decoration-skip-ink:none}
+.hr__facts{display:flex;margin:26px 0 0;padding:0;list-style:none}
+.hr__facts li{position:relative;padding:39px 27px 17px 0}
+.hr__facts li+li{padding-left:29px}
+.hr__facts li:nth-child(2){padding-right:43px}
+.hr__facts li+li img{position:absolute;left:0;top:0;transform-origin:0 0;transform:rotate(90deg)}
+.hr__facts b{display:block;font:500 20px/28px Jones,"Wanted Sans",system-ui,sans-serif;white-space:nowrap}
+.hr__facts span{display:block;color:rgba(255,255,255,.7);font-size:12px;line-height:22px}
 
 @media (max-width:1240px){
-  .nv__in{padding:0 20px}
+  .nv__in{padding:0 20px;border:0}
 }
 @media (max-width:1100px){
-  .hr__copy h1{font-size:min(60px,7vw);line-height:1.07}
-  .hr__acts{transform:none}
+  /* tablet and phone: copy first, the picture below it; the green figure is centred while the picture still reaches the right edge */
+  .hr__frame{height:auto;margin-inline:20px;padding-bottom:var(--pic);--w:859px;--pic:560px;--cut:-60px}
+  .hr__box{top:auto;right:min(0px,50% - var(--w)*.263);bottom:var(--cut);width:var(--w);height:calc(var(--w)*.809)}
+  .hr__crowd{-webkit-mask-image:linear-gradient(transparent 5%,#000 24%);mask-image:linear-gradient(transparent 5%,#000 24%)}
+  .hr__lay{-webkit-mask-image:linear-gradient(#000 420px,transparent 780px);mask-image:linear-gradient(#000 420px,transparent 780px)}
+  .hr__mid,.hr__fade{display:none}
+  .hr__copy{padding:64px 20px 0}
   .nv__links{display:none}
   .nv__cta{margin-left:auto}
   .nv__burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;margin:0 -10px 0 10px;padding:10px;border:0;background:none;cursor:pointer}
-  .nv__burger i{height:2px;border-radius:2px;background:#0a0a0a;transition:transform .25s,opacity .2s}
+  .nv__burger i{height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
   .nv__burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .nv__burger[aria-expanded=true] i:nth-child(2){opacity:0}
   .nv__burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .nv__menu{position:absolute;inset:100% 0 auto;flex-direction:column;padding:8px 20px 24px;background:#fff;border-bottom:1px solid rgba(35,35,35,.1)}
+  .nv__menu{position:absolute;inset:100% 0 auto;flex-direction:column;padding:8px 20px 24px;background:#000;border-bottom:1px solid rgba(199,199,199,.2)}
   .nv__menu.is-open{display:flex}
-  .nv__menu>a:not(.bt){padding:14px 4px;border-bottom:1px solid #ebedf0;color:#000;font-size:15px;line-height:21px;text-decoration:none}
+  .nv__menu>a:not(.bt){padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font-size:15px;line-height:21px;text-decoration:none}
   .nv__menu .bt{width:100%;height:44px;margin-top:12px}
 }
 @media (max-width:767px){
   .nv__cta{display:none}
   .nv__burger{margin-left:auto}
-  .hr{height:auto;padding-bottom:440px}
-  .hr__scene{top:auto;bottom:-120px;width:max(890px,150vw)}
-  .hr__bg{-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
-  .hr__copy{padding-top:48px}
-  .hr__copy h1{font-size:clamp(31px,9.2vw,60px);line-height:1.1}
-  .hr__copy p{margin-top:16px}
-  .hr__acts{flex-wrap:wrap;gap:12px;max-width:360px;margin-inline:auto}
+  .hr__frame{margin:0;border:0;--w:760px;--pic:430px;--cut:-90px}
+  .hr__tools{right:0;width:100%}
+  .hr__tool{left:16px!important;top:40%!important}.hr__tool:nth-child(2){left:auto!important;right:16px;top:56%!important}.hr__tool:nth-child(3){left:36px!important;top:68%!important}
+  .hr__copy{display:flex;flex-direction:column;align-items:center;padding-top:44px;text-align:center}
+  .hr__copy h1{width:auto}
+  .hr__txt{margin-top:12px}
+  .hr__acts{flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:360px;margin-top:24px}
   .hr__acts .bt{flex:1 1 140px;width:auto;height:44px}
 }
 @media (prefers-reduced-motion:reduce){.nv *,.bt{transition:none!important}}
 
-/* ===== Simulator: heading reveals, then a small tilted video straightens and grows while the heading moves up ===== */
+/* ===== Simulator: starts flat under the heading, cut off by the bottom of the screen; on scroll the heading leaves and the whole video shows with its button ===== */
 .sm{--view:calc(100svh - var(--nav-h));--vw:min(1108px,100vw - 40px);position:relative;background:#fff;color:#171717;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .sm *{box-sizing:border-box}
 .sm__stage{position:relative;overflow:hidden;padding:72px 0 64px}
-.sm__frame{position:absolute;inset:0;max-width:1202px;margin:0 auto;border-inline:1px solid rgba(153,166,180,.2);pointer-events:none}
-.sm__curves{position:absolute;left:calc(50% - 720px);top:0;width:1367px;height:auto;pointer-events:none}
+.sm__frame{position:absolute;inset:0;max-width:1202px;margin:0 auto;overflow:hidden;border-inline:1px solid rgba(153,166,180,.2);pointer-events:none}
+.sm__curves{position:absolute;left:0;top:0;width:100%;height:900px;opacity:.5;pointer-events:none} /* runs from side line to side line */
 .sm__head{position:relative;padding:0 20px;text-align:center}
 .sm__head p{margin:0;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:#687382}
 .sm__head h2{margin:6px 0 0;font:500 48px/1.25 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-wrap:balance}
@@ -99,12 +121,11 @@ body{margin:0;background:#fff}
 .sm__btn{display:flex;align-items:center;justify-content:center;width:223px;height:48px;border:1.5px solid #313335;border-radius:6px;background:#0a0a0a;color:#fcfcfd;font-size:14px;font-weight:500;line-height:1.5;text-decoration:none;box-shadow:inset 0 3px 2px #636363;transition:background .2s}
 .sm__btn:hover{background:#26282a}
 .sm__btn:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
-@media (min-width:1500px){.sm__curves{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}}
 /* JS adds .is-live (scroll motion on) and .is-pinned (wide screens) */
 .sm.is-live .sm__video{transform-origin:50% 0;will-change:transform}
-.sm.is-pinned{--vw:min(1108px,100vw - 40px,(var(--view) - 130px)*1.9203);height:calc(var(--view)*2.35)}
+.sm.is-pinned{--vw:min(1108px,100vw - 40px,(var(--view) - 130px)*1.9203);height:calc(var(--view)*1.95)}
 .is-pinned .sm__stage{position:sticky;top:var(--nav-h);height:var(--view);padding:0}
-.is-pinned .sm__head{position:absolute;inset:16% 0 auto;z-index:1}
+.is-pinned .sm__head{position:absolute;inset:72px 0 auto;z-index:1}
 .is-pinned .sm__box{position:absolute;inset:0;justify-content:center;margin:0}
 @media (max-width:767px){
   .sm__stage{padding:56px 0 48px}
@@ -118,32 +139,35 @@ body{margin:0;background:#fff}
 .hl{
   --display:"Jones",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --body:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --ink:#171717;--muted:#687382;--faint:#98a4ae;--line:rgba(153,166,180,.2);--field:#ebedf0;
-  --nav:var(--nav-h);   /* the pinned overview starts below the fixed navbar */
+  --dark:#050b0d;--muted:#687382;--faint:#98a4ae;--line:rgba(153,166,180,.2);--field:#e4e7ea;
+  --nav:var(--nav-h);
   --form-h:623px;
-  --view:calc(100svh - var(--nav));
-  background:#fff;color:var(--ink);border-block:1px solid var(--line);font-family:var(--body)
+  border-bottom:1px solid var(--line);background:#fff;
+  color:#171717;font-family:var(--body)
 }
-/* overflow must stay visible on .hl and its parents, or the pinned overview stops working */
 .hl *,.hl *:before,.hl *:after{box-sizing:border-box}
 .hl h2,.hl h3,.hl p{margin:0}
 .hl__frame{max-width:1202px;margin:0 auto;border-inline:1px solid var(--line)}
 
-.hl__head{height:208px;padding:73px 24px 0;text-align:center;border-bottom:1px solid var(--line)}
+.hl__head{height:209px;padding:70px 24px 0;text-align:center;border-bottom:1px solid var(--line)}
 .hl__eyebrow{font:600 14px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.hl__title{font:500 48px/1.25 var(--display);letter-spacing:-.05em;margin-top:4px!important;text-wrap:balance}
+.hl__title{width:fit-content;margin:6px auto 0!important;padding-right:.06em;font:500 48px/1.25 var(--display);letter-spacing:-.05em;text-wrap:balance;color:#171717}
 
-.hl__grid{display:grid;grid-template-columns:625px 474px;grid-template-rows:var(--form-h)}
-.hl__media{grid-area:1/1;position:relative;margin-left:108px;width:481px;overflow:hidden;background:#dfe3e6}
-.hl__media img,.hl__media iframe{display:block;width:100%;height:100%;border:0;object-fit:cover;object-position:36% 50%}
+.hl__grid{display:grid;grid-template-columns:497px 474px;grid-template-rows:var(--form-h);gap:20px;justify-content:center}
+.hl__media{position:relative;overflow:hidden;border:solid var(--field);border-width:0 1px;background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.4) 28%,rgba(255,255,255,.8) 52%,#fff 70%),#fff url(assets/leadership/tiles-green.webp) 50% 0/cover} /* tiles: clear at the top, fading to white */
+.hl__media iframe{display:block;width:100%;height:100%;border:0}
+.hl__media>img{position:absolute;left:-46.500%;top:-10%;width:201%;max-width:none;height:auto} /* the cut-out has empty space around it */
+.hl__who{position:absolute;inset:auto 0 0;padding:22px 26px 26px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);color:#171717;pointer-events:none} /* frosted strip */
+.hl__who b{display:block;font:500 28px/36px var(--display);letter-spacing:-.01em}
+.hl__who span{display:block;font:500 16px/24px var(--body)}
+.hl .hl__who p{margin-top:6px;color:rgba(23,23,23,.8);font:400 14px/1.45 var(--body)}
 .hl__play{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
 .hl__play[hidden]{display:none}
-.hl__play span{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:6px;background:#fff;color:#0a0a0a;font:500 14px/1 var(--body)}
+.hl__play span{position:absolute;right:24px;top:24px;display:flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 16px;border-radius:6px;background:#fff;color:#0a0a0a;font:500 14px/1 var(--body)}
 .hl__play:focus-visible{outline:3px solid #0a0a0a;outline-offset:-6px}
 
 /* Right: form */
-.hl__side{grid-area:1/2;border-inline:1px solid var(--line)}
-.hl__form{scroll-margin-top:var(--nav);height:var(--form-h);padding:22px 40px 0;background:#fff}
+.hl__form{scroll-margin-top:var(--nav);height:var(--form-h);padding:22px 40px 0;border:solid var(--field);border-width:0 1px;background:#fff}
 .hl__form h3{font:500 18px/1.3 var(--display);letter-spacing:-.01em;text-align:center;color:#565656;margin-bottom:21px}
 .hl__form h3 b{font-weight:700;color:#0a0f14}
 .hl__fields{display:grid;gap:18px}
@@ -166,38 +190,17 @@ select.hl__f option{color:#0a0f14}
 .hl__urgent{margin-top:12px!important;text-align:center;font:500 14px/20px var(--display);color:#333e41}
 .hl__legal{margin-top:12px!important;text-align:center;font:400 12px/17px var(--body);color:var(--muted)}
 
-/* Pinned overview of the program: text and icons stay on the left, the points scroll on the right */
-.hl__over{border-top:1px solid var(--line)}
-.hl__pin{display:grid;grid-template-columns:625px minmax(0,1fr)}
-.hl__intro{display:flex;flex-direction:column;justify-content:center;padding:48px 56px}
-.hl__lead{margin-top:20px!important;font:500 72px/1.1 var(--display);letter-spacing:-.05em;color:var(--ink)}
-.hl__note{margin-top:20px!important;max-width:26em;font:400 18px/1.6 var(--body);color:#4b5561;text-wrap:pretty}
-.hl__icons{display:flex;gap:16px;margin-top:36px}
-.hl__own{display:none}
-.hl__icon,.hl__own{place-items:center;width:72px;height:72px;border-radius:8px;background:linear-gradient(94.46deg,#C8F086 3.62%,#82B82A 100.89%)}
-.hl__icon{display:grid}
-.hl__icon svg,.hl__own svg{width:36px;height:36px;fill:#2C440C}
-.hl__icon .cut,.hl__own .cut{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hl__points{position:relative;list-style:none;margin:0;padding:0 32px 0 48px}
-.hl__point{padding-bottom:52px}
-.hl__name{font:500 52px/1.15 var(--display);letter-spacing:-.045em;color:var(--ink)}
-.hl__desc{margin-top:14px!important;max-width:25em;font:400 17px/1.55 var(--body);color:#4b5561;text-wrap:pretty}
-.hl__desc b{font-weight:500;color:var(--ink)}
-
-/* JS adds .is-pinned on wide screens; without it the whole overview is simply visible */
-.hl__over.is-pinned{height:calc(var(--view)*2.66)}
-.is-pinned .hl__pin{position:sticky;top:var(--nav);height:var(--view)}
-.is-pinned .hl__stage{height:var(--view);overflow:hidden;border-left:1px solid var(--line);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 72%,transparent)}
-.is-pinned .hl__point{transform-origin:0 40%;transition:opacity .3s ease;will-change:transform,opacity}
-.is-pinned .hl__intro>p,.is-pinned .hl__lead{transition:opacity .25s ease-out,transform .25s ease-out}
-.is-pinned .hl__icon{opacity:0;transform:translateY(16px) scale(.5);transition:transform .6s cubic-bezier(.34,1.5,.64,1),opacity .35s ease}
-.is-pinned .hl__icon.is-in{opacity:1;transform:none}
+/* The four points under the photo and the form */
+.hl__points{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;column-gap:var(--gap);--gap:128px;align-items:center;height:208px;margin:0;padding:0;border-top:1px solid var(--line);list-style:none}
+.hl__points li{position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;height:76px;white-space:nowrap}
+.hl__points b{font:600 16px/24px var(--body);color:#0a0f14}
+.hl__points span{font:400 14px/20px var(--body);color:var(--muted)}
+.hl__points li+li:before{content:"";position:absolute;left:calc(var(--gap)/-2);top:0;width:1px;height:100%;background:var(--line)}
 
 /* Short laptop screens: tighten the form */
 @media (min-width:1101px) and (max-height:700px){
   .hl{--form-h:520px}
-  .hl__lead{font-size:60px}
-  .hl__intro{padding-block:20px}
+  .hl__points{height:150px}
   .hl__form{padding-top:14px}
   .hl__form h3{margin-bottom:12px}
   .hl__fields{gap:10px}
@@ -208,36 +211,26 @@ select.hl__f option{color:#0a0f14}
 
 /* Narrower than the design frame */
 @media (min-width:1101px) and (max-width:1201px){
-  .hl__grid{grid-template-columns:minmax(0,1fr) 474px}
-  .hl__media{margin-left:0;width:100%}
-  .hl__pin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .hl__name{font-size:46px}
-  .hl__lead{font-size:64px}
+  .hl__grid{grid-template-columns:minmax(0,497px) 474px}
 }
 
-/* Tablet and phone: one column, video, form, then the four points */
+/* Tablet and phone: one column: photo, form, then the four points */
 @media (max-width:1100px){
   .hl__frame{margin-inline:20px}
   .hl__head{height:auto;padding:56px 20px 40px}
   .hl__eyebrow{font-size:12px}
-  .hl__title{font-size:clamp(32px,6vw,48px);line-height:1.15;margin-top:10px!important}
-  .hl__grid{display:block}
-  .hl__media{margin:0;width:100%;aspect-ratio:481/560;max-height:640px}
-  .hl__side{border-inline:0}
+  .hl__grid{display:flex;flex-direction:column;gap:0}.hl__grid>*{width:100%}.hl__side{order:-1} /* form first, then the photo */
+  .hl__media{max-width:560px;margin:0 auto;aspect-ratio:497/623}
   .hl__form{height:auto;max-width:560px;margin:0 auto;padding:32px 20px 40px}
-  .hl__pin{display:block}
-  .hl__intro{padding:56px 20px 40px}
-  .hl__lead{margin-top:12px!important;font-size:clamp(34px,10.8vw,64px)}
-  .hl__note{font-size:16px}
-  .hl__icons{display:none}
-  .hl__own{display:grid;width:52px;height:52px;margin-bottom:18px}
-  .hl__own svg{width:28px;height:28px}
-  .hl__points{padding:0}
-  .hl__point{padding:36px 20px;border-top:1px solid var(--line)}
-  .hl__name{font-size:24px;letter-spacing:-.03em}
-  .hl__desc{margin-top:8px!important;font-size:16px}
+  .hl__points{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;height:auto;padding:0}
+  .hl__points li{justify-content:flex-start;gap:4px;height:auto;padding:20px 8px 20px clamp(12px,4vw,32px);white-space:normal}
+  .hl__points b{text-wrap:balance}
+  .hl__points li+li:before{display:none}
+  .hl__points li:nth-child(even){border-left:1px solid var(--line)}
+  .hl__points li:nth-child(n+3){border-top:1px solid var(--line)}
   .hl__f{font-size:16px} /* stops iOS zooming in on focus */
 }
+@media (max-width:602px){.hl__form,.hl__media{border-width:0}}
 @media (prefers-reduced-motion:reduce){.hl *{transition:none!important}}
 
 /* ===== Where our learners work ===== */
@@ -279,58 +272,10 @@ select.hl__f option{color:#0a0f14}
   .wk__line{font-size:24px;line-height:32px}
 }
 
-/* ===== People and roles: heading in the middle, then background, photos, role labels and colour follow the scroll ===== */
-.pp{--view:calc(100svh - var(--nav-h));position:relative;background:#fff;border-bottom:1px solid rgba(153,166,180,.2);font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.pp *{box-sizing:border-box}
-.pp__stage{position:relative;background:#fff;height:max(var(--view),620px);overflow:hidden}
-/* People + curriculum share one wrapper. JS adds .is-live: both hold still for --hold screens of scrolling
-   (people on top, curriculum waiting underneath), so the role pills can land exactly on the curriculum tabs */
-.pc{--view:calc(100svh - var(--nav-h));--hold:1.68;position:relative}
+/* ===== Curriculum wrapper, and where its menu link lands ===== */
+.pc{--view:calc(100svh - var(--nav-h));position:relative}
 .pc__at{display:block;scroll-margin-top:var(--nav-h)}
-.pc.is-live .pc__at{position:absolute;top:calc(var(--view)*var(--hold))}
-.pc.is-live:after{content:"";display:block;height:calc(var(--view)*var(--hold))}
-.is-live .pp{position:absolute;inset:0 0 auto;z-index:1;height:calc(var(--view)*(var(--hold) + 1));border:0;background:none;pointer-events:none}
-.is-live .cu{position:sticky;top:var(--nav-h)}
-.pp__fly{position:absolute;left:0;top:0;overflow:hidden;border:1px solid transparent;border-radius:999px;will-change:transform}
-.pp__fly span{position:absolute;left:50%;top:50%;line-height:1;white-space:nowrap}
-.is-live .pp__stage{position:sticky;top:var(--nav-h);height:var(--view)}
-.pp__frame{position:absolute;inset:0;max-width:1202px;margin:0 auto;border-inline:1px solid rgba(153,166,180,.2);pointer-events:none}
 /* Everything is placed in the 1440 x 860 coordinates of the design; JS sets --k to fit smaller screens */
-.pp__scene{position:absolute;left:50%;top:50%;width:1440px;height:860px;margin:-424px 0 0 -720px;transform-origin:50% 424px;transform:scale(var(--k,1))}
-.pp__scene>*,.pp__bg>*{position:absolute;left:calc(var(--x)*1px);top:calc(var(--y)*1px)}
-.pp__scene>.pp__bg{inset:0}
-.pp__mark{display:none}
-.pp__cell{width:123.57px;height:123.57px;overflow:hidden;border:1.97px dashed rgba(0,0,0,.22);border-radius:22.24px}
-.pp__cell img{position:absolute;left:calc(50% + 15.07px);top:calc(50% + 25.75px);width:257.69px;max-width:none;transform:translate(-50%,-50%) rotate(20deg)}
-.pp__glow{border-radius:50%;width:207.7px;height:256.34px;background:#fbfbfb;filter:blur(22.6px);transform:translate(-50%,-50%) rotate(var(--r,0deg))}
-.pp__photo{width:123.57px;height:123.57px;border-radius:22.24px;object-fit:cover}
-.pp__scene>.pp__title{left:496px;top:359px;width:447px;margin:0;font:500 32.08px/1.3 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center;color:#000}
-.pp__short{display:none}
-.pp__title em{font-style:normal;padding-bottom:.12em;background:linear-gradient(199.35deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.pp__tag{z-index:1}
-.pp__tag span{display:flex;align-items:center;height:41.24px;padding:0 13.5px;border-radius:30px;background:rgba(74,74,74,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff;font-size:16px;font-weight:500;line-height:1;white-space:nowrap}
-.pp__tag img{position:absolute;left:calc(100% + 13px);top:calc(var(--cy)*1px);width:12.9px;height:12.9px;transform:translate(-50%,-50%) rotate(9.7deg)}
-.pp__tag.is-right img{left:-13px;transform:translate(-50%,-50%) rotate(170.3deg) scaleY(-1)}
-@media (max-width:900px){
-  /* heading on top, photos in a honeycomb around the logo. --k (scale) and --sy (top of the photos) are set by the script */
-  .pp__scene{top:var(--sy,240px);width:360px;height:300px;margin:0 0 0 -180px;transform-origin:50% 0}
-  .pp__scene>*{left:calc(var(--mx)*1px);top:calc(var(--my)*1px)}
-  .pp__scene>.pp__bg{inset:-50px -90px -120px;-webkit-mask:linear-gradient(transparent,#000 46px),radial-gradient(56% 62% at 50% 42%,#000 58%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 46px),radial-gradient(56% 62% at 50% 42%,#000 58%,transparent);mask-composite:intersect}
-  .pp__bg>*{left:calc(var(--mx)*1px + 90px);top:calc(var(--my)*1px + 50px)}
-  .pp__glow,.pp__cell:not(.on-phone){display:none}
-  .pp__cell{transform:scale(.7445);transform-origin:0 0}
-  .pp__photo{width:92px;height:92px;border-radius:18px}
-  .pp__cell.pp__mark{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border:0;transform:none}
-  .pp__cell.pp__mark img{position:static;width:66px;transform:none}
-  .pp__scene>.pp__title{left:50%;top:auto;bottom:calc(100% + 58px/var(--k,1));width:min(100vw - 32px,640px);font-size:32px;line-height:1.15;transform:translateX(-50%) scale(calc(1/var(--k,1)));transform-origin:50% 100%}
-  .pp__title{white-space:nowrap}.pp__title .on-m{display:inline}
-  .pp__tag{transform:translateX(-50%)}
-  /* divided by the scale, so the words are always 12px on screen */
-  .pp__tag span{height:calc(26px/var(--k,1));padding:0 calc(10px/var(--k,1));font-size:calc(12px/var(--k,1))}
-  .pp__tag img{left:calc(100% + 1px);top:-9px}
-  .pp__tag.is-right img{left:-1px}
-  .pp__tag.is-long img{left:36px;top:-13px} /* long label: arrow over the photo, clear of the logo */
-}
 
 /* ===== Curriculum: role tabs + lesson accordion ===== */
 .cu{--ink:#14181b;--soft:#5d6770;--line:#e7e9e8;--chip:#e6eee8;--ok:#2f7d4f;--wide:max(20px,calc((100% - 1056px)/2));position:relative;z-index:0;min-height:calc(100svh - var(--nav-h));background:#fff;color:var(--ink);font:400 17px/1.5 "Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -340,7 +285,7 @@ select.hl__f option{color:#0a0f14}
 .cu__body{position:relative;max-width:1200px;margin:0 auto}
 .cu button{font:inherit;color:inherit}
 .cu :focus-visible{outline:3px solid #2b6fd6;outline-offset:2px}
-.cu__top{max-width:1056px;margin:0 auto;padding:40px 20px 28px;text-align:center}
+.cu__top{max-width:1056px;margin:0 auto;padding:72px 20px 28px;text-align:center}
 .cu__eb,.cu__top h2,.cu h3,.cu h4,.cu .hd b,.cu .c b{font-family:Jones,system-ui,sans-serif;font-weight:500}
 .cu__eb{margin:0 0 10px;font-size:13px;letter-spacing:.08em;color:var(--soft)}
 .cu__top h2{margin:0 0 32px;font-size:clamp(28px,4vw,44px);line-height:1.1}
@@ -348,8 +293,10 @@ select.hl__f option{color:#0a0f14}
 .cu__tabs{justify-content:safe center;--fade:110px;--lf:#000;--rf:#000;position:relative;display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px));mask-image:linear-gradient(90deg,var(--lf) 20px,#000 var(--fade),#000 calc(100% - var(--fade)),var(--rf) calc(100% - 20px))}
 .cu__tabs.ls{--lf:transparent}.cu__tabs.rs{--rf:transparent}
 .cu__tabs::-webkit-scrollbar{display:none}
-.cu .cu__tab{flex:none;height:42px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer}
+.cu .cu__tab{flex:none;height:42px;padding:0 22px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:400;line-height:1;white-space:nowrap;cursor:pointer}
 .cu .cu__tab:focus-visible{outline-offset:-3px}
+.cu .cu__tab{transition:border-color .2s}
+@media (hover:hover){.cu .cu__tab[aria-selected=false]:hover{border-color:#82b82a}}
 .cu .cu__tab[aria-selected=true]{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
 .cu__go{position:absolute;right:0;top:50%;display:grid;place-items:center;width:42px;height:42px;margin-top:-21px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;box-shadow:-8px 0 16px 6px #fff,0 1px 3px rgba(0,0,0,.08);cursor:pointer}
 .cu__go.is-prev{right:auto;left:0;box-shadow:8px 0 16px 6px #fff,0 1px 3px rgba(0,0,0,.08)}
@@ -413,7 +360,7 @@ select.hl__f option{color:#0a0f14}
 }
 @media (max-width:700px){
   .cu{--wide:16px}
-  .cu__top{padding:28px 0 20px}
+  .cu__top{padding:56px 0 20px}
   .cu__top h2{margin:0 16px 24px}
   .cu__tabs{--fade:44px;gap:10px;padding-inline:16px}
   .cu .cu__tab{height:38px;padding:0 clamp(9px,3.7vw,16px);font-size:clamp(12px,3.6vw,14px)}
@@ -494,7 +441,7 @@ select.hl__f option{color:#0a0f14}
 .cp__list{display:grid;gap:32px}
 .cp__list li,.cp__pick{height:60px;border:1px solid #eaecef;border-radius:5px;background:#fafafa}
 .cp__list li{display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:16px;font-weight:500;line-height:1.2;text-align:center}
-.cp__pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0 20px 0 22px;color:#000;font:500 18px/1 Jones,system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.cp__pick{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0 20px 0 22px;color:#000;font:500 18px/1.25 Jones,system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
 .cp__pick:hover,.cp__pick[aria-expanded=true]{border-color:#b9d98a;background:#fff}
 .cp__pick img{flex:none;transition:transform .25s}
 .cp__pick[aria-expanded=true] img{transform:rotate(180deg)}
@@ -521,16 +468,18 @@ select.hl__f option{color:#0a0f14}
   .cp__list{grid-template-columns:1fr 1fr;gap:10px}
   .cp__list li{height:auto;min-height:60px;padding:8px}
   .cp__list li:nth-child(5){grid-column:1/-1}
+  /* one outline round the skills, one round the roles; each label sits on its outline and the dotted line runs into it */
+  .cp__skills,.cp__goals{margin-top:16px;padding:0 12px 12px;border:1px solid #c6ea86;border-radius:12px}
+  .cp__skills h3,.cp__goals h3{position:relative;top:-17px;margin-bottom:-1px}
   .cp__link{display:none}
-  .cp__down{display:block;width:10px;height:44px;margin:10px auto 0;overflow:visible;fill:none}
+  .cp__down{display:block;width:10px;height:44px;margin:0 auto;overflow:visible;fill:none}
   .cp__down .dots{stroke:#8fb653;stroke-dasharray:6 5}
   .cp__down .cover{stroke:#fff;stroke-width:8;stroke-dasharray:1 1}
 }
 @media (prefers-reduced-motion:no-preference){
   .cp .dots{animation:cp-flow .8s linear infinite}
   .cp .is-right .dots{animation-direction:reverse}
-  .cp.is-wait .cover{stroke-dashoffset:1}
-  .cp.is-wait .cp__list span,.cp.is-out .cp__list span,.cp.is-out .cp__link,.cp.is-out .cp__down{opacity:0}
+  .cp.is-out .cp__list span,.cp.is-out .cp__link,.cp.is-out .cp__down{opacity:0}
   .cp__list span,.cp__link,.cp__down{transition:opacity .18s}
   .cp.is-play .cover{animation:cp-draw .65s .05s ease-in-out both}
   .cp.is-play .is-right .cover,.cp.is-play .is-second .cover{animation:cp-draw-back .65s 1.05s ease-in-out both}
@@ -551,40 +500,31 @@ select.hl__f option{color:#0a0f14}
 @keyframes cp-lit{25%{border-color:#a9d25f;background:#f4fbe7}}
 @keyframes cp-text{from{opacity:0;transform:translateY(8px)}}
 
-/* ===== Program highlights: guide lines settle, top box grows, line draws down, cards pop out of dots, labels snap in ===== */
-.ph{overflow:hidden;border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* ===== Program highlights: black section, six points, each with a green heading bar above its box ===== */
+.ph{overflow:hidden;background:#050b0d;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ph *{box-sizing:border-box}
 .ph p,.ph h2,.ph h3,.ph ul{margin:0;padding:0;list-style:none}
-.ph__frame{max-width:1202px;margin:0 auto;padding:72px 20px 137px;border-inline:1px solid rgba(153,166,180,.2)}
-.ph__eb{color:#687382;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
-.ph h2{margin-top:9px;color:#171717;font:500 48px/1 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
-.ph h2 em{padding-bottom:.12em;background:linear-gradient(184.7deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.ph__frame{position:relative;overflow:hidden;isolation:isolate;background:#050b0d;max-width:1202px;margin:0 auto;padding:72px 20px 88px;border-inline:1px solid rgba(199,199,199,.1)}
+.ph__eb{color:#aebfc1;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.ph h2{width:fit-content;margin:9px auto -.12em;padding:0 .06em .12em 0;color:#fff;font:500 48px/1 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
 .ph__map{position:relative;max-width:1008px;margin:55px auto 0;padding:9px 0 13px}
 .ph__h,.ph__v{position:absolute;pointer-events:none}
-.ph__h{left:0;right:0;top:calc(var(--y)*1px);height:1px;background:repeating-linear-gradient(90deg,rgba(210,211,208,.45) 0 4px,transparent 4px 7px)}
-.ph__v{top:0;bottom:0;left:calc(var(--x)*100%/1008);width:1px;background:repeating-linear-gradient(rgba(210,211,208,.45) 0 4px,transparent 4px 7px)}
-.ph__top{position:relative;display:flex;align-items:center;justify-content:center;width:280px;max-width:100%;height:71px;margin:0 auto;background:linear-gradient(#daf5ae,#a3e635)}
-.ph__top h3{color:#000;font:500 16px/17px Jones,system-ui,sans-serif}
-.ph__stem{display:block;width:1px;height:46px;margin:0 auto;background:linear-gradient(rgba(65,92,21,.8),rgba(96,97,77,0))}
+.ph__h{left:0;right:0;top:calc(var(--y)*1px);height:1px;background:repeating-linear-gradient(90deg,rgba(199,199,199,.2) 0 4px,transparent 4px 7px)}
+.ph__v{top:0;bottom:0;left:calc(var(--x)*100%/1008);width:1px;background:repeating-linear-gradient(rgba(199,199,199,.2) 0 4px,transparent 4px 7px)}
 .ph .ph__grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,279fr));gap:43px 6%;margin:0 2.8%}
 .ph__card,.ph__name{position:relative;display:flex;align-items:center;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
-.ph__card:before,.ph__name:before{content:"";position:absolute;inset:1px;clip-path:polygon(calc(var(--c) - .59px) 0,calc(100% - calc(var(--c) - .59px)) 0,100% calc(var(--c) - .59px),100% calc(100% - calc(var(--c) - .59px)),calc(100% - calc(var(--c) - .59px)) 100%,calc(var(--c) - .59px) 100%,0 calc(100% - calc(var(--c) - .59px)),0 calc(var(--c) - .59px))}
-.ph__card{--c:6px;gap:10px;height:113px;padding:0 16px 0 19px;background:#d9dad7}
-.ph__card:before{background:#fefefe}
-.ph__tile{position:relative;flex:none;width:64px;height:64px;overflow:hidden;border-radius:13.2px;background:#fff;box-shadow:inset 0 0 0 1.77px #edeff0}
+.ph__card:before{content:"";position:absolute;inset:1px;clip-path:polygon(calc(var(--c) - .59px) 0,calc(100% - calc(var(--c) - .59px)) 0,100% calc(var(--c) - .59px),100% calc(100% - calc(var(--c) - .59px)),calc(100% - calc(var(--c) - .59px)) 100%,calc(var(--c) - .59px) 100%,0 calc(100% - calc(var(--c) - .59px)),0 calc(var(--c) - .59px))}
+.ph__grid li{display:flex;flex-direction:column}
+.ph__card{--c:6px;gap:12px;height:113px;padding:0 16px 0 19px;background:#2b3638}
+.ph__card:before{background:#0d1517}
+.ph__tile{position:relative;flex:none;width:64px;height:64px;overflow:hidden;border-radius:13.2px;box-shadow:inset 0 0 0 1px #e3e3e3}
 .ph__tile img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .ph .ph__tile .full{width:64px;height:64px}
-.ph__card p{position:relative;max-width:150px;color:#707376;font-size:14px;line-height:17px}
-.ph .ph__name{--c:7px;gap:12px;height:50px;margin-top:7px;padding:0 16px;background:#82b82a;color:#000;font-size:16px;font-weight:500;line-height:17px}
-.ph__name:before{background:#fff}
-.ph .ph__name.is-full{background:linear-gradient(114deg,#c8f086,#82b82a)}
-.ph__name.is-full:before{display:none}
+.ph__card p{position:relative;max-width:150px;color:#fff;font-size:14px;line-height:17px}
+.ph .ph__name{--c:7px;gap:12px;height:50px;margin-bottom:7px;padding:0 16px;background:linear-gradient(114deg,#c8f086,#82b82a);color:#000;font-size:16px;font-weight:500;line-height:17px}
 .ph__name>*{position:relative}
 .ph__star{flex:none;width:15px;height:15px}
 .ph__star img{display:block;width:15px;height:15px}
-.ph__star i{position:absolute;left:11px;top:-5px;width:6px;height:6px;background:center/contain no-repeat url(assets/highlights/star-light.svg);opacity:0}
-.ph__star i+i{left:17px;top:-1px;width:4px;height:4px}
-.is-full .ph__star i{background-image:url(assets/highlights/star-dark.svg)}
 @media (max-width:1000px){
   .ph h2{font-size:clamp(32px,5vw,48px)}
   .ph__frame{padding:56px 16px 72px}
@@ -596,39 +536,9 @@ select.hl__f option{color:#0a0f14}
   .ph .ph__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin:0}
 }
 @media (max-width:600px){.ph__eb{font-size:14px}.ph__map{max-width:360px}.ph .ph__grid{grid-template-columns:1fr}.ph__card p{max-width:190px}}
-@media (prefers-reduced-motion:no-preference){
-  .ph.is-ready [data-a]:not(.is-in),.ph.is-ready [data-a]:not(.is-in) .in{opacity:0}
-  .ph.is-ready .is-in[data-a=v]{animation:ph-v 1.3s cubic-bezier(.2,1.12,.35,1) both}
-  .ph.is-ready .is-in[data-a=h]{animation:ph-h 1.3s cubic-bezier(.2,1.12,.35,1) both}
-  .ph.is-ready .is-in[data-a=box]{animation:ph-box .7s calc(var(--d) + .1s) cubic-bezier(.3,1.35,.5,1) both}
-  .ph.is-ready .is-in[data-a=stem]{transform-origin:top;animation:ph-stem .5s calc(var(--d) + .7s) ease-out both}
-  .ph.is-ready .is-in[data-a=card]{animation:ph-card .7s var(--d) cubic-bezier(.3,1.3,.5,1) both}
-  .ph.is-ready .is-in[data-a=name]{animation:ph-name .6s calc(var(--d) + .65s) cubic-bezier(.3,1.3,.5,1) both}
-  .ph.is-ready .is-in .in{animation:ph-in .4s calc(var(--d) + var(--e,.35s)) ease-out both}
-  .ph.is-ready .is-in .ph__star.in{animation:ph-star .7s calc(var(--d) + .95s) cubic-bezier(.3,1.7,.5,1) both}
-  .ph.is-ready .is-in .ph__star i{animation:ph-spark .8s calc(var(--d) + 1.2s) ease-out 2 both}
-  .ph.is-ready .is-in .ph__star i+i{animation-delay:calc(var(--d) + 1.35s)}
-  @media (max-width:767px){
-    .ph.is-ready .is-in[data-a=name]{animation-delay:var(--d)}
-    .ph.is-ready .is-in[data-a=card]{animation-delay:calc(var(--d) + .25s)}
-    .ph.is-ready .is-in .in{--e:.45s!important}.ph.is-ready .ph__name.is-in .in{--e:.2s!important}
-    .ph.is-ready .is-in .ph__star.in{animation-delay:calc(var(--d) + .25s)}
-    .ph.is-ready .is-in .ph__star i{animation-delay:calc(var(--d) + .5s)}.ph.is-ready .is-in .ph__star i+i{animation-delay:calc(var(--d) + .65s)}
-  }
-  .ph [data-a]{--d:0s}
-}
-@keyframes ph-v{from{opacity:0;transform:translateX(calc((var(--x) - 504)*.45px))}}
-@keyframes ph-h{from{opacity:0;transform:translateY(calc((var(--y) - 150)*.4px))}}
-@keyframes ph-box{0%{opacity:0;transform:scale(.35,.3)}30%{opacity:1}}
-@keyframes ph-stem{0%{opacity:0;transform:scaleY(0)}20%{opacity:1}}
-@keyframes ph-card{0%{opacity:0;transform:scale(.02)}15%{opacity:1}}
-@keyframes ph-name{0%{opacity:0;transform:translateY(-16px) scale(1.07,.9)}40%{opacity:1}}
-@keyframes ph-in{from{opacity:0;transform:translateY(5px)}}
-@keyframes ph-star{0%{opacity:0;transform:scale(0) rotate(-120deg)}30%{opacity:1}}
-@keyframes ph-spark{0%{opacity:0;transform:translateY(5px) scale(.2)}35%{opacity:1}100%{opacity:0;transform:translate(3px,-7px) scale(1)}}
 
 /* ===== AI course bundle: sideways row of course cards with a progress bar ===== */
-.bn{border-bottom:1px solid #f2f4f4;background:#fff;color:#141415;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bn{scroll-margin-top:var(--nav-h);border-bottom:1px solid #f2f4f4;background:#fff;color:#141415;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .bn *{box-sizing:border-box}
 .bn p,.bn h2,.bn h3,.bn ul{margin:0;padding:0;list-style:none}
 .bn__frame{max-width:1202px;margin:0 auto;padding:72px 0 68px;border-inline:1px solid rgba(153,166,180,.2);text-align:center}
@@ -662,29 +572,31 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:600px){.bn__frame{padding:56px 0}.bn h2{margin-inline:16px}.bn .bn__row{--side:16px;gap:14px;margin-top:32px}.bn__bar{margin-top:20px}}
 
 /* ===== Dual certification ===== */
-.ct{scroll-margin-top:var(--nav-h);border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ct{scroll-margin-top:var(--nav-h);border-block:1px solid rgba(199,199,199,.1);background:#050b0d;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ct p,.ct h2,.ct ul{margin:0;padding:0;list-style:none}
-.ct__frame{max-width:1202px;margin:0 auto;padding:72px 0 70px;border-inline:1px solid rgba(153,166,180,.2)}
+/* background: soft light streaks along the bottom and a pale green glow in the bottom right corner, cut off at the side lines */
+.ct__frame{position:relative;overflow:hidden;isolation:isolate;box-sizing:border-box;background:#050b0d;max-width:1202px;margin:0 auto;padding:72px 0 0;border-inline:1px solid rgba(199,199,199,.1)}
 .ct .ct__eyebrow{color:#687382;font-size:14px;line-height:1.3;font-weight:600;letter-spacing:.06em;text-align:center;text-transform:uppercase}
-.ct h2{margin-top:9px;padding:0 16px;color:#171717;font:500 48px/1 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
-.ct .ct__pair{display:grid;grid-template-columns:1fr 1fr;margin-top:41px;border-block:1px solid rgba(153,166,180,.2)}
-.ct .ct__item{padding:99px 40px 33px 90px}
-.ct .ct__item + .ct__item{padding-left:85px;border-left:1px solid rgba(153,166,180,.2)}
-.ct__item p{max-width:330px;color:#687382;font-size:16px;line-height:1.5}
+.ct h2{width:fit-content;margin:13px auto 0;padding:0 16px .1em;color:#fff;font:500 48px/1 Jones,system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.ct .ct__pair{display:grid;grid-template-columns:1fr 1fr;margin-top:62px;border-top:1px solid rgba(199,199,199,.1)}
+.ct .ct__item{padding:69px 40px 96px 78px}
+.ct .ct__item + .ct__item{padding-left:73px;border-left:1px solid rgba(199,199,199,.1)}
+.ct h3{margin:0 0 4px;color:#fff;font:700 18px/1.45 "Wanted Sans",system-ui,sans-serif}
+.ct__item p{max-width:330px;color:#c3cfd1;font-size:16px;line-height:1.5}
 .ct__pic{max-width:417px;margin-top:24px}
 .ct__pic img{display:block;width:100%;height:auto}
-/* this picture carries its own shadow, so it is a little larger than the certificate */
-.ct__pic.has-shadow img{width:105.04%;max-width:none;margin:-1.9% 0 -3.1% -2.5%}
+.ct__pic.has-shadow{overflow:hidden;aspect-ratio:830/589}
+.ct__pic.has-shadow img{width:105.54%;max-width:none;margin:-2.29% 0 0 -2.77%} /* cuts off the light margin and shadow around this picture */
 @media (max-width:1100px){
   .ct h2{font-size:clamp(30px,4.6vw,48px)}
   .ct .ct__item,.ct .ct__item + .ct__item{padding:56px 32px}
 }
 @media (max-width:767px){
-  .ct__frame{padding:56px 0}
+  .ct__frame{padding:56px 0 0}
   .ct .ct__pair{grid-template-columns:1fr;margin-top:32px}
   .ct .ct__item,.ct .ct__item + .ct__item{padding:36px 16px 40px}
-  .ct .ct__item + .ct__item{border-left:0;border-top:1px solid rgba(153,166,180,.2)}
-  .ct__item p,.ct__pic{margin-inline:auto}
+  .ct .ct__item + .ct__item{border-left:0;border-top:1px solid rgba(199,199,199,.1)}
+  .ct__item h3,.ct__item p,.ct__pic{max-width:417px;margin-inline:auto}
   .ct__item p{max-width:417px}
 }
 
@@ -760,9 +672,9 @@ select.hl__f option{color:#0a0f14}
 .qa__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
 .qa h2{margin:13px 16px 0;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
 .qa__tabs{display:flex;justify-content:center;gap:24px;margin-top:40px}
-.qa__tabs button{flex:none;width:160px;height:50px;padding:0;border:1.5px solid #edfad7;border-radius:50px;background:#fff;color:#0a0f14;font:500 18px/1.4 Jones,"Wanted Sans",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.qa__tabs button:hover{border-color:#a3e635}
-.qa__tabs [aria-selected=true]{border-color:#0a0f14;background:#0a0f14;color:#fff}
+.qa__tabs button{flex:none;width:160px;height:50px;padding:0;border:1.5px solid #e4e7ea;border-radius:50px;background:#fff;color:#0a0f14;font:500 18px/1.4 Jones,"Wanted Sans",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.qa__tabs button:hover{border-color:#b9c0c7}
+.qa__tabs button[aria-selected=true]{border-color:#0a0f14;background:#0a0f14;color:#fff}
 .qa button:focus-visible,.gb a:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
 .qa__list{margin-top:50px;border-top:1px solid #dcdfe2}
 .qa__list details{border-bottom:1px solid #dcdfe2}
@@ -797,53 +709,118 @@ select.hl__f option{color:#0a0f14}
 /* ===== Phones: every section heading is 32px, every eyebrow 12px ===== */
 @media (max-width:767px){
   /* left aligned, two lines, or one line where the whole heading fits. --w = width of the longest line in em: 32px, or smaller only if that line would not fit */
-  .hr h1,.sm h2,.hl .hl__title,.hl .hl__lead,.sc h2,.wk .wk__title,.pp__scene>.pp__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(32px,calc((100vw - var(--pad,36px))/var(--w,12)))!important;line-height:1.15!important;text-align:left!important;white-space:nowrap}
+  .hr h1,.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(32px,calc((100vw - var(--pad,36px))/var(--w,12)))!important;line-height:1.15!important;text-align:left!important;white-space:nowrap}
   .hr h1{--w:12.65;--pad:42px}
   .sm h2{--w:12.49;--pad:42px}
   /* tall phone video: always fits on the screen below the navbar */
   .sm{--vw:min(100vw - 40px,360px,(100svh - 104px)*.532)}
   .sm .sm__video{aspect-ratio:694/1304;border-radius:14px}
-  .hl .hl__title{--w:10.7;--pad:84px}
-  .hl .hl__lead{--w:11.39;--pad:84px}
+  .hl .hl__title{--w:10.7;--pad:84px;margin-inline:0!important}
+  .hl__who{padding:14px 16px 16px}.hl__who b{font-size:22px;line-height:28px}.hl__who span{font-size:14px;line-height:21px}.hl .hl__who p{margin-top:3px;font-size:13px}
+  .ab h2{--w:10.3}
   .sc h2{--w:10.76}
   .wk .wk__title{--w:6.56}
-  .pp__scene>.pp__title{--w:10.6;text-align:center!important}.pp__wide{display:none}.pp__short{display:inline}
-  .pp__stage{height:clamp(500px,145vw,700px)}
-  .pp__tag{transform:translateX(calc(-50% - 14px))}.pp__tag.is-right{transform:translateX(calc(-50% + 14px))} /* labels sit a little further out, clear of the logo */
-  .pp__tag.is-long img{left:30px}
-  .cu h2{--w:7.03}
+  .cu h2{--w:10.75}
   .cu .cu__tabs{justify-content:flex-start;padding-inline:16px}.cu .cu__top h2{margin-inline:16px}
   .cp h2{--w:10.81}
-  .ct h2{--w:7.81}
-  .ph h2{--w:10.78}
-  /* highlights on phones: green heading bar first, its content box below; every bar has the same gradient and dark star */
-  .ph__grid li{display:flex;flex-direction:column}
-  .ph .ph__name{order:-1;margin:0 0 7px;background:linear-gradient(114deg,#c8f086,#82b82a)}.ph__name:before{display:none}
-  .ph__star img{content:url(assets/highlights/star-dark.svg)}.ph .ph__star i{background-image:url(assets/highlights/star-dark.svg)}
+  .ct h2{--w:9.3;margin-inline:0!important}
+  .ph h2{--w:10.78;margin-inline:0}
   .bn h2{--w:10.96}
   .mt h2{--w:8.51}
   .hb h2{--w:11.92}
   .fe h2{--w:7.2}
   .qa h2{--w:7.01}
-  .hl .hl__eyebrow,.sc .sc__eb,.wk .wk__eyebrow,.cu .cu__eb,.cp .cp__eb,.ct .ct__eyebrow,.ph .ph__eb,.bn .bn__eb,.mt .mt__eb,.hb .hb__eb,.fe .fe__eb,.qa .qa__eb,.sm__head>p{font-size:12px!important;text-align:left!important}
+  .hl .hl__eyebrow,.ab .ab__eb,.sc .sc__eb,.wk .wk__eyebrow,.cu .cu__eb,.cp .cp__eb,.ct .ct__eyebrow,.ph .ph__eb,.bn .bn__eb,.mt .mt__eb,.hb .hb__eb,.fe .fe__eb,.qa .qa__eb,.sm__head>p{text-align:left!important}
   .cu .cu__eb,.ct .ct__eyebrow,.ct h2,.bn .bn__eb,.mt .mt__eb,.qa .qa__eb{padding-inline:16px!important}
   /* the hero is the one section that stays centred on phones */
   .hr h1{line-height:1.35!important;text-align:center!important}
-  .hr__copy p{font-size:14px;line-height:1.45;text-wrap:balance}
+  .hr .hr__eb{font-size:12px}.hr__txt{font-size:14px;text-wrap:balance}
+  .hr__facts{justify-content:center;margin-top:20px}.hr__facts li,.hr__facts li:nth-child(2){padding:14px 11px 12px 0}.hr__facts li+li,.hr__facts li:nth-child(2){padding-left:11px}.hr__facts li:last-child{padding-right:0}.hr__facts li+li img{width:72px}.hr__facts b{font-size:min(15px,3.7vw);line-height:22px}.hr__facts span{font-size:11px;white-space:nowrap;line-height:18px}
+  .hr__tool{font-size:14px}
   .hr__acts .hr__fees{flex:1 0 100%;text-align:center}
-  .on-m,.on-p{display:inline}.off-m,.pp .pp__title .on-m{display:none}
+  .on-m,.on-p{display:inline}.off-m{display:none}
 }
 @media (max-width:350px){.cu .cu__tabs{gap:6px}.cu .cu__tab{padding:0 7px}}
-@media (max-width:360px){.pp .pp__tag span{padding:0 calc(6px/var(--k,1))}}
-@media (max-width:340px){.pp .pp__tag span{font-size:calc(11px/var(--k,1))}}
 
 @media (max-width:600px){.ph .ph__grid{row-gap:44px}} /* phones: more space between the highlights */
+@media (max-width:767px){ /* phones: a line between the highlights, from side line to side line */
+  .ph__grid li{position:relative}
+}
+@media (min-width:601px) and (max-width:767px){
+  .ph__grid li:nth-child(n+3):nth-child(odd):before{content:"";position:absolute;left:-50vw;top:-12px;width:200vw;height:1px;background:rgba(199,199,199,.1)}
+}
+@media (max-width:600px){.ph .ph__grid li+li:before{content:"";position:absolute;left:-50vw;top:-22px;width:200vw;height:1px;background:rgba(199,199,199,.1)}}
+
+/* white sections: one word of the heading in green */
+.hl h2 em,.sc h2 em,.wk h2 em,.cu h2 em,.mt h2 em,.bn h2 em,.hb h2 em,.fe h2 em,.qa h2 em{padding-bottom:.12em;background:linear-gradient(184.7deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
 
 /* letter spacing of every section heading: -2px, and in proportion to the smaller size on phones */
-@media (min-width:768px){.hr h1,.sm h2,.hl .hl__title,.hl .hl__lead,.sc h2,.wk .wk__title,.pp__scene>.pp__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{letter-spacing:-2px!important}}
+@media (min-width:768px){.hr h1,.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{letter-spacing:-2px!important}}
+/* dark section heading: 48px on one line, up to 1050px wide; smaller only when the screen is too narrow */
+@media (min-width:768px){.hl .hl__title{max-width:1060px;white-space:nowrap}}
 @media (max-width:767px){.cu h2{letter-spacing:-.05em}}
 /* phones: every section heading has 130% line spacing */
-@media (max-width:767px){.hr h1,.sm h2,.hl .hl__title,.hl .hl__lead,.sc h2,.wk .wk__title,.pp__scene>.pp__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{line-height:1.3!important}}
+@media (max-width:767px){.hr h1,.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{line-height:1.3!important}}
+
+/* ===== About this Program: three columns, each with a title, one fact, two points and a photo ===== */
+/* every small heading above a title: one style; --eb is its colour on the black sections */
+:root{--eb:#aebfc1}
+.hl .hl__eyebrow,.ab .ab__eb,.sc .sc__eb,.wk .wk__eyebrow,.cu .cu__eb,.cp .cp__eb,.ct .ct__eyebrow,.ph .ph__eb,.bn .bn__eb,.mt .mt__eb,.hb .hb__eb,.fe .fe__eb,.qa .qa__eb,.sm .sm__head>p{color:#687382;font:500 16px/1.3 "Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:.06em;text-transform:uppercase;text-wrap:balance}
+.ct .ct__eyebrow,.ph .ph__eb{color:var(--eb)}
+.ab{border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.ab{scroll-margin-top:var(--nav-h)}
+.ab *{box-sizing:border-box}
+.ab h2,.ab h3,.ab p,.ab ul{margin:0}
+.ab__frame{max-width:1202px;margin:0 auto;padding:72px 32px 80px;border-inline:1px solid rgba(153,166,180,.2)}
+.ab__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.ab h2{margin-top:13px;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
+.ab__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:973px;margin:52px auto 0;border:1px solid #ebedf0}
+.ab__col{display:flex;flex-direction:column;min-width:0}
+.ab__col+.ab__col{border-left:1px solid #ebedf0}
+.ab h3{padding:21px 19px 20px;border-bottom:1px solid #ebedf0;background:#fbfbfb;color:#0e1524;font:600 16px/24px "Wanted Sans",system-ui,sans-serif}
+.ab__fact{display:flex;flex-direction:column;padding:11px 19px 17px;border-bottom:1px solid #ebedf0;color:rgba(23,23,23,.7);font-size:14px;line-height:20px}
+.ab__fact strong{align-self:flex-start;margin-bottom:3px;padding:4px 1px 0 0;background:linear-gradient(181.67deg,#a3e635 -8.4%,#628a20 53.78%,#415c15 128.62%);-webkit-background-clip:text;background-clip:text;color:transparent;font:600 32px/32px "Wanted Sans",system-ui,sans-serif;letter-spacing:0}
+.ab__fact b{font-weight:600}
+.ab__col ul{flex:1;padding:15px 19px 12px 38px;color:rgba(23,23,23,.7);font-size:13px;line-height:22px}
+.ab__col li+li{margin-top:6px}
+.ab__col li b{font-weight:600}
+.ab__art{display:block;width:100%;height:auto;margin:8px 0 0;font-family:"Wanted Sans",system-ui,sans-serif} /* drawings: one shared window and one centre block with a black icon tile */
+@media (min-width:768px){.ab h3{font-size:20px;line-height:26px}}
+.ab__col{background:#fcfcfc}
+.ab__flow{fill:none;stroke:#82b82a;stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 6}
+@media (prefers-reduced-motion:no-preference){ /* small movements: dots run to the centre box, the mouse drags the slider */
+  .ab__flow{animation:ab-flow .9s linear infinite}
+  .ab__drag{animation:ab-drag 5s ease-in-out infinite}
+  .ab__fill{transform-box:fill-box;transform-origin:0 50%;animation:ab-fill 5s ease-in-out infinite}
+}
+@keyframes ab-flow{to{stroke-dashoffset:-6.1}}
+@keyframes ab-drag{0%,12%,100%{transform:none}48%,62%{transform:translateX(42px)}}
+@keyframes ab-fill{0%,12%,100%{transform:none}48%,62%{transform:scaleX(1.404)}}
+.ab__fact{background:#fff}
+@media (min-width:1041px){.ab__art{height:225px}}
+@media (max-width:1040px){
+  .ab__row{grid-template-columns:1fr;max-width:620px}
+  .ab__col+.ab__col{border-left:0;border-top:1px solid #ebedf0}
+  .ab__col ul{font-size:14px}
+  .ab__art{max-width:430px;margin-inline:auto}
+}
+.sm__eb-m{display:none}
+@media (max-width:767px){.sm__eb-d{display:none}.sm__eb-m{display:inline}} /* phone has its own short line */
+@media (max-width:767px){.ab__frame{padding:56px 16px}.ab__row{margin-top:32px}}
+/* One column (tablet and phone): the cards open and close; the script below adds the buttons */
+.ab__body,.ab__in{display:contents}
+@media (max-width:1040px){
+  .ab__col.is-fold .ab__body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility .3s} /* not display:none: the drawings share colours from the first card */
+  .ab__col.is-fold .ab__in{display:block;min-height:0;overflow:hidden}
+  .ab__col.is-fold.is-open .ab__body{grid-template-rows:1fr;visibility:visible}
+  .ab .is-fold h3{padding:0;border-bottom-color:transparent;transition:border-color .3s}
+  .ab .is-fold.is-open h3{border-bottom-color:#ebedf0}
+}
+.ab__hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0;padding:21px 19px 20px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ab__hd svg{flex:none;width:20px;height:20px;fill:none;stroke:#171717;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ab__hd[aria-expanded=true] svg{transform:rotate(180deg)}
+.ab__hd:focus-visible{outline:2px solid #82b82a;outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){.ab__col.is-fold .ab__body,.ab .is-fold h3,.ab__hd svg{transition:none}}
 
 /* ===== Select your career path: two cards with small product stories ===== */
 .sc{border-bottom:1px solid rgba(153,166,180,.2);background:#fff;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -875,10 +852,106 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:600px){.sc__sheet p{height:54px;padding:0 16px;font-size:14px}.sc__sheet span{margin:0 6px}}
 @media (max-width:480px){.sc__sheet em{display:none}.sc__sheet i{display:inline}}
 .sc__card:hover .sc__go svg,.sc__go:hover svg{transform:translateX(4px)}
-.sc__pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+.sc__pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.8,.2,1),filter .45s ease}
+/* black and white until the mouse (or keyboard) is on the card; touch screens have no hover, so they keep the colour */
+@media (hover:hover){.sc__card:not(:hover):not(:focus-within) .sc__pic img{filter:grayscale(.6)}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.sc__card:hover .sc__pic img{transform:scale(1.03)}}
 @media (max-width:1100px){.sc__frame{padding-inline:32px}.sc h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}.sc__pair{gap:24px;margin-top:40px}.sc__body{padding:24px}}
 @media (max-width:767px){.sc__frame{padding:56px 16px}.sc__pair{grid-template-columns:1fr;max-width:520px;margin:32px auto 0}.sc__body{padding:20px}.sc h3{font-size:22px}}
+/* ===== One title style: Jones Medium 48px, -2% letter spacing. On narrower screens it shrinks just enough for the longest title to stay on one line ===== */
+@media (min-width:768px){.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(48px,calc((100vw - 84px)/21.9))!important;font-weight:500!important;letter-spacing:-.02em!important}}
+/* the small line and the title are the same distance apart in every section; white titles are drawn thinner so they do not look bolder than the black ones */
+.ct .ct__frame h2,.ph .ph__frame h2,.ct .ct__eyebrow,.ph .ph__eb{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media (min-width:1101px){.hl .hl__title{margin-top:7px!important}.sm .sm__head h2,.wk .wk__title{margin-top:7px}.cu .cu__top h2{margin-top:11px}.cp .cp__frame h2,.ph .ph__frame h2,.bn .bn__frame h2{margin-top:13px}}
+@media (min-width:768px) and (max-width:1100px){.hl .hl__title{margin-top:9px!important}.sm .sm__head h2,.wk .wk__title{margin-top:9px}.cu .cu__top h2{margin-top:12px}.cp .cp__frame h2,.bn .bn__frame h2,.sc .sc__frame h2,.mt .mt__frame h2,.hb .hb__frame h2,.qa .qa__frame h2{margin-top:11px}.ph .ph__frame h2{margin-top:13px}}
+@media (max-width:767px){.hl .hl__title{margin-top:12px!important}.sm .sm__head h2,.wk .wk__title,.cp .cp__frame h2,.ph .ph__frame h2,.bn .bn__frame h2{margin-top:13px}.cu .cu__top h2{margin-top:13px}}
+/* black sections: one picture of soft grey waves, running on from the certificates into the highlights */
+.ct__frame{background:#050b0d url(assets/dark/waves.webp) 50% 0/1202px 1462px no-repeat}
+.ph__frame{background:linear-gradient(rgba(5,11,13,0),rgba(5,11,13,.5) 140px),#050b0d url(assets/dark/waves.webp) 50% 100%/1202px 1462px no-repeat} /* waves at half strength here */
+@media (max-width:1201px){.ct__frame,.ph__frame{background-size:cover}}
+.ph .ph__h,.ph .ph__v{display:none} /* dashed guide lines off: only the waves stay behind the cards */
+
+/* ===== Same gap from the title to the content in every section (63px desktop, 55px tablet, 45px phone, measured from the letters).
+   The numbers differ because each title has its own line height ===== */
+@media (min-width:1101px){
+  .hl .hl__head{height:204px}.wk .wk__logos{margin-top:46px}.cu .cu__top h2{margin-bottom:47px}.cp .cp__map{margin-top:85px}
+  .ct .ct__pair{margin-top:47px}.ph .ph__map{margin-top:43px}.bn .bn__row,.hb .hb__pic,.fe .fe__card,.qa .qa__tabs{margin-top:52px}
+}
+@media (min-width:768px) and (max-width:1100px){
+  .ab .ab__row,.sc .sc__pair,.cp .cp__map,.hb .hb__pic,.qa .qa__tabs{margin-top:44px}.sm .sm__box,.wk .wk__logos{margin-top:38px}
+  .cu .cu__top h2{margin-bottom:44px}.ct .ct__pair{margin-top:43px}.ph .ph__map{margin-top:37px}.fe .fe__card{margin-top:46px}
+}
+@media (min-width:901px) and (max-width:1100px){.cp .cp__map{margin-top:75px}} /* its column labels sit above the boxes */
+@media (max-width:767px){
+  .hl .hl__head{padding-bottom:33px}.sm .sm__box{margin-top:35px}.cu .cu__top h2{margin-bottom:30px}.ct .ct__pair{margin-top:29px}
+  .ph .ph__map{margin-top:24px}.hb .hb__pic{margin-top:33px}.qa .qa__tabs{margin-top:32px}
+}
+
+/* ===== Hero on phones: black behind the copy, facts, stacked buttons, then the picture fading in from black ===== */
+@media (max-width:767px){
+  .nv__in{margin-inline:20px;padding:0 16px;border-inline:1px solid rgba(199,199,199,.16)}
+  .hr .hr__frame{margin-inline:20px;border:solid rgba(199,199,199,.16);border-width:0 1px;background:#000}
+  .hr .hr__copy{z-index:0;padding:52px 8px 0}
+  .hr__copy:before{content:"";position:absolute;z-index:-1;inset:0 0 -80px;background:linear-gradient(#000 calc(100% - 230px),rgba(0,0,0,.88) calc(100% - 150px),rgba(0,0,0,.45) calc(100% - 65px),transparent)}
+  .hr h1{--pad:60px}
+  .hr__txt{padding-inline:8px;color:rgba(255,255,255,.72)}
+  .hr .hr__facts{order:1;flex-wrap:wrap;gap:16px 0;width:100%;max-width:310px;margin-top:26px}
+  .hr .hr__facts li,.hr .hr__facts li:nth-child(2){flex:0 0 50%;padding:0}
+  .hr .hr__facts li:nth-child(3){flex-basis:100%}
+  .hr__facts li img{display:none}
+  .hr .hr__facts b{font-size:16px}
+  .hr .hr__facts span{font-size:12px}
+  .hr .hr__acts{order:2;flex-direction:column;flex-wrap:nowrap;gap:12px;width:calc(100% - 32px);max-width:320px;margin-top:28px}
+  .hr .hr__acts .bt{flex:none;width:100%;height:44px}
+  .hr .hr__acts .bt:not(.bt--go){border:1px solid rgba(255,255,255,.28);background:#000;color:#fff}
+  .hr .hr__acts .hr__fees{flex:none}
+}
+
+/* ===== Side lines on phones: at the same place (20px in) from the menu bar down to the FAQ ===== */
+@media (max-width:767px){
+  .ab .ab__frame,.sc .sc__frame,.cp .cp__frame,.mt .mt__frame,.ct .ct__frame,.ph .ph__frame,.bn .bn__frame,.hb .hb__frame,.fe .fe__frame,.qa .qa__frame{margin-inline:20px}
+  .sm .sm__frame{left:20px;right:20px}
+  .cu:before{inset-inline:20px}
+  .cu .cu__body{margin-inline:21px}
+  .sm h2,.ab h2,.sc h2,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{--pad:78px}
+  .cu .cu__top{margin-inline:21px}
+  .cu .cu__tabs{gap:8px}.cu .cu__tab{padding:0 min(11px,2.8vw);font-size:clamp(11.5px,3.2vw,13px)}
+  .mt .mt__card{width:min(325px,100vw - 74px)}
+  /* the simulator sits between the lines */
+  .sm{--vw:min(100vw - 74px,360px,(100svh - 104px)*.532)}
+  .sm .sm__head{padding-inline:37px}
+  /* the About list runs from line to line */
+  .ab .ab__frame{padding-inline:0}
+  .ab .ab__eb,.ab h2{padding-inline:16px}
+  .ab .ab__row{max-width:none;border-inline:0}
+}
+
+/* ===== Phones: the menu bar slides away on scroll down and comes back on scroll up ===== */
+@media (max-width:767px){
+  .nv{transition:transform .3s ease}
+  .nav-away .nv{transform:translateY(-101%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+  /* an open curriculum module keeps its title at the top: it moves up into the free space */
+  .cu .open h3,.cu .stk{transition:top .3s ease}
+  .nav-away .cu .open h3{top:0}
+  .nav-away .cu .stk{top:var(--h2h,124px)}
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce){.nv,.nav-away .nv,.cu .open h3,.cu .stk{transition:none}}
+
+/* ===== HCL section on phones: own title, one line of text, and a close-up of the building with white grid lines and a label ===== */
+.hb__txt,.hb__close{display:none}
+@media (max-width:767px){
+  .hb .hb__frame{padding:56px 16px}
+  .hb .hb__pic{display:none}
+  .hb h2{--w:7}
+  .hb .hb__txt{display:block;max-width:340px;margin-top:14px;color:#050b0d;font-size:14px;line-height:22px;text-align:left}
+  .hb__txt b{font-weight:700}
+  .hb__close{position:relative;display:block;height:400px;margin:34px -16px 0;overflow:hidden}
+  .hb__shot{height:383px;background:url(assets/hcl/hcl-building-phone.webp) 50% 0/760px 383px no-repeat}
+  .hb__shot:after{content:"";position:absolute;left:calc(50% - 477px);top:32px;width:956px;height:351px;background:linear-gradient(rgba(255,255,255,.51) 1.1px,transparent 0) 0 0/100% 73.5px,linear-gradient(90deg,rgba(255,255,255,.51) 1.1px,transparent 0) 0 0/73.5px 100%}
+  .hb__tag{position:absolute;left:50%;bottom:2px;display:flex;flex-direction:column;justify-content:center;gap:5px;width:220px;height:71px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(25,25,25,.69),rgba(0,39,35,.56));-webkit-backdrop-filter:blur(12.5px);backdrop-filter:blur(12.5px);color:#fff}
+  .hb__tag b{font:700 17px/1.2 Jones,"Wanted Sans",system-ui,sans-serif}
+  .hb__tag span{font-size:8.5px;line-height:1.3;opacity:.85;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -889,12 +962,12 @@ select.hl__f option{color:#0a0f14}
       <img src="assets/hero/logo-mark.svg" alt="" style="left:0;top:.4px">
       <span>GUVI</span>
       <i></i>
-      <img src="assets/hero/logo-hcl.svg" alt="" style="left:85.3px;top:4.7px">
-      <img src="assets/hero/logo-tagline.svg" alt="" style="left:0;top:24.7px">
+      <img src="assets/hero/logo-hcl-white.svg" alt="" style="left:85.3px;top:4.7px">
+      <img src="assets/hero/logo-tagline-white.svg" alt="" style="left:0;top:24.7px">
     </a>
     <nav class="nv__links" aria-label="Primary">
-      <a href="#paths">Career path</a>
       <a href="#curriculum">Curriculum</a>
+      <a href="#bundle">Courses</a>
       <a href="#certification">Certification</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -906,8 +979,8 @@ select.hl__f option{color:#0a0f14}
     <button class="nv__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nv-menu"><i></i><i></i><i></i></button>
   </div>
   <nav class="nv__menu" id="nv-menu" aria-label="Mobile">
-    <a href="#paths">Career path</a>
     <a href="#curriculum">Curriculum</a>
+    <a href="#bundle">Courses</a>
     <a href="#certification">Certification</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
@@ -917,34 +990,37 @@ select.hl__f option{color:#0a0f14}
 </header>
 
 <section class="hr" aria-labelledby="hr-title">
-  <div class="hr__scene" aria-hidden="true">
-    <video class="hr__bg" src="assets/hero/background.mp4" poster="assets/hero/background.webp" width="1440" height="1130" autoplay muted loop playsinline></video>
-    <img class="hr__man" src="assets/hero/portrait.webp" width="2112" height="1802" alt="">
-  </div>
-  <div class="hr__shade"></div>
-  <div class="hr__copy">
-    <h1 id="hr-title">Work Smarter. Move Faster<br>AI Leadership Program</h1>
-    <p>Designed for 8+ years Experienced Professionals to turn AI opportunities into business strategies through hands-on simulations.</p>
-    <div class="hr__acts">
-      <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
-      <a class="bt" href="#syllabus">Download Syllabus</a>
-      <a class="hr__fees" href="#pricing">Fees &amp; EMI</a>
+  <div class="hr__frame">
+    <div class="hr__box" aria-hidden="true"><img class="hr__crowd" src="assets/hero/crowd.webp" width="1714" height="1386" alt="" fetchpriority="high"></div>
+    <div class="hr__lay" aria-hidden="true">
+      <img class="hr__mid" src="assets/hero/shade-middle.svg" alt="" style="left:-109.800px;top:-442.800px">
+      <img class="hr__grid" src="assets/hero/grid-1.svg" alt="" style="left:-144px;top:-100px">
+      <img class="hr__grid" src="assets/hero/grid-2.svg" alt="" style="left:-144px;top:-100px">
+      <img class="hr__grid" src="assets/hero/grid-3.svg" alt="" style="left:-144px;top:792.600px;transform-origin:0 0;transform:rotate(-90deg)">
+      <img class="hr__grid" src="assets/hero/grid-4.svg" alt="" style="left:-144px;top:792.600px;transform-origin:0 0;transform:rotate(-90deg)">
+      <div class="hr__fade"></div>
+      <img src="assets/hero/glow-green.svg" alt="" style="left:-739.900px;top:-497.100px;transform:rotate(-44.09deg)">
+      <img src="assets/hero/glow-dark.svg" alt="" style="left:-647.500px;top:-452.600px;transform:rotate(-44.09deg)">
     </div>
-  </div>
-</section>
-
-<section class="sm" id="simulator" aria-labelledby="sm-title">
-  <div class="sm__stage">
-    <img class="sm__curves" src="assets/simulator/curves.webp" width="2734" height="1730" alt="">
-    <div class="sm__frame"></div>
-    <div class="sm__head">
-      <p>What makes this platform different</p>
-      <h2 id="sm-title">Most courses teach you AI. <br>We make you <span class="use">use</span> it.</h2>
+    <div class="hr__box hr__tools" aria-hidden="true">
+      <div class="hr__tool hr__tool--lg" style="left:44.400%;top:36%"><i><img src="assets/hero/tool-claude.webp" width="18" height="18" alt=""></i><b>Claude Ai</b></div>
+      <div class="hr__tool" style="left:82.300%;top:51.500%"><i><img src="assets/hero/tool-chatgpt.webp" width="18" height="18" alt=""></i><b>ChatGPT</b></div>
+      <div class="hr__tool" style="left:52.200%;top:61.300%"><i><img src="assets/hero/tool-gemini.webp" width="18" height="18" alt=""></i><b>Gemini</b></div>
     </div>
-    <div class="sm__box">
-      <!-- desktop and phone (up to 767px) have their own video; the script below loads only the one needed -->
-      <video class="sm__video" data-src="assets/simulator/tokenizer.mp4" data-poster="assets/simulator/tokenizer-poster.jpg" data-phone-src="assets/simulator/tokenizer-phone.mp4" data-phone-poster="assets/simulator/tokenizer-phone-poster.jpg" width="1108" height="577" muted loop playsinline preload="metadata" aria-label="The Tokenizer simulator splitting example sentences into tokens and token IDs"></video>
-      <a class="sm__btn" href="#paths">Try simulator</a>
+    <div class="hr__copy">
+      <p class="hr__eb">IITM Pravartak certification</p>
+      <h1 id="hr-title">Work Smarter. Move Faster<br>AI Leadership Program</h1>
+      <p class="hr__txt">Designed for <b>8+ years Experienced Professionals</b> to turn AI opportunities into business strategies through hands-on simulations.</p>
+      <div class="hr__acts">
+        <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
+        <a class="bt" href="#syllabus">Download Syllabus</a>
+        <a class="hr__fees" href="#pricing">Fees &amp; EMI</a>
+      </div>
+      <ul class="hr__facts">
+        <li><b>Self-paced</b><span>Course Program</span></li>
+        <li><img src="assets/hero/divider.svg" alt=""><b>Visual Simulator</b><span>Learning format</span></li>
+        <li><img src="assets/hero/divider.svg" alt=""><b>English &amp; Tamil</b><span>Languages</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -953,13 +1029,14 @@ select.hl__f option{color:#0a0f14}
   <div class="hl__frame">
     <div class="hl__head">
       <p class="hl__eyebrow">Hear From Our Leadership</p>
-      <h2 class="hl__title" id="hl-title">Transform Traditional <br class="on-m">Learning for the Future</h2>
+      <h2 class="hl__title" id="hl-title">Transform Traditional <br class="on-m">Learning for the <em>Future</em></h2>
     </div>
 
     <div class="hl__grid">
       <!-- Put the YouTube video ID in data-yt to show the play button -->
       <div class="hl__media" data-yt="">
-        <img src="assets/leadership/arunprakash-video.jpg" width="1280" height="720" alt="Arun Prakash, Co-Founder of GUVI">
+        <img src="assets/hero/portrait.webp" width="2112" height="1802" alt="Arunprakash M, CEO and Co-Founder of HCL GUVI">
+        <div class="hl__who"><b>Arunprakash M</b><span>CEO &amp; Co-Founder, HCL GUVI</span><p>Learn AI, build your skills, and take the next step towards your leadership career.</p></div>
         <button class="hl__play" type="button" hidden><span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0v16l14-8z" fill="currentColor"/></svg>Watch video</span></button>
       </div>
 
@@ -1003,53 +1080,142 @@ select.hl__f option{color:#0a0f14}
 
     </div>
 
-    <!-- Pinned overview -->
-    <div class="hl__over">
-      <div class="hl__pin">
-        <div class="hl__intro">
-          <p class="hl__eyebrow">What&rsquo;s inside the program</p>
-          <h2 class="hl__lead">One program.<br>Many ways to <br class="off-m">get ahead.</h2>
-          <p class="hl__note">Learn at your own pace, practise in a simulator, explore more AI courses, and finish with two certificates.</p>
-          <div class="hl__icons" aria-hidden="true">
-            <span class="hl__icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path class="cut" d="M16 8.5V16l5 3"/></svg></span>
-            <span class="hl__icon"><svg viewBox="0 0 32 32"><path d="M6 4h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-7v3h3a1.5 1.5 0 0 1 0 3H10a1.5 1.5 0 0 1 0-3h3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path class="cut" d="M7.5 14h3.5l2.5-4.5 4.5 8 2.5-3.5h4"/></svg></span>
-            <span class="hl__icon"><svg viewBox="0 0 32 32"><path d="M16 2.5 29.5 9.2 16 15.9 2.5 9.2z"/><path d="M2.5 16 6.3 14.1 16 18.9l9.7-4.8L29.5 16 16 22.7z"/><path d="M2.5 22.8l3.8-1.9L16 25.7l9.7-4.8 3.8 1.9L16 29.5z"/></svg></span>
-            <span class="hl__icon"><svg viewBox="0 0 32 32"><path d="M9.5 18 7 30l9-4 9 4-2.5-12z"/><circle cx="16" cy="12" r="10"/><path class="cut" d="m11.5 12.2 3.2 3.2 5.8-6"/></svg></span>
-          </div>
-        </div>
-        <div class="hl__stage">
-          <ul class="hl__points">
-            <li class="hl__point">
-              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path class="cut" d="M16 8.5V16l5 3"/></svg></span>
-              <h3 class="hl__name">Self-paced Program</h3>
-              <p class="hl__desc"><b>You set the pace:</b> Start when you are ready, pause when work gets busy, and go back to any lesson you want to see again.</p>
-            </li>
-            <li class="hl__point">
-              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 4h20a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3h-7v3h3a1.5 1.5 0 0 1 0 3H10a1.5 1.5 0 0 1 0-3h3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path class="cut" d="M7.5 14h3.5l2.5-4.5 4.5 8 2.5-3.5h4"/></svg></span>
-              <h3 class="hl__name">Visual Simulator</h3>
-              <p class="hl__desc"><b>You see it work:</b> Change an input, watch the result move, and understand a concept before you write code for it.</p>
-            </li>
-            <li class="hl__point">
-              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2.5 29.5 9.2 16 15.9 2.5 9.2z"/><path d="M2.5 16 6.3 14.1 16 18.9l9.7-4.8L29.5 16 16 22.7z"/><path d="M2.5 22.8l3.8-1.9L16 25.7l9.7-4.8 3.8 1.9L16 29.5z"/></svg></span>
-              <h3 class="hl__name">10+ AI Courses</h3>
-              <p class="hl__desc"><b>You get more:</b> Unlock AI courses worth ₹25K for free, and keep building new skills alongside your main program.</p>
-            </li>
-            <li class="hl__point">
-              <span class="hl__own" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9.5 18 7 30l9-4 9 4-2.5-12z"/><circle cx="16" cy="12" r="10"/><path class="cut" d="m11.5 12.2 3.2 3.2 5.8-6"/></svg></span>
-              <h3 class="hl__name">Dual Certification</h3>
-              <p class="hl__desc"><b>You earn two:</b> Certificates from IITM Pravartak and HCL GUVI to add to your resume and your LinkedIn profile.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
+    <ul class="hl__points">
+      <li><b>Self-paced</b><span>Course program</span></li>
+      <li><b>Visual Simulator</b><span>Learning format</span></li>
+      <li><b>10+ AI Courses</b><span>Free with the program</span></li>
+      <li><b>IITM Pravartak &amp; HCL GUVI</b><span>Dual Certification</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ab" id="program" aria-labelledby="ab-title">
+  <div class="ab__frame">
+    <p class="ab__eb">Program overview</p>
+    <h2 id="ab-title">About this Program</h2>
+    <div class="ab__row">
+      <article class="ab__col">
+        <h3>Visual Simulator</h3>
+        <div class="ab__body"><div class="ab__in">
+        <p class="ab__fact"><strong>35+</strong><span>simulators in <b>each role’s curriculum</b></span></p>
+        <ul>
+          <li><b>Learn by Trying:</b> Change an input, watch the result move and understand the idea before you use it.</li>
+          <li><b>Safe to Practise:</b> Make mistakes and try again as often as you like, right in your browser.</li>
+        </ul>
+        <svg class="ab__art" viewBox="0 0 323 225" role="img" aria-label="A simulator card where a mouse drags a slider">
+          <defs>
+            <linearGradient id="ab-k" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="#5a6063"/><stop offset=".5" stop-color="#23272a"/><stop offset="1" stop-color="#070809"/></linearGradient>
+            <linearGradient id="ab-f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fcfcfc" stop-opacity="0"/><stop offset="1" stop-color="#fcfcfc"/></linearGradient>
+            <filter id="ab-s" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#6f8085" flood-opacity=".26"/></filter>
+          </defs>
+          <path d="M8 .5H315" stroke="#d3d7da" stroke-dasharray="4 4"/>
+          <linearGradient id="ab-t" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f1f3f4"/><stop offset="1" stop-color="#f9fafa"/></linearGradient>
+          <rect x="42.500" y="22.500" width="238" height="46" rx="13" fill="#fafbfb" stroke="#e3e7e9" filter="url(#ab-s)"/>
+          <circle cx="66.500" cy="45.500" r="14" fill="url(#ab-k)"/><g fill="#fff"><circle cx="66.500" cy="41.800" r="3.200"/><path d="M60.300 52c0-3.700 2.500-5.700 6.200-5.700s6.200 2 6.200 5.700z"/></g>
+          <rect x="90" y="37" width="146" height="6" rx="3" fill="#e3e7e9"/><rect x="90" y="48.500" width="76" height="6" rx="3" fill="#edf0f1"/>
+          <rect x="160.500" y="69" width="2" height="23" fill="#e3e7e9"/><path class="ab__flow" d="M161.500 70v22"/>
+          <rect x="30.500" y="92.500" width="262" height="160" rx="15" fill="url(#ab-t)" stroke="#e3e7e9"/>
+          <circle cx="56.500" cy="115.500" r="14" fill="#cdf28a"/><path d="M58.300 107l-7 9.700h4.600l-1.300 7.300 7.100-9.900h-4.700z" fill="#171717"/>
+          <text x="79" y="120" fill="#171717" font-size="13" font-weight="600">Simulator</text>
+          <g fill="#e5e9ea"><circle cx="233" cy="115.500" r="12.500"/><circle cx="264" cy="115.500" r="12.500"/></g>
+          <path d="M230.500 111v9l7-4.500z" fill="#23272a" stroke="#23272a" stroke-width="1.200" stroke-linejoin="round"/><g stroke="#23272a" stroke-width="1.500" stroke-linecap="round"><path d="M258.500 112.500h11M258.500 118.500h11"/><g fill="#e5e9ea"><circle cx="261.500" cy="112.500" r="1.900"/><circle cx="266.500" cy="118.500" r="1.900"/></g></g>
+          <rect x="40.500" y="138.500" width="242" height="120" rx="11" fill="#fff"/>
+          <rect x="56" y="157" width="211" height="6" rx="3" fill="#eceff0"/><rect class="ab__fill" x="56" y="157" width="104" height="6" rx="3" fill="#cdf28a"/>
+          <g fill="#eceff0"><rect x="56" y="180" width="120" height="6" rx="3"/><rect x="183" y="180" width="84" height="6" rx="3"/><rect x="56" y="196" width="168" height="6" rx="3"/></g>
+          <rect x="20" y="168" width="283" height="57" fill="url(#ab-f)"/>
+          <g class="ab__drag"><circle cx="161.500" cy="160" r="9" fill="url(#ab-k)" stroke="#fff" stroke-width="2.500"/>
+          <path transform="translate(165 163) scale(.65)" d="M0 0v21l5-4.600 3.500 7.900 3.700-1.700-3.500-7.700h6.800z" fill="#111" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/></g>
+        </svg>
+        </div></div>
+      </article>
+      <article class="ab__col">
+        <h3>Project-Based Learning</h3>
+        <div class="ab__body"><div class="ab__in">
+        <p class="ab__fact"><strong>Build</strong><span>your way through <b>real-time projects</b></span></p>
+        <ul>
+          <li><b>No Watching, Just Building:</b> You won’t sit through course videos here. You learn by building.</li>
+          <li><b>Made of Real Projects:</b> The whole course is made up of real-time projects, like the work you do in your job.</li>
+        </ul>
+        <svg class="ab__art" viewBox="0 0 323 225" role="img" aria-label="Project building blocks joined to an AI block">
+          <path d="M8 .5H315" stroke="#d3d7da" stroke-dasharray="4 4"/>
+          <g fill="none" stroke="#dde1e3"><rect x="30.500" y="24.500" width="262" height="230" rx="10" fill="#f8f9f9"/><path d="M30.500 48.500h262"/></g>
+          <g fill="#cdd3d5"><circle cx="44" cy="36.500" r="3.600"/><circle cx="55" cy="36.500" r="3.600"/><circle cx="66" cy="36.500" r="3.600"/></g>
+          <path d="M104 88h29a8 8 0 0 1 8 8v4M219 88h-29a8 8 0 0 0-8 8v4M104 180h29a8 8 0 0 0 8-8v-4M219 180h-29a8 8 0 0 1-8-8v-4" fill="none" stroke="#d3d9db" stroke-width="1.600"/><path class="ab__flow" d="M104 88h29a8 8 0 0 1 8 8v4M219 88h-29a8 8 0 0 0-8 8v4M104 180h29a8 8 0 0 0 8-8v-4M219 180h-29a8 8 0 0 1-8-8v-4"/><rect x="44" y="60" width="60" height="56" rx="10" fill="#fff" stroke="#e1e5e7"/><g transform="translate(57.2 71.2) scale(1.4)" fill="#d3d9dc"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-5 4.500V16H6a2 2 0 0 1-2-2z"/><path d="M8 7.500h8M8 11h5" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></g><rect x="219" y="60" width="60" height="56" rx="10" fill="#fff" stroke="#e1e5e7"/><g transform="translate(232.2 71.2) scale(1.4)" fill="#d3d9dc"><path d="M12 3c4.400 0 8 1.300 8 3s-3.600 3-8 3-8-1.300-8-3 3.600-3 8-3zM4 8.700c1.500 1.300 4.600 2 8 2s6.500-.7 8-2V12c0 1.700-3.600 3-8 3s-8-1.300-8-3zM4 14.700c1.500 1.300 4.600 2 8 2s6.500-.7 8-2V18c0 1.700-3.600 3-8 3s-8-1.300-8-3z"/></g><rect x="44" y="152" width="60" height="56" rx="10" fill="#fff" stroke="#e1e5e7"/><g transform="translate(57.2 163.2) scale(1.4)" fill="#d3d9dc"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M8 11h7M8 14.500h7M8 18h4" stroke="#fff" stroke-width="1.500" stroke-linecap="round"/></g><rect x="219" y="152" width="60" height="56" rx="10" fill="#fff" stroke="#e1e5e7"/><g transform="translate(232.2 163.2) scale(1.4)" fill="#d3d9dc"><path d="M12 1.500c3.500 2.500 5 6 5 10l2.500 3v4.300L15.500 17h-7l-4 1.800v-4.300l2.500-3c0-4 1.500-7.500 5-10zM10 18.500h4l-2 4z"/><circle cx="12" cy="9.500" r="2" fill="#fff"/></g>
+          <rect x="20" y="168" width="283" height="57" fill="url(#ab-f)"/>
+          <rect x="123" y="97" width="77" height="74" rx="11" fill="#fff" stroke="#a3e635" filter="url(#ab-s)"/>
+          <rect x="140.500" y="113" width="42" height="42" rx="10" fill="url(#ab-k)"/>
+          <g transform="translate(161.500 134) scale(.87) translate(-162.250 -56.750)"><path d="M158.5 47.5C160.54 54.46 163.54 57.46 170.5 59.5C163.54 61.54 160.54 64.54 158.5 71.5C156.46 64.54 153.46 61.54 146.5 59.5C153.46 57.46 156.46 54.46 158.5 47.5zM172.5 42.0C173.44 45.19 174.81 46.56 178.0 47.5C174.81 48.44 173.44 49.81 172.5 53.0C171.56 49.81 170.19 48.44 167.0 47.5C170.19 46.56 171.56 45.19 172.5 42.0z" fill="#fff" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/></g>
+        </svg>
+        </div></div>
+      </article>
+      <article class="ab__col">
+        <h3>Alumni Meeting</h3>
+        <div class="ab__body"><div class="ab__in">
+        <p class="ab__fact"><strong>Live</strong><span>meetings with people from <b>big companies</b></span></p>
+        <ul>
+          <li><b>Meet AI Professionals:</b> Connect with people who work in big companies and use AI in their jobs.</li>
+          <li><b>Hear Their Journey:</b> Learn how AI transformed their skills and their role, and what you can do next.</li>
+        </ul>
+        <svg class="ab__art" viewBox="0 0 323 225" role="img" aria-label="A learner and a professional linked together">
+          <path d="M8 .5H315" stroke="#d3d7da" stroke-dasharray="4 4"/>
+          <g fill="none" stroke="#dde1e3"><rect x="30.500" y="24.500" width="262" height="230" rx="10" fill="#f8f9f9"/><path d="M30.500 48.500h262"/></g>
+          <g fill="#cdd3d5"><circle cx="44" cy="36.500" r="3.600"/><circle cx="55" cy="36.500" r="3.600"/><circle cx="66" cy="36.500" r="3.600"/></g>
+          <path d="M106 134h17M200 134h17" stroke="#d3d9db" stroke-width="1.600"/><path class="ab__flow" d="M106 134h17M217 134h-17"/><rect x="46" y="106" width="60" height="56" rx="10" fill="#fff" stroke="#e1e5e7"/><g transform="translate(59.2 117.2) scale(1.4)" fill="#d3d9dc"><circle cx="12" cy="5.500" r="3.600"/><path d="M2.500 10.800c3.600 0 6.700.8 8.800 2.500v8.700c-2.100-1.700-5.200-2.500-8.800-2.500zM21.500 10.800c-3.600 0-6.700.8-8.800 2.500v8.700c2.100-1.700 5.200-2.500 8.800-2.500z"/></g><rect x="217" y="106" width="60" height="56" rx="10" fill="#fff" stroke="#e1e5e7"/><g transform="translate(230.2 117.2) scale(1.4)" fill="#d3d9dc"><circle cx="12" cy="7" r="4.600"/><path d="M2.800 22c0-5.200 3.700-8.500 9.200-8.500s9.200 3.300 9.200 8.500z"/><path d="M11 14h2l-.5 1.600.9 3.700-1.400 1.500-1.400-1.500.9-3.700z" fill="#fff"/></g>
+          <rect x="20" y="168" width="283" height="57" fill="url(#ab-f)"/>
+          <rect x="123" y="97" width="77" height="74" rx="11" fill="#fff" stroke="#a3e635" filter="url(#ab-s)"/>
+          <rect x="140.500" y="113" width="42" height="42" rx="10" fill="url(#ab-k)"/>
+          <g transform="translate(146.500 119) scale(1.250)" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.540.540l3-3a5 5 0 0 0-7.070-7.070l-1.720 1.710"/><path d="M14 11a5 5 0 0 0-7.540-.540l-3 3a5 5 0 0 0 7.070 7.070l1.710-1.710"/></g>
+        </svg>
+        </div></div>
+      </article>
     </div>
   </div>
 </section>
 
+<section class="sm" id="simulator" aria-labelledby="sm-title">
+  <div class="sm__stage">
+    <div class="sm__frame"><img class="sm__curves" src="assets/simulator/curves-wide.webp" width="1800" height="1350" alt=""></div>
+    <div class="sm__head">
+      <p><span class="sm__eb-d">What makes this platform different</span><span class="sm__eb-m">Learn by doing</span></p>
+      <h2 id="sm-title">Most courses teach you AI. <br>We make you <span class="use">use</span> it.</h2>
+    </div>
+    <div class="sm__box">
+      <!-- desktop and phone (up to 767px) have their own video; the script below loads only the one needed -->
+      <video class="sm__video" data-src="assets/simulator/tokenizer.mp4" data-poster="assets/simulator/tokenizer-poster.jpg" data-phone-src="assets/simulator/tokenizer-phone.mp4" data-phone-poster="assets/simulator/tokenizer-phone-poster.jpg" width="1108" height="577" muted loop playsinline preload="metadata" aria-label="The Tokenizer simulator splitting example sentences into tokens and token IDs"></video>
+      <a class="sm__btn" href="#paths">Try simulator</a>
+    </div>
+  </div>
+</section>
+
+<div class="pc">
+<span class="pc__at" id="curriculum"></span>
+<section class="cu" aria-labelledby="cu-title">
+  <div class="cu__top">
+    <p class="cu__eb">CURRICULUM</p>
+    <h2 id="cu-title">Customised <em>Curriculum</em> <br class="on-m">for Your Role</h2>
+    <div class="cu__row">
+      <button class="cu__go is-prev" type="button" aria-label="Previous roles" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <div class="cu__tabs" role="tablist" aria-label="Role">
+        <button class="cu__tab" role="tab" type="button" aria-selected="true" data-role="pm">Product manager</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-role="dev">Senior software developer</button>
+      </div>
+      <button class="cu__go is-next" type="button" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+  </div>
+  <div class="cu__body">
+    <div class="cu__list is-short" id="cu-list"></div>
+    <div class="cu__more">
+      <button class="cu__all" type="button" aria-expanded="false" aria-controls="cu-list"><span>View all modules</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.300 6 8 10.700 12.700 6"/></svg></button>
+      <a class="cu__get" href="#syllabus">Download Syllabus</a>
+    </div>
+  </div>
+</section>
+</div>
+
 <section class="sc" id="paths" aria-labelledby="sc-title">
   <div class="sc__frame">
-    <p class="sc__eb">One program, shaped around your role</p>
-    <h2 id="sc-title">Select your career path</h2>
+    <p class="sc__eb"><span class="off-m">One program, shaped around your role</span><span class="on-m">Your role</span></p>
+    <h2 id="sc-title">Select your <em>career</em> path</h2>
     <div class="sc__pair">
       <article class="sc__card">
         <div class="sc__pic"><img src="assets/paths/senior-software-developer.webp" width="1264" height="720" loading="lazy" alt=""></div>
@@ -1071,128 +1237,16 @@ select.hl__f option{color:#0a0f14}
   </div>
 </section>
 
-<section class="wk" aria-labelledby="wk-title">
-  <div class="wk__frame">
-    <p class="wk__eyebrow">Top Companies</p>
-    <h2 class="wk__title" id="wk-title">Where our <br class="on-m">Learners work</h2>
-    <ul class="wk__logos">
-      <li><img src="assets/companies/justdial.webp" alt="Justdial" loading="lazy" width="270" height="81" style="width:90px"></li>
-      <li><img src="assets/companies/infosys.webp" alt="Infosys" loading="lazy" width="240" height="106" style="width:80px"></li>
-      <li><img src="assets/companies/lenovo.webp" alt="Lenovo" loading="lazy" width="270" height="60" style="width:90px"></li>
-      <li><img class="full" src="assets/companies/zoho.svg" alt="Zoho" loading="lazy" width="270" height="119" style="width:90px"></li>
-      <li><img class="full" src="assets/companies/amazon.svg" alt="Amazon" loading="lazy" width="270" height="107" style="width:90px"></li>
-      <li><img src="assets/companies/accenture.webp" alt="Accenture" loading="lazy" width="300" height="85" style="width:100px"></li>
-      <li><img src="assets/companies/thoughtworks.webp" alt="Thoughtworks" loading="lazy" width="330" height="66" style="width:110px"><svg class="wk__arrow" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5 8.5l8-8M2 .5h6.5V7"/></svg></li>
-      <li><img src="assets/companies/virtusa.webp" alt="Virtusa" loading="lazy" width="270" height="74" style="width:90px"></li>
-      <li><img src="assets/companies/cognizant.webp" alt="Cognizant" loading="lazy" width="300" height="65" style="width:100px"></li>
-      <li><img src="assets/companies/hcl.webp" alt="HCL" loading="lazy" width="240" height="47" style="width:80px"></li>
-      <li><img src="assets/companies/wipro.webp" alt="Wipro" loading="lazy" width="240" height="185" style="width:80.08px"></li>
-      <li><img src="assets/companies/paypal.webp" alt="PayPal" loading="lazy" width="270" height="71" style="width:90px"></li>
-      <li><img src="assets/companies/techmahindra.webp" alt="Tech Mahindra" loading="lazy" width="270" height="82" style="width:90px"></li>
-      <li><img class="full" src="assets/companies/siemens.webp" alt="Siemens" loading="lazy" width="270" height="48" style="width:90px"></li>
-      <li><img class="full" src="assets/companies/comcast.webp" alt="Comcast" loading="lazy" width="300" height="132" style="width:100px"></li>
-      <li><img src="assets/companies/tcs.webp" alt="TCS" loading="lazy" width="179" height="109" style="width:59.77px"></li>
-      <li><img src="assets/companies/capgemini.webp" alt="Capgemini" loading="lazy" width="300" height="77" style="width:100px"></li>
-      <li><img src="assets/companies/ibm.webp" alt="IBM" loading="lazy" width="240" height="103" style="width:80px"></li>
-    </ul>
-    <div class="wk__stats">
-      <div>
-        <p class="wk__num"><span class="sr">4.5M+</span><span aria-hidden="true" data-to="4.5" data-dec="1" data-end="M+">4.5M+</span></p>
-        <p class="wk__label">Learners Upskilled</p>
-      </div>
-      <div>
-        <p class="wk__num"><span class="sr">1000+</span><span aria-hidden="true" data-to="1000" data-dec="0" data-end="+">1000+</span></p>
-        <p class="wk__label">Hiring Partners</p>
-      </div>
-      <div>
-        <p class="wk__line">Trusted by Industry.<br>Chosen by Learners.</p>
-        <i></i><i></i><i></i>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="pc">
-<section class="pp" aria-labelledby="pp-title">
-  <div class="pp__stage">
-    <div class="pp__scene">
-      <div class="pp__bg" aria-hidden="true">
-        <div class="pp__cell on-phone" style="--x:502.38;--y:62.49;--mx:30;--my:-104"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:641.72;--y:62.49;--mx:134;--my:-104"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:781.07;--y:62.49;--mx:238;--my:-104"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:434.02;--y:201.83;--mx:-22;--my:0"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:850.74;--y:201.83;--mx:290;--my:0"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:197.99;--y:341.17;--mx:-74;--my:104"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:1099.64;--y:341.17;--mx:342;--my:104"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:434.02;--y:512.27;--mx:-22;--my:208"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:850.74;--y:512.27;--mx:290;--my:208"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:364.35;--y:661.34;--mx:30;--my:312"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:503.69;--y:661.34;--mx:134;--my:312"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell on-phone" style="--x:641.72;--y:661.34;--mx:238;--my:312"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell" style="--x:781.07;--y:661.34"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell" style="--x:920.41;--y:657.1"><img src="assets/people/hatch.svg" alt=""></div>
-        <div class="pp__cell pp__mark on-phone" style="--x:0;--y:0;--mx:134;--my:104"><img src="assets/hero/logo-mark.svg" alt=""></div>
-        <div class="pp__glow" style="--x:1280.9;--y:430.5"></div>
-        <div class="pp__glow" style="--x:162.9;--y:414.9"></div>
-        <div class="pp__glow" style="--x:385.3;--y:203.8"></div>
-        <div class="pp__glow" style="--x:703.6;--y:51;--r:82.35deg;background:#fff;opacity:.74"></div>
-        <div class="pp__glow" style="--x:965.1;--y:73.2;--r:82.35deg;background:#fff;opacity:.71"></div>
-        <div class="pp__glow" style="--x:981.2;--y:790.5;--r:27.33deg"></div>
-        <div class="pp__glow" style="--x:681.7;--y:834.9;--r:91.41deg;height:655.3px"></div>
-      </div>
-      <h2 class="pp__title" id="pp-title"><span class="pp__wide">A course for people who want to upgrade <br class="on-m">their <em>AI skills</em> in their <em>own roles.</em></span><span class="pp__short">Upgrade your <em>AI skills</em><br>in your <em>own role.</em></span></h2>
-      <img class="pp__photo" src="assets/people/hr.webp" width="372" height="372" alt="HR manager" style="--x:573.37;--y:201.83;--mx:82;--my:0">
-      <img class="pp__photo" src="assets/people/marketing.webp" width="372" height="372" alt="Marketing manager" style="--x:711.4;--y:201.83;--mx:186;--my:0">
-      <img class="pp__photo" src="assets/people/program.webp" width="372" height="372" alt="Product manager" style="--x:337.34;--y:341.17;--mx:30;--my:104">
-      <img class="pp__photo" src="assets/people/operations.webp" width="372" height="372" alt="Operations manager" style="--x:960.3;--y:341.17;--mx:238;--my:104">
-      <img class="pp__photo" src="assets/people/data.webp" width="372" height="372" alt="Senior software developer" style="--x:573.37;--y:512.27;--mx:82;--my:208">
-      <img class="pp__photo" src="assets/people/finance.webp" width="372" height="372" alt="Finance manager" style="--x:711.4;--y:512.27;--mx:186;--my:208">
-      <div class="pp__tag" style="--x:440.29;--y:245.95;--mx:50;--my:64;--cy:13.52"><span>HR managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag is-right" style="--x:841.12;--y:271.22;--mx:293;--my:70;--cy:30.03"><span>Marketing managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag" style="--x:152.31;--y:451.04;--mx:70;--my:174;--cy:36.83"><span>Product managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag is-right is-long" style="--x:1076;--y:458.81;--mx:275;--my:174;--cy:30.03"><span>Senior software developer</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag" style="--x:332;--y:614.01;--mx:80;--my:284;--cy:30.03"><span>Operations managers</span><img src="assets/people/cursor.svg" alt=""></div>
-      <div class="pp__tag is-right" style="--x:851.81;--y:614.01;--mx:278;--my:284;--cy:30.03"><span>Finance managers</span><img src="assets/people/cursor.svg" alt=""></div>
-    </div>
-    <div class="pp__frame"></div>
-  </div>
-</section>
-
-<span class="pc__at" id="curriculum"></span>
-<section class="cu" aria-labelledby="cu-title">
-  <div class="cu__top">
-    <p class="cu__eb">CURRICULUM</p>
-    <h2 id="cu-title">What’s Inside <br class="on-m">Our Program?</h2>
-    <div class="cu__row">
-      <button class="cu__go is-prev" type="button" aria-label="Previous roles" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-      <!-- data-from = which people label (0-5, in page order) flies into this tab. The other labels fade out -->
-      <div class="cu__tabs" role="tablist" aria-label="Role">
-        <button class="cu__tab" role="tab" type="button" aria-selected="true" data-from="2" data-role="pm">Product manager</button>
-        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-from="3" data-role="dev">Senior software developer</button>
-      </div>
-      <button class="cu__go is-next" type="button" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    </div>
-  </div>
-  <div class="cu__body">
-    <div class="cu__list is-short" id="cu-list"></div>
-    <div class="cu__more">
-      <button class="cu__all" type="button" aria-expanded="false" aria-controls="cu-list"><span>View all modules</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.300 6 8 10.700 12.700 6"/></svg></button>
-      <a class="cu__get" href="#syllabus">Download Syllabus</a>
-    </div>
-  </div>
-</section>
-</div>
-
 <section class="cp" id="career" aria-labelledby="cp-title">
   <div class="cp__frame">
     <p class="cp__eb">Career path</p>
     <h2 id="cp-title">See How <em>AI Skills</em> <br class="on-m">Transforms Your Career</h2>
     <div class="cp__map">
       <div class="cp__col">
-        <button class="cp__pick" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cp-menu" aria-label="Your role: Software Developer"><span>Software Developer</span><img src="assets/career/chevron-down.svg" width="24" height="24" alt=""></button>
+        <button class="cp__pick" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cp-menu" aria-label="Your role: Senior Software Developer"><span>Senior Software Developer</span><img src="assets/career/chevron-down.svg" width="24" height="24" alt=""></button>
         <ul class="cp__menu" id="cp-menu" role="listbox" aria-label="Your role" hidden>
-          <li role="option" tabindex="-1" aria-selected="true">Software Developer</li>
-          <li role="option" tabindex="-1" aria-selected="false">Product Manager</li>
+          <li role="option" tabindex="-1" aria-selected="true">Senior Software Developer</li>
+          <li role="option" tabindex="-1" aria-selected="false">Senior Product Manager</li>
         </ul>
       </div>
       <svg class="cp__link" viewBox="0 0 66 278" preserveAspectRatio="none" aria-hidden="true">
@@ -1230,16 +1284,71 @@ select.hl__f option{color:#0a0f14}
   </div>
 </section>
 
+<section class="mt" id="mentors" aria-labelledby="mt-title">
+  <div class="mt__frame">
+    <p class="mt__eb">Mentor support</p>
+    <h2 id="mt-title">Top 1% Industry <br class="on-m"><em>Experts</em> Teach You</h2>
+    <!-- Sample content: replace each card's photo, name, job and company. Cards 4 to 6 repeat the first three. -->
+    <ul class="mt__row" tabindex="0" aria-label="Mentors">
+      <li class="mt__card">
+        <img class="mt__face" style="--w:241px" src="assets/mentors/mentor-1.webp" width="1199" height="1312" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-nmims.webp" width="85" height="33" alt="NMIMS Centre for Distance and Online Education"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:279px" src="assets/mentors/mentor-2.webp" width="1299" height="1211" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-wells-fargo-mark.webp" width="30" height="32" alt=""><img src="assets/mentors/logo-wells-fargo.webp" width="72" height="8" alt="Wells Fargo"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:303px" src="assets/mentors/mentor-3.webp" width="1416" height="1111" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-accenture.webp" width="107" height="31" alt="Accenture"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:241px" src="assets/mentors/mentor-1.webp" width="1199" height="1312" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-nmims.webp" width="85" height="33" alt="NMIMS Centre for Distance and Online Education"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:279px" src="assets/mentors/mentor-2.webp" width="1299" height="1211" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-wells-fargo-mark.webp" width="30" height="32" alt=""><img src="assets/mentors/logo-wells-fargo.webp" width="72" height="8" alt="Wells Fargo"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+      <li class="mt__card">
+        <img class="mt__face" style="--w:303px" src="assets/mentors/mentor-3.webp" width="1416" height="1111" loading="lazy" draggable="false" alt="">
+        <h3>Swastik Kumar</h3>
+        <p class="mt__job">Data Scientist</p>
+        <div class="mt__firm"><img src="assets/mentors/logo-accenture.webp" width="107" height="31" alt="Accenture"></div>
+        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
+      </li>
+    </ul>
+    <div class="mt__bar" aria-hidden="true"><i><b></b></i></div>
+  </div>
+</section>
+
 <section class="ct" id="certification" aria-labelledby="ct-title">
   <div class="ct__frame">
-    <p class="ct__eyebrow">Certificate</p>
-    <h2 id="ct-title">Dual certification</h2>
+    <p class="ct__eyebrow">Dual certification</p>
+    <h2 id="ct-title">A Certificate <br class="on-m">that Opens Doors</h2>
     <ul class="ct__pair">
       <li class="ct__item">
+        <h3>IITM Pravartak Certification</h3>
         <p>Earn an AI Leadership Program certificate from IITM Pravartak and HCL GUVI.</p>
         <div class="ct__pic"><img src="assets/certificates/iitm-pravartak.png" width="834" height="589" loading="lazy" alt="Sample IITM Pravartak and HCL GUVI certificate for the AI Leadership Program"></div>
       </li>
       <li class="ct__item">
+        <h3>HCL GUVI Certification</h3>
         <p>Earn a program completion certificate showcasing your AI Leadership learning.</p>
         <div class="ct__pic has-shadow"><img src="assets/certificates/guvi-ai-leadership.png" width="876" height="638" loading="lazy" alt="Sample HCL GUVI Certificate of Completion for the AI Leadership Program"></div>
       </li>
@@ -1250,36 +1359,34 @@ select.hl__f option{color:#0a0f14}
 <section class="ph" id="highlights" aria-labelledby="ph-title">
   <div class="ph__frame">
     <p class="ph__eb">What’s included</p>
-    <h2 id="ph-title">Our <em>Program</em> Highlights</h2>
+    <h2 id="ph-title">Our Program Highlights</h2>
     <div class="ph__map">
-      <span class="ph__v" data-a="v" style="--x:28.5"></span><span class="ph__v" data-a="v" style="--x:307"></span><span class="ph__v" data-a="v" style="--x:364.5"></span><span class="ph__v" data-a="v" style="--x:643.5"></span><span class="ph__v" data-a="v" style="--x:701"></span><span class="ph__v" data-a="v" style="--x:979.5"></span>
-      <b class="ph__h" data-a="h" style="--y:9"></b><b class="ph__h" data-a="h" style="--y:80"></b><b class="ph__h" data-a="h" style="--y:126"></b><b class="ph__h" data-a="h" style="--y:239"></b><b class="ph__h" data-a="h" style="--y:246"></b><b class="ph__h" data-a="h" style="--y:295"></b><b class="ph__h" data-a="h" style="--y:339"></b><b class="ph__h" data-a="h" style="--y:452"></b><b class="ph__h" data-a="h" style="--y:459"></b><b class="ph__h" data-a="h" style="--y:508"></b><b class="ph__h" data-a="h" style="--y:522"></b>
-      <div class="ph__top" data-a="box"><h3 class="in">More Than Just AI Training</h3></div>
-      <b class="ph__stem" data-a="stem"></b>
+      <span class="ph__v" style="--x:28.5"></span><span class="ph__v" style="--x:307"></span><span class="ph__v" style="--x:364.5"></span><span class="ph__v" style="--x:643.5"></span><span class="ph__v" style="--x:701"></span><span class="ph__v" style="--x:979.5"></span>
+      <b class="ph__h" style="--y:9"></b><b class="ph__h" style="--y:59"></b><b class="ph__h" style="--y:66"></b><b class="ph__h" style="--y:179"></b><b class="ph__h" style="--y:222"></b><b class="ph__h" style="--y:272"></b><b class="ph__h" style="--y:279"></b><b class="ph__h" style="--y:392"></b>
       <ul class="ph__grid">
         <li>
-          <div class="ph__card" data-a="card" data-i="0"><span class="ph__tile in"><img class="full" src="assets/highlights/workshop.svg" alt=""></span><p class="in">Learn directly from AI leaders.</p></div>
-          <h3 class="ph__name" data-a="name" data-i="0"><span class="ph__star in"><img src="assets/highlights/star-light.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Live Weekend workshops</span></h3>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Live Weekend workshops</span></h3>
+          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/workshop.svg" alt=""></span><p>Learn directly from AI leaders.</p></div>
         </li>
         <li>
-          <div class="ph__card" data-a="card" data-i="1"><span class="ph__tile in"><img class="full" src="assets/highlights/campus.svg" alt=""></span><p class="in">Explore our campus and connect in person.</p></div>
-          <h3 class="ph__name is-full" data-a="name" data-i="1"><span class="ph__star in"><img src="assets/highlights/star-dark.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Campus visit</span></h3>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Campus visit</span></h3>
+          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/campus.svg" alt=""></span><p>Explore our campus and connect in person.</p></div>
         </li>
         <li>
-          <div class="ph__card" data-a="card" data-i="2"><span class="ph__tile in"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/live.svg" alt=""></span><p class="in">Interact and learn from industry experts.</p></div>
-          <h3 class="ph__name" data-a="name" data-i="2"><span class="ph__star in"><img src="assets/highlights/star-light.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Live Sessions with experts</span></h3>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Live Sessions with experts</span></h3>
+          <div class="ph__card"><span class="ph__tile"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/live.svg" alt=""></span><p>Interact and learn from industry experts.</p></div>
         </li>
         <li>
-          <div class="ph__card" data-a="card" data-i="3"><span class="ph__tile in"><img class="full" src="assets/highlights/interview.svg" alt=""></span><p class="in">Practice interviews and boost confidence.</p></div>
-          <h3 class="ph__name is-full" data-a="name" data-i="3"><span class="ph__star in"><img src="assets/highlights/star-dark.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">AI Mock Interview</span></h3>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>AI Mock Interview</span></h3>
+          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/interview.svg" alt=""></span><p>Practice interviews and boost confidence.</p></div>
         </li>
         <li>
-          <div class="ph__card" data-a="card" data-i="4"><span class="ph__tile in"><img class="full" src="assets/highlights/curriculum.svg" alt=""></span><p class="in">Learn with a curriculum tailored to your goals.</p></div>
-          <h3 class="ph__name" data-a="name" data-i="4"><span class="ph__star in"><img src="assets/highlights/star-light.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">Customised Curriculum</span></h3>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Customised Curriculum</span></h3>
+          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/curriculum.svg" alt=""></span><p>Learn with a curriculum tailored to your goals.</p></div>
         </li>
         <li>
-          <div class="ph__card" data-a="card" data-i="5"><span class="ph__tile in"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/buddy.svg" alt=""></span><p class="in">Get personalized AI guidance anytime.</p></div>
-          <h3 class="ph__name is-full" data-a="name" data-i="5"><span class="ph__star in"><img src="assets/highlights/star-dark.svg" alt=""><i></i><i></i></span><span class="in" style="--e:.85s">AI Buddy Assistance</span></h3>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>AI Buddy Assistance</span></h3>
+          <div class="ph__card"><span class="ph__tile"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/buddy.svg" alt=""></span><p>Get personalized AI guidance anytime.</p></div>
         </li>
       </ul>
     </div>
@@ -1289,7 +1396,7 @@ select.hl__f option{color:#0a0f14}
 <section class="bn" id="bundle" aria-labelledby="bn-title">
   <div class="bn__frame">
     <p class="bn__eb">AI course bundle</p>
-    <h2 id="bn-title">Unlock 10+ AI Programs <br class="on-m">Worth ₹25K for Free</h2>
+    <h2 id="bn-title">Unlock 10+ <em>AI Courses</em> <br class="on-m">worth ₹25K for Free</h2>
     <!-- One card per course. Change the picture, modules, hours, enrolled and price in each card. Pictures: about 1200 x 640 px -->
     <ul class="bn__row" tabindex="0" aria-label="Courses in the bundle">
       <li class="bn__card">
@@ -1397,71 +1504,23 @@ select.hl__f option{color:#0a0f14}
   </div>
 </section>
 
-<section class="mt" id="mentors" aria-labelledby="mt-title">
-  <div class="mt__frame">
-    <p class="mt__eb">Mentor support</p>
-    <h2 id="mt-title">Top 1% Industry <br class="on-m">Experts Teach You</h2>
-    <!-- Sample content: replace each card's photo, name, job and company. Cards 4 to 6 repeat the first three. -->
-    <ul class="mt__row" tabindex="0" aria-label="Mentors">
-      <li class="mt__card">
-        <img class="mt__face" style="--w:241px" src="assets/mentors/mentor-1.webp" width="1199" height="1312" loading="lazy" draggable="false" alt="">
-        <h3>Swastik Kumar</h3>
-        <p class="mt__job">Data Scientist</p>
-        <div class="mt__firm"><img src="assets/mentors/logo-nmims.webp" width="85" height="33" alt="NMIMS Centre for Distance and Online Education"></div>
-        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
-      </li>
-      <li class="mt__card">
-        <img class="mt__face" style="--w:279px" src="assets/mentors/mentor-2.webp" width="1299" height="1211" loading="lazy" draggable="false" alt="">
-        <h3>Swastik Kumar</h3>
-        <p class="mt__job">Data Scientist</p>
-        <div class="mt__firm"><img src="assets/mentors/logo-wells-fargo-mark.webp" width="30" height="32" alt=""><img src="assets/mentors/logo-wells-fargo.webp" width="72" height="8" alt="Wells Fargo"></div>
-        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
-      </li>
-      <li class="mt__card">
-        <img class="mt__face" style="--w:303px" src="assets/mentors/mentor-3.webp" width="1416" height="1111" loading="lazy" draggable="false" alt="">
-        <h3>Swastik Kumar</h3>
-        <p class="mt__job">Data Scientist</p>
-        <div class="mt__firm"><img src="assets/mentors/logo-accenture.webp" width="107" height="31" alt="Accenture"></div>
-        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
-      </li>
-      <li class="mt__card">
-        <img class="mt__face" style="--w:241px" src="assets/mentors/mentor-1.webp" width="1199" height="1312" loading="lazy" draggable="false" alt="">
-        <h3>Swastik Kumar</h3>
-        <p class="mt__job">Data Scientist</p>
-        <div class="mt__firm"><img src="assets/mentors/logo-nmims.webp" width="85" height="33" alt="NMIMS Centre for Distance and Online Education"></div>
-        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
-      </li>
-      <li class="mt__card">
-        <img class="mt__face" style="--w:279px" src="assets/mentors/mentor-2.webp" width="1299" height="1211" loading="lazy" draggable="false" alt="">
-        <h3>Swastik Kumar</h3>
-        <p class="mt__job">Data Scientist</p>
-        <div class="mt__firm"><img src="assets/mentors/logo-wells-fargo-mark.webp" width="30" height="32" alt=""><img src="assets/mentors/logo-wells-fargo.webp" width="72" height="8" alt="Wells Fargo"></div>
-        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
-      </li>
-      <li class="mt__card">
-        <img class="mt__face" style="--w:303px" src="assets/mentors/mentor-3.webp" width="1416" height="1111" loading="lazy" draggable="false" alt="">
-        <h3>Swastik Kumar</h3>
-        <p class="mt__job">Data Scientist</p>
-        <div class="mt__firm"><img src="assets/mentors/logo-accenture.webp" width="107" height="31" alt="Accenture"></div>
-        <img class="mt__glow" src="assets/mentors/glow.svg" loading="lazy" draggable="false" alt="">
-      </li>
-    </ul>
-    <div class="mt__bar" aria-hidden="true"><i><b></b></i></div>
-  </div>
-</section>
-
 <section class="hb" aria-labelledby="hb-title">
   <div class="hb__frame">
-    <p class="hb__eb">India’s Only Industry-Led EdTech Organization</p>
-    <h2 id="hb-title">Industry-Backed Learning <br class="on-m">for Leadership</h2>
+    <p class="hb__eb"><span class="off-m">India’s Only Industry-Led EdTech Organization</span><span class="on-m">Industry-Led EdTech</span></p>
+    <h2 id="hb-title"><span class="off-m">Industry-Backed Learning for <em>Leadership</em></span><span class="on-m">Five Decades <br>of <em>Legacy</em></span></h2>
+    <p class="hb__txt">With <b>HCL GUVI,</b> that legacy extends to the next generation of technology professionals.</p>
     <img class="hb__pic" src="assets/hcl/hcl-building.webp" width="2287" height="1047" loading="lazy" alt="HCL office building at dusk">
+    <div class="hb__close"> <!-- phones only: close-up of the building with the label -->
+      <div class="hb__shot" role="img" aria-label="HCL office building at dusk"></div>
+      <div class="hb__tag"><b>HCL Group Company</b><span>India’s Only Industry-Led EdTech Organization</span></div>
+    </div>
   </div>
 </section>
 
 <section class="fe" id="pricing" aria-labelledby="fe-title">
   <div class="fe__frame">
     <p class="fe__eb">EMI options available</p>
-    <h2 id="fe-title"><span class="on-m">Program </span>Pricing</h2>
+    <h2 id="fe-title"><span class="on-m">Program </span><em>Pricing</em></h2>
     <div class="fe__card">
       <div class="fe__glow" aria-hidden="true"><span><img src="assets/pricing/glow.svg" alt=""></span></div>
       <div class="fe__fee">
@@ -1487,10 +1546,51 @@ select.hl__f option{color:#0a0f14}
   </div>
 </section>
 
+<section class="wk" aria-labelledby="wk-title">
+  <div class="wk__frame">
+    <p class="wk__eyebrow">Top Companies</p>
+    <h2 class="wk__title" id="wk-title">Where our <br class="on-m"><em>Learners</em> work</h2>
+    <ul class="wk__logos">
+      <li><img src="assets/companies/justdial.webp" alt="Justdial" loading="lazy" width="270" height="81" style="width:90px"></li>
+      <li><img src="assets/companies/infosys.webp" alt="Infosys" loading="lazy" width="240" height="106" style="width:80px"></li>
+      <li><img src="assets/companies/lenovo.webp" alt="Lenovo" loading="lazy" width="270" height="60" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/zoho.svg" alt="Zoho" loading="lazy" width="270" height="119" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/amazon.svg" alt="Amazon" loading="lazy" width="270" height="107" style="width:90px"></li>
+      <li><img src="assets/companies/accenture.webp" alt="Accenture" loading="lazy" width="300" height="85" style="width:100px"></li>
+      <li><img src="assets/companies/thoughtworks.webp" alt="Thoughtworks" loading="lazy" width="330" height="66" style="width:110px"><svg class="wk__arrow" width="9" height="9" viewBox="0 0 9 9" fill="none" stroke="currentColor" aria-hidden="true"><path d="M.5 8.5l8-8M2 .5h6.5V7"/></svg></li>
+      <li><img src="assets/companies/virtusa.webp" alt="Virtusa" loading="lazy" width="270" height="74" style="width:90px"></li>
+      <li><img src="assets/companies/cognizant.webp" alt="Cognizant" loading="lazy" width="300" height="65" style="width:100px"></li>
+      <li><img src="assets/companies/hcl.webp" alt="HCL" loading="lazy" width="240" height="47" style="width:80px"></li>
+      <li><img src="assets/companies/wipro.webp" alt="Wipro" loading="lazy" width="240" height="185" style="width:80.08px"></li>
+      <li><img src="assets/companies/paypal.webp" alt="PayPal" loading="lazy" width="270" height="71" style="width:90px"></li>
+      <li><img src="assets/companies/techmahindra.webp" alt="Tech Mahindra" loading="lazy" width="270" height="82" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/siemens.webp" alt="Siemens" loading="lazy" width="270" height="48" style="width:90px"></li>
+      <li><img class="full" src="assets/companies/comcast.webp" alt="Comcast" loading="lazy" width="300" height="132" style="width:100px"></li>
+      <li><img src="assets/companies/tcs.webp" alt="TCS" loading="lazy" width="179" height="109" style="width:59.77px"></li>
+      <li><img src="assets/companies/capgemini.webp" alt="Capgemini" loading="lazy" width="300" height="77" style="width:100px"></li>
+      <li><img src="assets/companies/ibm.webp" alt="IBM" loading="lazy" width="240" height="103" style="width:80px"></li>
+    </ul>
+    <div class="wk__stats">
+      <div>
+        <p class="wk__num"><span class="sr">4.5M+</span><span aria-hidden="true" data-to="4.5" data-dec="1" data-end="M+">4.5M+</span></p>
+        <p class="wk__label">Learners Upskilled</p>
+      </div>
+      <div>
+        <p class="wk__num"><span class="sr">1000+</span><span aria-hidden="true" data-to="1000" data-dec="0" data-end="+">1000+</span></p>
+        <p class="wk__label">Hiring Partners</p>
+      </div>
+      <div>
+        <p class="wk__line">Trusted by Industry.<br>Chosen by Learners.</p>
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="qa" id="faq" aria-labelledby="qa-title">
   <div class="qa__frame">
     <p class="qa__eb">FAQs</p>
-    <h2 id="qa-title">Answers to <br class="on-m">Your Questions</h2>
+    <h2 id="qa-title">Answers to <br class="on-m">Your <em>Questions</em></h2>
     <div class="qa__tabs" role="tablist" aria-label="Question topics">
       <button type="button" role="tab" id="qa-t0" aria-controls="qa-p0" aria-selected="true">Program</button>
       <button type="button" role="tab" id="qa-t1" aria-controls="qa-p1" aria-selected="false" tabindex="-1">Learning</button>
@@ -1584,12 +1684,22 @@ select.hl__f option{color:#0a0f14}
 
 
 <script>
-// Hero video: visitors who ask their device for less motion see the still picture
+// About this Program: on tablet and phone each card opens and closes (first one starts open)
 (function(){
-  var v=document.querySelector('video.hr__bg'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-  function sync(){if(calm.matches){v.autoplay=false;v.pause();v.load()}else{var p=v.play();if(p)p.catch(function(){})}}
-  if(calm.matches)sync();
-  calm.addEventListener('change',sync);
+  var mq=matchMedia('(max-width:1040px)'),cols=[].slice.call(document.querySelectorAll('.ab__col'));
+  cols.forEach(function(c,i){c._t=c.querySelector('h3').textContent;c._o=i===0;c.querySelector('.ab__body').id='ab-b'+i});
+  function set(c){c.classList.toggle('is-open',c._o);var b=c.querySelector('.ab__hd');if(b)b.setAttribute('aria-expanded',c._o)}
+  function mode(){
+    cols.forEach(function(c,i){
+      var h=c.querySelector('h3');c.classList.toggle('is-fold',mq.matches);
+      if(!mq.matches){h.textContent=c._t;return}
+      h.innerHTML='<button class="ab__hd" type="button" aria-controls="ab-b'+i+'"><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.500 7.500 10 13l5.500-5.500"/></svg></button>';
+      h.querySelector('span').textContent=c._t;
+      h.firstChild.addEventListener('click',function(){c._o=!c._o;set(c)});
+      set(c);
+    });
+  }
+  mode();mq.addEventListener?mq.addEventListener('change',mode):mq.addListener(mode);
 })();
 </script>
 <script>
@@ -1603,44 +1713,47 @@ select.hl__f option{color:#0a0f14}
 })();
 </script>
 <script>
+// Phones: hide the menu bar on scroll down, show it on scroll up
+(function(){
+  var nav=document.querySelector('.nv'),menu=document.getElementById('nv-menu'),root=document.documentElement;
+  var phone=matchMedia('(max-width:767px)'),last=scrollY,hold=Date.now()+1200;
+  function away(on){root.classList.toggle('nav-away',on)}
+  addEventListener('scroll',function(){
+    var y=Math.max(0,Math.min(scrollY,root.scrollHeight-innerHeight)),d=y-last;
+    if(!phone.matches||y<120||menu.classList.contains('is-open')){away(false);last=y;return}
+    var now=Date.now();
+    if(now<hold){hold=Math.max(hold,now+200);last=y;return} // a jump to a section: the bar stays until the page has stopped, so the section ends right below it
+    if(Math.abs(d)<8)return;           // tiny movements do nothing
+    away(d>0);last=y;
+  },{passive:true});
+  document.addEventListener('click',function(e){if(e.target.closest('a[href^="#"]')){away(false);hold=Date.now()+1200}});
+  nav.addEventListener('focusin',function(){away(false)});
+  ['touchmove','wheel'].forEach(function(t){addEventListener(t,function(){hold=0},{passive:true})}); // the visitor scrolls: back to normal
+  phone.addEventListener('change',function(){away(false)});
+})();
+</script>
+<script>
 // Simulator section
 (function(){
-  var START=.56,SMALL=.6,TILT=38;  // where the small video sits (share of the screen), its size, its tilt in degrees
-  var MOVE=1.05,GLIDE=90;          // scroll needed to straighten it (in screens), smoothing in ms
-  var root=document.querySelector('.sm'),head=root.querySelector('.sm__head'),title=head.querySelector('h2');
+  var GAP=46,SMALL=.89,SEEN=.85;   // wide screens: space under the heading, video size at the start, most of the video that shows at the start
+  var MOVE=.6,GLIDE=90;
+  var root=document.querySelector('.sm'),head=root.querySelector('.sm__head');
   var video=root.querySelector('.sm__video'),btn=root.querySelector('.sm__btn'),curves=root.querySelector('.sm__curves');
   var wide=matchMedia('(min-width:1101px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
   var goal=null,at=null,frame=0,last=0;
   function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
   function ease(t){return t*t*(3-2*t)}
 
-  // one span per word, so the heading can appear word by word
-  var words=[head.querySelector('p')];
-  [].slice.call(title.childNodes).forEach(function(n){
-    if(n.nodeType===3){
-      var f=document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(function(w){
-        if(!w.trim()){if(w)f.append(' ');return}
-        var s=document.createElement('span');s.textContent=w;f.append(s);words.push(s);
-      });
-      n.replaceWith(f);
-    }else if(n.tagName!=='BR')words.push(n);
-  });
-
-  // at = [heading reveal 0-1, small video arriving 0-1, straightening 0-1]
+  function top(){return head.offsetTop+head.offsetHeight+GAP}
+  // at = [video arriving 0-1, growing (phone: straightening) 0-1]
   function draw(){
-    var pin=root.classList.contains('is-pinned'),view=root.firstElementChild.clientHeight,n=words.length;
-    words.forEach(function(w,i){
-      var t=ease(clamp(at[0]*(n+3)/3-i/3,0,1));
-      w.style.opacity=(.08+.92*t).toFixed(3);w.style.transform=t===1?'':'translateY('+((1-t)*26).toFixed(1)+'px)';
-    });
-    var p=ease(at[2]),low=1-p,y=pin?low*(view*START-video.offsetTop):0;
-    video.style.transform='translate3d(0,'+(y+(1-at[1])*70).toFixed(1)+'px,0) perspective(1300px) rotateX('+(low*TILT).toFixed(2)+'deg) scale('+(1-low*(1-(pin?SMALL:.82))).toFixed(4)+')';
+    var pin=root.classList.contains('is-pinned'),from=pin?top()-video.offsetTop:0;
+    var p=ease(at[1]),low=1-p,y=low*from;
+    video.style.transform='translate3d(0,'+(y+(1-at[0])*70).toFixed(1)+'px,0) perspective(1300px) rotateX('+(pin?0:low*38).toFixed(2)+'deg) scale('+(1-low*(1-(pin?SMALL:.82))).toFixed(4)+')';
     if(pin){
       // the heading rides up with the top edge of the video, so the two never touch
-      head.style.transform='translate3d(0,'+(-p*(view*START-video.offsetTop)).toFixed(1)+'px,0)';
-      head.style.opacity=clamp((.8-p)/.45,0,1).toFixed(3);
-      curves.style.opacity=clamp((p-.7)/.3,0,1).toFixed(3);
+      head.style.transform='translate3d(0,'+(-p*from).toFixed(1)+'px,0)';
+      head.style.opacity=clamp((.6-p)/.4,0,1).toFixed(3);
       btn.style.opacity=clamp((p-.93)/.07,0,1).toFixed(3); // once the video has cleared it
       btn.style.visibility=p<.93?'hidden':'';
     }
@@ -1654,24 +1767,26 @@ select.hl__f option{color:#0a0f14}
   function update(){
     var live=!calm.matches,pin=live&&wide.matches;
     if(pin!==root.classList.contains('is-pinned')||!live){
-      [head,btn,curves,video].concat(words).forEach(function(e){e.style.opacity=e.style.transform=e.style.visibility=''});
+      [head,btn,curves,video].forEach(function(e){e.style.opacity=e.style.transform=e.style.visibility=''});
     }
     root.classList.toggle('is-live',live);root.classList.toggle('is-pinned',pin);
     if(!live){cancelAnimationFrame(frame);frame=0;at=null;return}
     var nav=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0,view=innerHeight-nav;
     if(pin){
       var gone=(nav-root.getBoundingClientRect().top)/view;
-      goal=[clamp((gone+.72)/.6,0,1),clamp((gone+.4)/.4,0,1),clamp((gone-.06)/MOVE,0,1)];
+      // tall screens: begin a little before the section reaches the top, while the video is still cut off
+      var begin=Math.min(0,(top()+video.offsetHeight*SMALL*SEEN)/view-1);
+      goal=[clamp((gone-begin+.4)/.4,0,1),clamp((gone-begin-.05)/MOVE,0,1)];
     }else{
       // phone and tablet: nothing is pinned, the video straightens as it comes up the screen
-      var h=(innerHeight-head.getBoundingClientRect().top)/innerHeight,b=(innerHeight-video.parentNode.getBoundingClientRect().top)/innerHeight;
-      goal=[clamp((h-.1)/.4,0,1),1,clamp((b-.1)/.5,0,1)];
+      var b=(innerHeight-video.parentNode.getBoundingClientRect().top)/innerHeight;
+      goal=[1,clamp((b-.1)/.5,0,1)];
     }
     if(!at){at=goal.slice();draw()}
     else if(!frame)frame=requestAnimationFrame(tick);
   }
   addEventListener('scroll',update,{passive:true});addEventListener('resize',update);calm.addEventListener('change',update);
-  update();
+  update();if(document.fonts)document.fonts.ready.then(update); // the heading height is final once its font is in
 
   // play only while the video is on screen; with reduced motion the visitor starts it
   var phone=matchMedia('(max-width:767px)'),seen=false;
@@ -1691,76 +1806,6 @@ select.hl__f option{color:#0a0f14}
 <script>
 (function(){
   var root=document.querySelector('.hl');
-
-  var wide=matchMedia('(min-width:1101px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-
-  // The first point rises from the bottom alone, and the second shows faintly
-  // as it settles. Once the first starts to leave, the others appear and the whole list glides up with the scroll, faded around the current point.
-  // "at" is the position in the list: 0 is the first point, 1.5 is halfway from the second to the third,
-  // and -1 is before the first point has come in.
-  var STEP=.38,FIRST=.24,GLIDE=90; // scroll per point and before the first one leaves (in screens), smoothing in ms
-  var BELOW=.55;                   // how far the first point rises (in screens)
-  var SHADE=[1,.34,.16,.07];       // opacity by distance from the current point
-  var over=root.querySelector('.hl__over'),points=over.querySelector('.hl__points');
-  var items=[].slice.call(points.children),icons=[].slice.call(over.querySelectorAll('.hl__icon'));
-  var lead=over.querySelector('.hl__lead');
-  var intro=[].slice.call(over.querySelectorAll('.hl__intro>p,.hl__lead'));
-  var at=null,goal=-1,view=0,frame=0,last=0;
-  function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
-  function mix(list,x){var i=Math.min(list.length-1,Math.floor(x)),j=Math.min(list.length-1,i+1);return list[i]+(list[j]-list[i])*(x-i)}
-  // distance from the top of a Jones text box to the top of its capital letters
-  function capTop(el){var c=getComputedStyle(el);return parseFloat(c.lineHeight)/2-parseFloat(c.fontSize)*.425}
-  function draw(){
-    var now=Math.round(at),rise=Math.max(0,-at),second=clamp(1+at/.4,0,1),others=clamp(at*1.6,0,1);
-    var end=items.length-1,past=clamp((end-at)/.5,0,1); // the last point finishes alone
-    var tops=items.map(function(el){return el.offsetTop+capTop(el.querySelector('.hl__name'))});
-    // the current point's title starts level with the first line of the heading on the left
-    var start=lead.offsetTop+capTop(lead);
-    var y=start-mix(tops,Math.max(0,at))+rise*view*BELOW;
-    items.forEach(function(el,i){
-      var d=Math.min(3,Math.abs(i-at));
-      // the point nearest the zone is always fully inked, so stopping halfway never leaves two grey ones
-      var o=i===now?1:mix(SHADE,Math.max(1,d))*(i===0?1:i===1?second:others)*(i<end?past:1);
-      if(at<0&&i===0)o=clamp((.8-rise)/.6,0,1);
-      el.style.opacity=o.toFixed(3);
-      el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0) scale('+(1-.22*Math.min(1,d)).toFixed(4)+')';
-      icons[i].classList.toggle('is-in',i<=now);
-    });
-  }
-  function tick(t){
-    var dt=last?Math.min(50,t-last):16;last=t;
-    at+=(goal-at)*(1-Math.exp(-dt/GLIDE));
-    if(Math.abs(goal-at)<.001)at=goal;
-    draw();
-    if(at!==goal)frame=requestAnimationFrame(tick);else{frame=0;last=0}
-  }
-  function story(){
-    over.classList.toggle('is-pinned',wide.matches);
-    if(!wide.matches){
-      cancelAnimationFrame(frame);frame=0;last=0;at=null;
-      items.concat(intro).forEach(function(el){el.style.opacity=el.style.transform=''});return;
-    }
-    var nav=parseFloat(getComputedStyle(root).getPropertyValue('--nav'))||0,box=over.getBoundingClientRect();
-    if(!box.height)return;
-    view=innerHeight-nav;
-    var gone=(nav-box.top)/view;
-    // the left text goes from faint to full while the section arrives, line after line
-    intro.forEach(function(el,i){
-      var t=clamp(((gone+.7)/.65-i*.14)/.7,0,1);
-      el.style.opacity=t.toFixed(3);
-      el.style.transform=calm.matches||t===1?'':'translateY('+((1-t)*40).toFixed(1)+'px)';
-    });
-    if(gone<.2)goal=clamp((gone+.25)/.45,0,1)-1; // the first point is already rising as the section locks
-    else{
-      var x=clamp((gone-FIRST)/STEP,0,items.length-1),i=Math.floor(x),k=x-i;
-      goal=i+(k+k*k*(3-2*k))/2; // eases slightly around each point
-    }
-    if(at===null||calm.matches){at=goal;draw()}
-    else if(!frame){draw();if(at!==goal)frame=requestAnimationFrame(tick)}
-  }
-  addEventListener('scroll',story,{passive:true});addEventListener('resize',story);
-  if(document.fonts)document.fonts.ready.then(story);
-  story();
 
   // Show the flag for India, the dial code for other countries
   var cc=root.querySelector('.hl__cc'),sel=cc.querySelector('select');
@@ -1890,16 +1935,16 @@ const root=document.querySelector('.cu'),list=root.querySelector('.cu__list'),at
 const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0;
 // both roles in one shape. The Product Manager modules live in curriculum-product-manager.js
 const ROLES={
-dev:{sim:SIM,doc:DOC,name:'Senior Software Developer',about:'About the Project',open:1,mods:D.map((p,i)=>({id:X[i][0],title:/^Project/.test(p[0])?p[0]+': '+p[1]:p[1],right:p[2],img:PH[i],text:ILL[i][2],build:X[i][2],practice:p[4].filter(x=>!/project|lab/i.test(x)),sim:p[5],
+dev:{sim:SIM,doc:DOC,name:'Senior Software Developer',about:'About the Project',mods:D.map((p,i)=>({id:X[i][0],title:/^Project/.test(p[0])?p[0]+': '+p[1]:p[1],right:p[2],img:PH[i],text:ILL[i][2],build:X[i][2],practice:p[4].filter(x=>!/project|lab/i.test(x)),sim:p[5],
   topics:T[i].map((s,j)=>{const[t,o,m,sim]=s.split('|');return[i+'.'+(j+1),t,o,[m&&fm(+m),sim&&'Simulator'].filter(Boolean)]})}))},
-pm:{sim:'product-manager/index.html',doc:DOC+'?role=product-manager',name:'Senior Product Manager',about:'About the Module',open:0,mods:PM_CURRICULUM.map((m,i)=>({id:m.id,title:m.title,right:m.topics.length+' topics',img:m.img,text:m.about,build:m.build,practice:m.practice,sim:1,
+pm:{sim:'product-manager/index.html',doc:DOC+'?role=product-manager',name:'Senior Product Manager',about:'About the Module',mods:PM_CURRICULUM.map((m,i)=>({id:m.id,title:m.title,right:m.topics.length+' topics',img:m.img,text:m.about,build:m.build,practice:m.practice,sim:1,
   topics:m.topics.map((t,j)=>[(i+1)+'.'+(j+1),...t])}))}
 };
 let role;
 function render(name){
 role=name;const R=ROLES[name];
-list.innerHTML=R.mods.map((p,i)=>{const open=i===R.open;return `<section class="proj${open?' open':''}" id="${p.id}"><h3><button class="hd" type="button" aria-expanded="${open}" aria-controls="cu-b${i}"><span><small>Module ${i+1}</small><b>${p.title}</b></span><span class="hr2">${p.right}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h3>
-<div class="b2" id="cu-b${i}"${open?'':' hidden'}><div class="stk"><div class="top2"><div class="ill"><img src="${p.img}" width="1200" height="675" loading="lazy" alt=""></div>
+list.innerHTML=R.mods.map((p,i)=>{return `<section class="proj" id="${p.id}"><h3><button class="hd" type="button" aria-expanded="false" aria-controls="cu-b${i}"><span><small>Module ${i+1}</small><b>${p.title}</b></span><span class="hr2">${p.right}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></h3>
+<div class="b2" id="cu-b${i}" hidden><div class="stk"><div class="top2"><div class="ill"><img src="${p.img}" width="1200" height="675" loading="lazy" alt=""></div>
 <div><h4>${R.about}</h4><p class="ds">${p.text}</p><p class="ds"><b>You build:</b> ${p.build}</p>
 <h4 class="pt">What do you practice?</h4><ul class="pr">${p.practice.map(x=>`<li>${x}</li>`).join('')}</ul>
 <div class="btns">${p.sim?`<a class="dk" href="${R.sim}" data-name="${R.name}">Try simulator</a>`:''}<a href="${R.doc}" target="_blank" rel="noopener">Download curriculum</a></div></div></div>
@@ -1922,8 +1967,6 @@ list.addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;c
 // links such as #project-1 open that lesson
 function go(){const id=location.hash.slice(1),to=id&&Object.keys(ROLES).find(k=>ROLES[k].mods.some(m=>m.id===id));if(!to)return;if(to!==role)pick(tabs.querySelector('[data-role='+to+']'));const s=document.getElementById(id);short(false);setOpen(s,true);at.scrollIntoView();s.scrollIntoView()}
 addEventListener('hashchange',go);
-// keyboard focus must not land on tabs that are still hidden behind the people section
-root.addEventListener('focusin',()=>{if(root.parentNode.classList.contains('is-live')&&at.getBoundingClientRect().top>navH()+2)at.scrollIntoView()});
 
 const tabs=root.querySelector('.cu__tabs'),prev=root.querySelector('.is-prev'),next=root.querySelector('.is-next');
 const centre=(t,how)=>tabs.scrollTo({left:t.offsetLeft-(tabs.clientWidth-t.offsetWidth)/2,behavior:how});
@@ -1939,184 +1982,11 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
 })();
 </script>
 <script>
-// People and roles. The section plays by itself when it arrives; only the pills' trip to the curriculum follows the scroll
-(function(){
-  // Everything except the pills fades out (FADE, in screens of scrolling); the pills set off LEAD screens before that fade ends
-  var FADE=.34,LEAD=.34,TRAVEL=[.55,.7],LEAVE=[.14,.1,.02,.1,.18,.02],LEAVE_PHONE=[0.18,0.0,0.06,0.14,0.1,0.2],GLIDE=90; // LEAVE: each pill's own delay, chosen so their paths don't cross on top of each other
-  // The automatic part, in milliseconds: [start, length, delay between items]. SHOW = total length.
-  // Background fades in, photos pop up, pills appear NEAR their place and glide in, each photo turns to colour as its pill arrives
-  var BACK=[0,600,30],POP=[200,600,70],FLY=[300,1300,90],COLOUR=[1340,600,90],SHOW=2400,NEAR=170,NEAR_PHONE=70;
-  var HEAD=[0,500,0]; // phones: heading, photos and pills start together, see times()
-  var PLAY=-.08,REWIND=-.3,small=null,LANDED=1.53+FADE-LEAD; // where it starts, where it resets, and where the pills have landed, in screens from the point the section locks
-  var wrap=document.querySelector('.pc'),root=wrap.querySelector('.pp'),stage=root.querySelector('.pp__stage'),title=root.querySelector('.pp__title');
-  function all(q){return [].slice.call(root.querySelectorAll(q))}
-  var cells=all('.pp__cell'),glows=all('.pp__glow'),photos=all('.pp__photo'),tags=all('.pp__tag');
-  var dim=glows.map(function(g){return parseFloat(g.style.opacity)||1});
-  var phone=matchMedia('(max-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),still=matchMedia('(max-width:767px)'); // still: no animation on phones, the curriculum simply follows
-  var cu=wrap.querySelector('.cu'),row=cu.querySelector('.cu__tabs'),tabs=[].slice.call(row.children),HOLD=parseFloat(getComputedStyle(wrap).getPropertyValue('--hold'));
-  var bg=root.querySelector('.pp__bg'),side=root.querySelector('.pp__frame'),intro=[].slice.call(cu.querySelectorAll('.cu__eb,h2')),list=cu.querySelector('.cu__body'),arrows=[].slice.call(cu.querySelectorAll('.cu__go'));
-  // one flying pill per role: it carries both names and swaps them on the way
-  var flies=tags.map(function(tag,i){
-    var tab=row.querySelector('[data-from="'+i+'"]');if(!tab)return null; // this role has no tab: its label fades out
-    var el=document.createElement('div');
-    el.className='pp__fly';el.setAttribute('aria-hidden','true');el.style.display='none';
-    el.innerHTML='<span></span><span></span>';el.firstChild.textContent=tag.textContent;el.lastChild.textContent=tab.textContent;
-    stage.appendChild(el);
-    return {n:i,el:el,a:el.firstChild,b:el.lastChild,tag:tag,pill:tag.querySelector('span'),cursor:tag.querySelector('img'),tab:tab};
-  }).filter(Boolean);
-  var lost=tags.filter(function(tag){return !flies.some(function(f){return f.tag===tag})});
-  var goal=0,at=null,frame=0,last=0,moved=false,show=0,want=0,done=false;
-  // phones: one short, shared start while the section is still scrolling in
-  function times(){
-    if(small===phone.matches)return;
-    var full=show===SHOW;small=phone.matches;
-    if(small){BACK=[0,500,12];POP=[0,500,25];FLY=[0,650,25];COLOUR=[450,400,25];SHOW=1000;PLAY=-.42;REWIND=-.7}
-    else{BACK=[0,600,30];POP=[200,600,70];FLY=[300,1300,90];COLOUR=[1340,600,90];SHOW=2400;PLAY=-.08;REWIND=-.3}
-    if(full)show=want=SHOW;else show=Math.min(show,SHOW);
-  }
-  function clamp(x){return Math.min(1,Math.max(0,x))}
-  function timed(t,i){return clamp((show-t[0]-i*t[2])/t[1])}
-  function out(t){return 1-Math.pow(1-t,3)}
-  function pop(t){var c=1.6;t-=1;return 1+(c+1)*t*t*t+c*t*t} // overshoots a little, then settles
-  function draw(){
-    var arrive=clamp((at+.62)/.5);
-    title.style.opacity=(small?out(timed(HEAD,0)):.1+.9*arrive).toFixed(3);
-    cells.forEach(function(e,i){var t=out(timed(BACK,i));e.style.opacity=t.toFixed(3);e.style.scale=(.7+.3*t).toFixed(3)});
-    glows.forEach(function(e,i){e.style.opacity=(dim[i]*out(timed(BACK,i))).toFixed(3)});
-    photos.forEach(function(e,i){
-      var t=timed(POP,i),c=timed(COLOUR,i);
-      e.style.opacity=clamp(t*3).toFixed(3);e.style.scale=(t?Math.max(0,pop(t)):0).toFixed(3);
-      e.style.filter=c<1?'grayscale('+(1-c).toFixed(3)+')':'none';
-    });
-    // pills fade in a short way out, always inside the screen, then ease into place
-    var half=innerWidth/2/(parseFloat(stage.style.getPropertyValue('--k'))||1),mid=tags[0].offsetParent.offsetWidth/2,near=phone.matches?NEAR_PHONE:NEAR;
-    var room=tags.map(function(e){
-      var w=e.offsetWidth,x=e.offsetLeft-(phone.matches?w/2:0)-mid;
-      return Math.max(0,Math.min(near,(e.classList.contains('is-right')?half-x-w:half+x)-10));
-    });
-    tags.forEach(function(e,i){
-      var t=timed(FLY,i),left=t<.5?1-4*t*t*t:4*Math.pow(1-t,3),side=e.classList.contains('is-right')?1:-1;
-      e.style.opacity=clamp(t*4).toFixed(3);
-      e.style.translate=left?(side*left*room[i]).toFixed(1)+'px '+(left*near*(i<2?-.3:i<4?.25:.35)).toFixed(1)+'px':'none';
-    });
-    travel();
-  }
-  function mix(a,b,t){return a+(b-a)*t}
-  function rgba(a,b,t){return 'rgba('+a.map(function(v,i){return mix(v,b[i],t).toFixed(i<3?0:3)}).join()+')'}
-  // people section clears while the pills stay, then each pill glides onto its curriculum tab, the rest of the curriculum fades in around them
-  function travel(){
-    var on=at>TRAVEL[0];
-    if(!on&&!moved)return;
-    moved=on;
-    cu.style.pointerEvents=at<HOLD-.2?'none':'';
-    if(!on){rest(true);return}
-    var S=stage.getBoundingClientRect(),C=cu.getBoundingClientRect(),R=row.getBoundingClientRect(),k=parseFloat(stage.style.getPropertyValue('--k'))||1,fade=innerWidth<=700?44:110;
-    var spots=flies.map(function(f){
-      var a=f.pill.getBoundingClientRect(),b=f.tab.getBoundingClientRect(),ca=getComputedStyle(f.pill),cb=getComputedStyle(f.tab);
-      return {x:a.left-S.left,y:a.top-S.top,w:a.width,h:a.height,X:b.left-C.left,Y:b.top-C.top,W:b.width,H:b.height,s:parseFloat(ca.fontSize)*k,z:parseFloat(cb.fontSize),
-        dark:f.tab.getAttribute('aria-selected')==='true',
-        whole:b.left>=R.left+(row.classList.contains('ls')?fade:0)-1&&b.right<=R.right-(row.classList.contains('rs')?fade:0)+1}; // false = tab sits in the faded edge of the row
-    });
-    var go=TRAVEL[0]+FADE-LEAD,gone=clamp((at-TRAVEL[0])/FADE),stay=(1-gone).toFixed(3);
-    stage.style.background='none';
-    bg.style.opacity=title.style.opacity=side.style.opacity=stay;
-    photos.forEach(function(e){e.style.opacity=(e.style.opacity*stay).toFixed(3);e.style.scale=(e.style.scale*(1-.14*gone)).toFixed(3)});
-    lost.forEach(function(e){e.style.opacity=(e.style.opacity*stay).toFixed(3)});
-    var r=clamp((at-go-.42)/.4),u=clamp((at-go-.6)/.36),lone=clamp((at-go-.75)/.16);
-    intro.forEach(function(e){e.style.opacity=r.toFixed(3);e.style.translate=r<1?'0 '+(28*(1-out(r))).toFixed(1)+'px':''});
-    list.style.opacity=u<1?u.toFixed(3):'';list.style.translate=u<1?'0 '+(56*(1-out(u))).toFixed(1)+'px':'';
-    arrows.forEach(function(e){e.style.opacity=u.toFixed(3)});
-    tabs.forEach(function(e){if(!e.dataset.from)e.style.opacity=lone.toFixed(3)});
-    flies.forEach(function(f,i){
-      var p=spots[i],t=clamp((at-go-(phone.matches?LEAVE_PHONE:LEAVE)[f.n])/TRAVEL[1]),e=t*t*(3-2*t),n=clamp((t-.25)/.35),same=f.a.textContent===f.b.textContent,size=mix(p.s,p.z,e),there=t===1;
-      f.pill.style.visibility=t?'hidden':'';
-      f.cursor.style.opacity=stay;
-      f.el.style.display=t&&!there?'':'none';
-      f.tab.style.opacity=there?'':p.whole?0:clamp((t-.7)/.3).toFixed(3);
-      if(!t||there)return;
-      f.el.style.opacity=(f.tag.style.opacity*(p.whole?1:1-clamp((t-.55)/.35))).toFixed(3);
-      f.el.style.width=mix(p.w,p.W,e).toFixed(2)+'px';f.el.style.height=mix(p.h,p.H,e).toFixed(2)+'px';
-      f.el.style.transform='translate('+mix(p.x,p.X,e).toFixed(2)+'px,'+mix(p.y,p.Y,e).toFixed(2)+'px)';
-      f.el.style.background=rgba([74,74,74,.8],p.dark?[10,10,10,1]:[255,255,255,1],n);
-      f.el.style.borderColor=rgba([74,74,74,0],p.dark?[10,10,10,1]:[231,233,232,1],n);
-      f.a.style.cssText='color:#fff;font-size:'+p.s+'px;font-weight:500;opacity:'+(same?0:1-clamp(n*1.5)).toFixed(3)+';transform:translate(-50%,-50%) scale('+(size/p.s).toFixed(4)+')';
-      f.b.style.cssText='color:'+(p.dark?'#fff':rgba([255,255,255,1],[20,24,27,1],n))+';font-size:'+p.z+'px;opacity:'+(same?1:clamp(n*1.5-.5)).toFixed(3)+';transform:translate(-50%,-50%) scale('+(size/p.z).toFixed(4)+')';
-    });
-  }
-  // back to the state before the pills leave; waiting = curriculum stays invisible under the people section
-  function rest(waiting){
-    var o=waiting?0:'';
-    stage.style.background=bg.style.opacity=side.style.opacity='';
-    intro.concat(list,arrows,tabs).forEach(function(e){e.style.opacity=o;e.style.translate=''});
-    flies.forEach(function(f){f.el.style.display='none';f.pill.style.visibility=f.cursor.style.opacity=''});
-  }
-  function tick(t){
-    if(Math.abs(goal-at)>1.4){at=goal;if(at>TRAVEL[0])show=SHOW} // a jump (menu link), not a scroll
-    var dt=last?Math.min(50,t-last):16;last=t;
-    at+=(goal-at)*(1-Math.exp(-dt/GLIDE));
-    if(Math.abs(goal-at)<.0008)at=goal;
-    if(at>=PLAY)want=SHOW;else if(at<REWIND)want=0; // scrolling back above the section rewinds it, so it can play again
-    if(show<want)show=Math.min(want,show+dt);else if(show>want)show=Math.max(want,show-dt*4);
-    if(show===SHOW)hold(false);
-    draw();
-    if(at>=LANDED){settle();return}
-    if(at!==goal||show!==want)frame=requestAnimationFrame(tick);else{frame=0;last=0}
-  }
-  // while the section plays, scrolling further down waits; scrolling up always works
-  var held=false,touch=0;
-  function hold(on){
-    if(on===held)return;held=on;
-    var f=on?addEventListener:removeEventListener;
-    f('wheel',onWheel,{passive:false});f('touchstart',onTouch,{passive:true});f('touchmove',onMove,{passive:false});f('keydown',onKey);
-  }
-  function onWheel(e){if(e.deltaY>0&&!e.ctrlKey&&e.cancelable)e.preventDefault()}
-  function onTouch(e){touch=e.touches[0].clientY}
-  function onMove(e){if(e.touches.length===1&&e.touches[0].clientY<touch&&e.cancelable)e.preventDefault()}
-  function onKey(e){if(/^(ArrowDown|PageDown|End)$/.test(e.key)||e.key===' '&&!e.shiftKey&&e.target===document.body)e.preventDefault()}
-  // plays once per visit: when the pills have landed, the people section turns into a normal, still section in its
-  // finished state above the curriculum; the scroll position is corrected so nothing moves on screen
-  function settle(ref){
-    done=true;ref=ref||cu;
-    var y=ref.getBoundingClientRect().top;
-    update();
-    var shift=ref.getBoundingClientRect().top-y;
-    scrollTo({top:scrollY+shift,behavior:'instant'});
-  }
-  // a link is about to glide past this section: go to the finished state first, so nothing holds the scroll
-  wrap.addEventListener('finish',function(){if(!done&&!calm.matches&&!still.matches)settle(at<TRAVEL[0]?stage:cu)});
-  function update(){
-    times();
-    var live=!calm.matches&&!still.matches&&!done;wrap.classList.toggle('is-live',live);
-    var w=stage.clientWidth,h=stage.clientHeight;
-    if(phone.matches){ // heading (real size) + 58px + photos, centred together in the screen
-      var th=title.offsetHeight,k=Math.min(1.5,w/372,(h-th-86)/330)*(still.matches?.85:1); // phones: photos 15% smaller
-      stage.style.setProperty('--k',k);stage.style.setProperty('--sy',(th+58+Math.max(14,(h-th-58-360*k)/2)).toFixed(1)+'px');
-    }else stage.style.setProperty('--k',Math.min(1,w/1160,h/745));
-    if(!live){
-      cancelAnimationFrame(frame);frame=0;at=null;
-      cells.concat(photos,tags,title).forEach(function(e){e.style.opacity=e.style.scale=e.style.translate=e.style.filter=''});
-      glows.forEach(function(e,i){e.style.opacity=dim[i]});rest();hold(false);cu.style.pointerEvents='';moved=false;return;
-    }
-    var nav=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0;
-    var before=goal,pos=goal=Math.min(HOLD,Math.max(-1,(nav-root.getBoundingClientRect().top)/h));
-    if(at===null){at=goal;show=want=at>=PLAY?SHOW:0;moved=true;draw();if(at>=LANDED){settle();return}}
-    else if(pos-before>1&&pos>TRAVEL[0])show=want=SHOW; // a menu link jumped past: don't hold it back
-    var playing=pos>=PLAY&&show<SHOW;
-    hold(playing&&pos>=0);
-    if(playing&&pos>.3){goal=.3;scrollTo({top:scrollY-(pos-.05)*h,behavior:'instant'})} // the stage is pinned here, so this is not visible
-    if(at!==goal&&!frame)frame=requestAnimationFrame(tick);
-  }
-  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);calm.addEventListener('change',update);
-  if(document.fonts)document.fonts.ready.then(update);
-  update();
-})();
-</script>
-<script>
 // Career path: [role, 4 AI skills to build, 5 roles to target] - edit the words here
 (function(){
   var ROLES=[
-    ["Software Developer", ["LLM APIs & prompting", "Embeddings & RAG", "AI agents & tool calling", "LLM evaluation & deployment"], ["Senior AI Software Engineer", "Generative AI Engineer", "Applied AI Engineer", "AI Platform Engineer", "AI Solutions Architect"]],
-    ["Product Manager", ["Prompt & context engineering", "RAG & AI agents", "AI prototyping & evals", "AI PRD, launch & monitoring"], ["AI Product Manager", "Senior AI Product Manager", "AI Product Owner", "AI Product Lead", "Head of AI Products"]]
+    ["Senior Software Developer", ["LLM APIs & prompting", "Embeddings & RAG", "AI agents & tool calling", "LLM evaluation & deployment"], ["Senior AI Software Engineer", "Generative AI Engineer", "Applied AI Engineer", "AI Platform Engineer", "AI Solutions Architect"]],
+    ["Senior Product Manager", ["Prompt & context engineering", "RAG & AI agents", "AI prototyping & evals", "AI PRD, launch & monitoring"], ["AI Product Manager", "Senior AI Product Manager", "AI Product Owner", "AI Product Lead", "Head of AI Products"]]
   ];
   var root=document.querySelector('.cp'),pick=root.querySelector('.cp__pick'),menu=root.querySelector('.cp__menu'),opts=[].slice.call(menu.children);
   var skills=root.querySelectorAll('.cp__skills span'),goals=root.querySelectorAll('.cp__goals span');
@@ -2125,15 +1995,15 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
     ROLES[now][1].forEach(function(t,i){skills[i].textContent=t});
     ROLES[now][2].forEach(function(t,i){goals[i].textContent=t});
   }
-  // restarts the whole flow: lines to the skills, skills, lines to the roles, roles
-  function play(){root.classList.remove('is-wait','is-out','is-play');void root.offsetWidth;root.classList.add('is-play')}
+  // only when another role is picked: lines to the skills, skills, lines to the roles, roles
+  function play(){root.classList.remove('is-out','is-play');void root.offsetWidth;root.classList.add('is-play')}
   function choose(i){
     toggle(false);pick.focus({preventScroll:true});
     if(i===now)return;
     now=i;
     opts.forEach(function(o,j){o.setAttribute('aria-selected',j===i)});
     pick.firstElementChild.textContent=ROLES[i][0];pick.setAttribute('aria-label','Your role: '+ROLES[i][0]);
-    if(seen)seen.disconnect();clearTimeout(timer);
+    clearTimeout(timer);
     if(calm.matches){fill();return}
     root.classList.remove('is-play');root.classList.add('is-out');
     timer=setTimeout(function(){fill();play()},190);
@@ -2153,32 +2023,6 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
     else if(e.key==='Tab')toggle(false);
   });
   document.addEventListener('click',function(e){if(!menu.hidden&&!pick.parentNode.contains(e.target))toggle(false)});
-  // first run when the diagram comes into view
-  var seen=null;
-  if(!calm.matches&&window.IntersectionObserver){
-    root.classList.add('is-wait');
-    seen=new IntersectionObserver(function(a){if(a[0].isIntersecting){seen.disconnect();play()}},{threshold:.35});
-    seen.observe(root.querySelector('.cp__map'));
-  }
-})();
-</script>
-<script>
-// Program highlights: plays once when it comes into view. ROWS = when each row of cards starts, in seconds
-(function(){
-  var ROWS=[1.05,1.95],root=document.querySelector('.ph'),items=[].slice.call(root.querySelectorAll('[data-a]'));
-  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  root.classList.add('is-ready');
-  var wide=matchMedia('(min-width:1001px)').matches;
-  function show(e){e.classList.add('is-in')}
-  if(wide){
-    items.forEach(function(e){if(e.dataset.i)e.style.setProperty('--d',(ROWS[e.dataset.i>2?1:0]+(e.dataset.i%3)*.08).toFixed(2)+'s')});
-    var o=new IntersectionObserver(function(a){if(a[0].isIntersecting){o.disconnect();items.forEach(show)}},{threshold:.35});
-    o.observe(root.querySelector('.ph__map'));
-  }else{ // small screens: each card plays when it is reached
-    var each=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){each.unobserve(x.target);[].forEach.call(x.target.matches('li')?x.target.children:items.filter(function(e){return !e.dataset.i}),show)}})},{threshold:.3});
-    each.observe(root.querySelector('.ph__top'));
-    [].forEach.call(root.querySelectorAll('.ph__grid li'),function(e){each.observe(e)});
-  }
 })();
 </script>
 <script>
@@ -2264,9 +2108,8 @@ short(true);fit();go();if(document.fonts)document.fonts.ready.then(fit);
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href^="#"]');
   if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  var to=document.getElementById(a.getAttribute('href').slice(1)),people=document.querySelector('.pp'),page=document.documentElement;
+  var to=document.getElementById(a.getAttribute('href').slice(1)),page=document.documentElement;
   if(!to)return;
-  if(people.compareDocumentPosition(to)&4)people.parentNode.dispatchEvent(new Event('finish')); // 4 = the target comes after the people section
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   page.style.scrollBehavior='smooth';
   setTimeout(function(){page.style.scrollBehavior=''},100);
