@@ -94,15 +94,20 @@ body{margin:0;background:#fff}
 @media (max-width:767px){
   .nv__cta{display:none}
   .nv__burger{margin-left:auto}
-  .hr__frame{margin:0;border:0;--w:760px;--pic:430px;--cut:-90px}
-  .hr__tools{right:0;width:100%}
-  .hr__tool{left:16px!important;top:40%!important}.hr__tool:nth-child(2){left:auto!important;right:16px;top:56%!important}.hr__tool:nth-child(3){left:36px!important;top:68%!important}
+  /* phones have their own picture (crowd-phone.webp) with the tool labels already in it; --w is its width, --pic how much of it shows */
+  .hr__frame{margin:0;border:0;--w:min(100vw - 40px,440px);--pic:calc(var(--w)*.9);--cut:calc(var(--w)*-.136)}
+  .hr__box{left:50%;right:auto;height:calc(var(--w)*1.2473);transform:translateX(-50%)}
+  .hr__crowd{-webkit-mask-image:none;mask-image:none}
+  .hr__tools,.hr__lay>*{display:none}
+  .hr__lay{-webkit-mask-image:none;mask-image:none}
+  .hr__lay:before{content:"";position:absolute;left:-150px;top:170px;width:220px;height:420px;background:rgba(77,122,23,.3);mix-blend-mode:screen;filter:blur(60px)} /* soft green glow on the left */
   .hr__copy{display:flex;flex-direction:column;align-items:center;padding-top:44px;text-align:center}
   .hr__copy h1{width:auto}
   .hr__txt{margin-top:12px}
   .hr__acts{flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:360px;margin-top:24px}
   .hr__acts .bt{flex:1 1 140px;width:auto;height:44px}
 }
+@media (min-width:481px) and (max-width:767px){.hr__crowd{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}}
 @media (prefers-reduced-motion:reduce){.nv *,.bt{transition:none!important}}
 
 /* ===== Simulator: starts flat under the heading, cut off by the bottom of the screen; on scroll the heading leaves and the whole video shows with its button ===== */
@@ -890,7 +895,6 @@ select.hl__f option{color:#0a0f14}
   .nv__in{margin-inline:20px;padding:0 16px;border-inline:1px solid rgba(199,199,199,.16)}
   .hr .hr__frame{margin-inline:20px;border:solid rgba(199,199,199,.16);border-width:0 1px;background:#000}
   .hr .hr__copy{z-index:0;padding:52px 8px 0}
-  .hr__copy:before{content:"";position:absolute;z-index:-1;inset:0 0 -80px;background:linear-gradient(#000 calc(100% - 230px),rgba(0,0,0,.88) calc(100% - 150px),rgba(0,0,0,.45) calc(100% - 65px),transparent)}
   .hr h1{--pad:60px}
   .hr .hr__eb{background:none;color:rgba(255,255,255,.7)}
   .hr__txt{display:none} /* no sentence under the heading on phones */
@@ -990,7 +994,7 @@ select.hl__f option{color:#0a0f14}
 
 <section class="hr" aria-labelledby="hr-title">
   <div class="hr__frame">
-    <div class="hr__box" aria-hidden="true"><img class="hr__crowd" src="assets/hero/crowd.webp" width="1714" height="1386" alt="" fetchpriority="high"></div>
+    <div class="hr__box" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="assets/hero/crowd-phone.webp" width="720" height="898"><img class="hr__crowd" src="assets/hero/crowd.webp" width="1714" height="1386" alt="" fetchpriority="high"></picture></div>
     <div class="hr__lay" aria-hidden="true">
       <img class="hr__mid" src="assets/hero/shade-middle.svg" alt="" style="left:-109.800px;top:-442.800px">
       <img class="hr__grid" src="assets/hero/grid-1.svg" alt="" style="left:-144px;top:-100px">
