@@ -4,8 +4,8 @@ window.PM_CURRICULUM=[
 {id:"pm-1",
  title:"AI product fundamentals",
  img:"assets/curriculum/product-manager/product-basics.webp",
- about:"Try the demo chatbot, see where it breaks and how a PM fixes it.",
- build:"A list of gaps to fix in a PRD you wrote.",
+ about:"How AI products differ from normal software: try a demo chatbot, see where its answers break, and learn how a PM fixes them.",
+ build:"A clear list of gaps to fix in a PRD you have written.",
  practice:["1 simulator", "1 quiz", "2 practice tasks"],
  topics:[
   ["The brief", "Welcome to the course, then the CEO’s request and what the PM owns.", []],
@@ -26,8 +26,8 @@ window.PM_CURRICULUM=[
 {id:"pm-3",
  title:"Tokens and AI pricing",
  img:"assets/curriculum/product-manager/tokens-and-pricing.webp",
- about:"Turn tokens into rupees, compare real model prices, and choose cloud or device.",
- build:"A one-line cost estimate for one feature idea.",
+ about:"What AI really costs: turn tokens into rupees, compare real model prices, and choose between the cloud and the user’s device.",
+ build:"A one-line cost estimate for one of your feature ideas.",
  practice:["5 simulators", "1 quiz", "2 practice tasks"],
  topics:[
   ["Token pricing and unit economics", "Cost per chat, nine real models compared, cost per resolved chat, caching and model routing.", ["4 simulators"]],
@@ -36,7 +36,7 @@ window.PM_CURRICULUM=[
 {id:"pm-4",
  title:"Prompt and context engineering",
  img:"assets/curriculum/product-manager/prompt-lab.webp",
- about:"How prompts work behind the scenes, what else the model reads, and the techniques to write them: the system prompt is part of your spec.",
+ about:"How prompts work behind the scenes: what the model reads, how to write it well, and why the system prompt is part of your spec.",
  build:"A system prompt, tested live on customer questions.",
  practice:["6 simulators", "1 quiz", "3 practice tasks"],
  topics:[
@@ -49,7 +49,7 @@ window.PM_CURRICULUM=[
 {id:"pm-5",
  title:"How RAG works",
  img:"assets/curriculum/product-manager/rag.webp",
- about:"How the chatbot finds the right piece of your documents, and where it still fails.",
+ about:"How the chatbot finds the right piece of your documents: chunking, search and grounded answers, and where it can still fail.",
  build:"The top 5 themes from customer interviews, with sources.",
  practice:["6 simulators", "1 quiz", "3 practice tasks"],
  topics:[
@@ -61,8 +61,8 @@ window.PM_CURRICULUM=[
 {id:"pm-6",
  title:"Agentic AI",
  img:"assets/curriculum/product-manager/ai-agents.webp",
- about:"AI agents that use tools and take actions: the agent loop, tool calling, guardrails and human-in-the-loop.",
- build:"A weekly feedback digest in Zapier that lands in your Gmail drafts.",
+ about:"How AI agents use tools and take actions: the agent loop, tool calling, guardrails, and when a person should approve a step.",
+ build:"A weekly feedback digest, saved to your Gmail drafts.",
  practice:["5 simulators", "1 quiz", "3 practice tasks"],
  topics:[
   ["What agentic AI is", "Chatbot vs copilot vs agent, autonomy levels, workflows vs agents, the agent loop, memory and stopping rules.", ["2 simulators"]],
@@ -72,7 +72,7 @@ window.PM_CURRICULUM=[
 {id:"pm-7",
  title:"Choosing the right AI approach",
  img:"assets/curriculum/product-manager/choose-approach.webp",
- about:"How to bring AI into your app: find the right problem, then pick the simplest way to solve it.",
+ about:"How to bring AI into your app: find the right problem, compare the main techniques, and pick the simplest one that solves it.",
  build:"A one-page map of your competitors’ AI features.",
  practice:["3 simulators", "1 quiz", "4 practice tasks"],
  topics:[
@@ -83,7 +83,7 @@ window.PM_CURRICULUM=[
 {id:"pm-8",
  title:"MCP and connectors",
  img:"assets/curriculum/product-manager/mcp-connectors.webp",
- about:"How AI reaches Gmail, Drive, Slack and Jira through one open standard, and how to keep it safe.",
+ about:"How AI reaches Gmail, Drive, Slack and Jira: one open standard, what each part does, and how permissions keep your data safe.",
  build:"A weekly update drafted from your Drive documents.",
  practice:["4 simulators", "1 quiz", "4 practice tasks"],
  topics:[
@@ -94,7 +94,7 @@ window.PM_CURRICULUM=[
 {id:"pm-9",
  title:"AI prototyping",
  img:"assets/curriculum/product-manager/prototype.webp",
- about:"Build a quick working AI prototype, test it with people, and know what it does not prove.",
+ about:"How to test an idea before you invest: write a brief, build a working AI prototype, try it with people, and learn its limits.",
  build:"A small AI prototype and notes from testing it with people.",
  practice:["3 simulators", "1 quiz", "3 practice tasks"],
  topics:[
@@ -105,7 +105,7 @@ window.PM_CURRICULUM=[
 {id:"pm-10",
  title:"Evals: measuring AI quality",
  img:"assets/curriculum/product-manager/evals.webp",
- about:"Measure whether an AI feature is good enough to launch: test sets, graders, an AI judge and a launch bar.",
+ about:"How to know an AI feature is good enough: write pass rules, build a test set, choose graders, and set a clear bar for launch.",
  build:"A 20-question test set and a launch bar for one AI feature.",
  practice:["3 simulators", "1 quiz", "3 practice tasks"],
  topics:[
@@ -116,7 +116,7 @@ window.PM_CURRICULUM=[
 {id:"pm-11",
  title:"AI PRD, launch and monitoring",
  img:"assets/curriculum/product-manager/launch.webp",
- about:"Design for failure, write the AI PRD, launch in stages, and keep watching quality and cost.",
+ about:"How to launch AI with care: design for failure, write the AI PRD, release in stages, and keep watching its quality and cost.",
  build:"An AI PRD, a stop rule and a one-page incident plan.",
  practice:["4 simulators", "1 quiz", "3 practice tasks"],
  topics:[
@@ -128,8 +128,8 @@ window.PM_CURRICULUM=[
 {id:"pm-12",
  title:"Capstone project and pitch",
  img:"assets/curriculum/product-manager/capstone.webp",
- about:"Put your work from every module into one feature pack, and defend it.",
- build:"A full feature pack for one AI feature, and a five-minute pitch.",
+ about:"How it all comes together: turn your work from every module into one feature pack, pitch it, and answer the hard questions.",
+ build:"A full feature pack and a five-minute pitch to defend it.",
  practice:["1 quiz", "4 practice tasks"],
  topics:[
   ["Your feature pack", "One AI feature for your product, from problem to launch plan, then reviewed live.", []],
