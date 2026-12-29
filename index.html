@@ -219,7 +219,7 @@ select.hl__f option{color:#0a0f14}
   .hl__frame{margin-inline:20px}
   .hl__head{height:auto;padding:56px 20px 40px}
   .hl__eyebrow{font-size:12px}
-  .hl__grid{display:flex;flex-direction:column;gap:0}.hl__grid>*{width:100%}.hl__side{order:-1} /* form first, then the photo */
+  .hl__grid{display:flex;flex-direction:column;gap:0}.hl__grid>*{width:100%} /* photo first, then the form */
   .hl__media{max-width:560px;margin:0 auto;aspect-ratio:497/623}
   .hl__form{height:auto;max-width:560px;margin:0 auto;padding:32px 20px 40px}
   .hl__points{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:0;height:auto;padding:0}
@@ -892,8 +892,8 @@ select.hl__f option{color:#0a0f14}
   .hr .hr__copy{z-index:0;padding:52px 8px 0}
   .hr__copy:before{content:"";position:absolute;z-index:-1;inset:0 0 -80px;background:linear-gradient(#000 calc(100% - 230px),rgba(0,0,0,.88) calc(100% - 150px),rgba(0,0,0,.45) calc(100% - 65px),transparent)}
   .hr h1{--pad:60px}
-  .hr .hr__eb{background:none;color:#9db08a}
-  .hr__txt{max-width:none;font-size:min(14px,calc((100vw - 60px)/21));white-space:nowrap} /* always two lines on phones */
+  .hr .hr__eb{background:none;color:rgba(255,255,255,.7)}
+  .hr__txt{display:none} /* no sentence under the heading on phones */
   .hr .hr__facts{order:1;flex-wrap:wrap;gap:16px 0;width:100%;max-width:310px;margin-top:26px}
   .hr .hr__facts li,.hr .hr__facts li:nth-child(2){flex:0 0 50%;padding:0}
   .hr .hr__facts li:nth-child(3){flex-basis:100%}
@@ -1009,7 +1009,7 @@ select.hl__f option{color:#0a0f14}
     <div class="hr__copy">
       <p class="hr__eb">IITM Pravartak certification</p>
       <h1 id="hr-title">Artificial Intelligence<br>Leadership Program</h1>
-      <p class="hr__txt">For <b>8+ year professionals</b> to apply AI<span class="off-m"> in their domain</span> and stay <br class="on-m"><span style="white-space:nowrap">industry-ready</span> with <span style="white-space:nowrap">hands-on</span> simulation.</p>
+      <p class="hr__txt">For <b>8+ year professionals</b> to apply AI in their domain and stay <span style="white-space:nowrap">industry-ready</span> with <span style="white-space:nowrap">hands-on</span> simulation.</p>
       <div class="hr__acts">
         <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
         <a class="bt" href="#syllabus">Download Syllabus</a>
