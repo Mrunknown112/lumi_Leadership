@@ -55,7 +55,7 @@ body{margin:0;background:#fff}
 .hr__copy{position:relative;padding:91px 0 0 41px}
 .hr .hr__eb{width:fit-content;margin:0;background:linear-gradient(182.94deg,#fff 11.6%,#bdf356 107.9%);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
 .hr__copy h1{width:665px;max-width:100%;margin:8px 0 0;background:linear-gradient(98.63deg,#fff 40.78%,#bdf356 100.19%);-webkit-background-clip:text;background-clip:text;color:transparent;font:400 53px/1.3 Poppins,system-ui,sans-serif;letter-spacing:-.04em}
-.hr__txt{max-width:574px;margin:16px 0 0;color:#f6f6f6;font-size:18px;line-height:1.45}
+.hr__txt{max-width:520px;margin:16px 0 0;color:#f6f6f6;font-size:18px;line-height:1.45}
 .hr__txt b{color:#fff;font-weight:600}
 .hr__acts{display:flex;align-items:center;gap:16px;margin-top:30px}
 .hr__acts .bt--go{width:200px;height:43px;background-image:linear-gradient(188.18deg,#d4ff72 -24.5%,#a3e635 50.6%,#78c928 119.1%)}
@@ -710,7 +710,7 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:767px){
   /* left aligned, two lines, or one line where the whole heading fits. --w = width of the longest line in em: 32px, or smaller only if that line would not fit */
   .hr h1,.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(32px,calc((100vw - var(--pad,36px))/var(--w,12)))!important;line-height:1.15!important;text-align:left!important;white-space:nowrap}
-  .hr h1{--w:12.65;--pad:42px}
+  .hr h1{--w:10.6;--pad:42px}
   .sm h2{--w:12.49;--pad:42px}
   /* tall phone video: always fits on the screen below the navbar */
   .sm{--vw:min(100vw - 40px,360px,(100svh - 104px)*.532)}
@@ -752,7 +752,7 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:600px){.ph .ph__grid li+li:before{content:"";position:absolute;left:-50vw;top:-22px;width:200vw;height:1px;background:rgba(199,199,199,.1)}}
 
 /* white sections: one word of the heading in green */
-.hl h2 em,.sc h2 em,.wk h2 em,.cu h2 em,.mt h2 em,.bn h2 em,.hb h2 em,.fe h2 em,.qa h2 em{padding-bottom:.12em;background:linear-gradient(184.7deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
+.hl h2 em,.ab h2 em,.sc h2 em,.wk h2 em,.cu h2 em,.mt h2 em,.bn h2 em,.hb h2 em,.fe h2 em,.qa h2 em{padding-bottom:.12em;background:linear-gradient(184.7deg,#91d52c -7.5%,#4c6f17 90.8%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal}
 
 /* letter spacing of every section heading: -2px, and in proportion to the smaller size on phones */
 @media (min-width:768px){.hr h1,.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{letter-spacing:-2px!important}}
@@ -1009,8 +1009,8 @@ select.hl__f option{color:#0a0f14}
     </div>
     <div class="hr__copy">
       <p class="hr__eb">IITM Pravartak certification</p>
-      <h1 id="hr-title">Work Smarter. Move Faster<br>AI Leadership Program</h1>
-      <p class="hr__txt">Designed for <b>8+ years Experienced Professionals</b> to turn AI opportunities into business strategies through hands-on simulations.</p>
+      <h1 id="hr-title">Artificial Intelligence<br>Leadership Program</h1>
+      <p class="hr__txt">Designed for <b>8+ years experienced professionals</b> to upgrade domain skills with AI and stay industry-ready.</p>
       <div class="hr__acts">
         <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
         <a class="bt" href="#syllabus">Download Syllabus</a>
@@ -1092,7 +1092,7 @@ select.hl__f option{color:#0a0f14}
 <section class="ab" id="program" aria-labelledby="ab-title">
   <div class="ab__frame">
     <p class="ab__eb">Program overview</p>
-    <h2 id="ab-title">About this Program</h2>
+    <h2 id="ab-title">About this <em>Program</em></h2>
     <div class="ab__row">
       <article class="ab__col">
         <h3>Visual Simulator</h3>
