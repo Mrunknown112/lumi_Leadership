@@ -42,7 +42,7 @@
   '<select class="f" name="profile" aria-label="Current Profile" required><option value="" disabled selected hidden>Current Profile</option>'+options(['Tech','Non-tech'])+'</select>'+
   '<select class="f" name="experience" aria-label="Years of experience" required><option value="" disabled selected hidden>Years of experience</option>'+options(['2+ years','5+ years','10+ years','15+ years'])+'</select>'+
   '<select class="f" name="course" aria-label="Select Course" required><option value="" disabled selected hidden>Select Course</option>'+options(Object.keys(SYLLABUS))+'</select></div>'+
-  '<div class="code"><span>Have a Coupon code? <button type="button">Redeem</button></span><input class="f" name="coupon" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off" hidden></div>'+
+  '<div class="code"><span>Have a coupon code? <button type="button">Redeem</button></span><input class="f" name="coupon" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off" hidden></div>'+
   '<button class="go" type="submit"></button>'+
   '<p class="legal">By registering, I agree to be contacted via phone, SMS, or email for offers &amp; products, even if I am on a DNC/NDNC list</p></form>'+
   '<div class="done" tabindex="-1" hidden><h2></h2><p></p><a class="go" target="_blank" rel="noopener">Open syllabus</a></div>'+
