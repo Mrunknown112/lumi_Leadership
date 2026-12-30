@@ -29,6 +29,7 @@
   '.go:hover{background:#26282a}.x:focus-visible,.go:focus-visible,.code button:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}'+
   '.legal{color:#aaa;font-size:12px;line-height:16px;text-align:center}'+
   '.done{text-align:center}.done h2{color:#171717;font:500 28px/1.2 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}.done p{margin-top:10px}.done a:not(.go){color:#4c6f17;white-space:nowrap}.done .go{margin:24px 0 0}'+
+  '@media (max-height:760px){.fields{gap:12px}}'+ // short screens: the whole form stays in view
   '[hidden]{display:none!important}'+
   '@media (prefers-reduced-motion:no-preference){dialog[open]{animation:up .28s cubic-bezier(.22,.8,.2,1)}dialog[open]::backdrop{animation:in .2s}}'+
   '@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes in{from{opacity:0}}'+
@@ -39,7 +40,8 @@
   '<input class="f" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" required>'+
   '<div class="tel"><select class="f" name="country" aria-label="Country code"><option value="+91" selected>🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+971">🇦🇪 +971</option><option value="+65">🇸🇬 +65</option></select>'+
   '<input class="f" type="tel" name="phone" placeholder="Mobile Number" aria-label="Mobile Number" autocomplete="tel-national" inputmode="numeric" required></div>'+
-  '<select class="f" name="profile" aria-label="Current Profile" required><option value="" disabled selected hidden>Current Profile</option>'+options(['Tech','Non-tech'])+'</select>'+
+  '<select class="f" name="profile" aria-label="Current Domain" required><option value="" disabled selected hidden>Current Domain</option>'+options(['Tech','Non-tech'])+'</select>'+
+  '<select class="f" name="role" aria-label="Job Area" required><option value="" disabled selected hidden>Job Area</option>'+options(['Software Development','HR','Marketing','Product &amp; Program','Operations','Finance','Other'])+'</select>'+
   '<select class="f" name="experience" aria-label="Years of experience" required><option value="" disabled selected hidden>Years of experience</option>'+options(['2+ years','5+ years','10+ years','15+ years'])+'</select>'+
   '<select class="f" name="course" aria-label="Select Course" required><option value="" disabled selected hidden>Select Course</option>'+options(Object.keys(SYLLABUS))+'</select></div>'+
   '<div class="code"><span>Have a coupon code? <button type="button">Redeem</button></span><input class="f" name="coupon" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off" hidden></div>'+
