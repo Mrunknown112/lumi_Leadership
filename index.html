@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Leadership Program | HCL GUVI</title>
+<title>AI Leadership Programme | HCL GUVI</title>
 <style>
 @font-face{font-family:Jones;src:url(assets/leadership/fonts/Jones-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Jones;src:url(assets/leadership/fonts/Jones-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -712,25 +712,25 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:767px){
   /* left aligned, two lines, or one line where the whole heading fits. --w = width of the longest line in em: 32px, or smaller only if that line would not fit */
   .hr h1,.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(32px,calc((100vw - var(--pad,36px))/var(--w,12)))!important;line-height:1.15!important;text-align:left!important;white-space:nowrap}
-  .hr h1{--w:10.6;--pad:42px}
+  .hr h1{--w:11.1;--pad:42px}
   .sm h2{--w:12.49;--pad:42px}
   /* tall phone video: always fits on the screen below the navbar */
   .sm{--vw:min(100vw - 40px,360px,(100svh - 104px)*.532)}
   .sm .sm__video{aspect-ratio:694/1304;border-radius:14px}
-  .hl .hl__title{--w:10.7;--pad:84px;margin-inline:0!important}
+  .hl .hl__title{--w:11.1;--pad:84px;margin-inline:0!important}
   .hl__who{padding:14px 16px 16px}.hl__who b{font-size:22px;line-height:28px}.hl__who span{font-size:14px;line-height:21px}.hl .hl__who p{margin-top:3px;font-size:13px}
-  .ab h2{--w:10.3}
+  .ab h2{--w:11.3}
   .sc h2{--w:10.76}
   .wk .wk__title{--w:8.7;--pad:78px}
   .cu h2{--w:10.75}
   .cu .cu__tabs{justify-content:flex-start;padding-inline:16px}.cu .cu__top h2{margin-inline:16px}
   .cp h2{--w:10.81}
-  .ct h2{--w:9.3;margin-inline:0!important}
-  .ph h2{--w:10.78;margin-inline:0}
+  .ct h2{--w:10.95;margin-inline:0!important}
+  .ph h2{--w:12.15;margin-inline:0}
   .bn h2{--w:8.75}
-  .mt h2{--w:8.51}
+  .mt h2{--w:8.7}
   .hb h2{--w:11.92}
-  .fe h2{--w:7.2}
+  .fe h2{--w:8.6}
   .qa h2{--w:7.01}
   .hl .hl__eyebrow,.ab .ab__eb,.sc .sc__eb,.wk .wk__eyebrow,.cu .cu__eb,.cp .cp__eb,.ct .ct__eyebrow,.ph .ph__eb,.bn .bn__eb,.mt .mt__eb,.hb .hb__eb,.fe .fe__eb,.qa .qa__eb,.sm__head>p{text-align:left!important}
   .cu .cu__eb,.ct .ct__eyebrow,.ct h2,.bn .bn__eb,.mt .mt__eb,.qa .qa__eb{padding-inline:16px!important}
@@ -799,7 +799,7 @@ select.hl__f option{color:#0a0f14}
 @keyframes ab-drag{0%,12%,100%{transform:none}48%,62%{transform:translateX(42px)}}
 @keyframes ab-fill{0%,12%,100%{transform:none}48%,62%{transform:scaleX(1.404)}}
 .ab__fact{background:#fff}
-@media (min-width:1041px){.ab__art{height:225px}}
+@media (min-width:1041px){.ab__art{height:225px}.ab__fact{box-sizing:border-box;min-height:108px}} /* the three divider lines stay level */
 @media (max-width:1040px){
   .ab__row{grid-template-columns:1fr;max-width:620px}
   .ab__col+.ab__col{border-left:0;border-top:1px solid #ebedf0}
@@ -864,6 +864,7 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:767px){.sc__frame{padding:56px 16px}.sc__pair{grid-template-columns:1fr;max-width:520px;margin:32px auto 0}.sc__body{padding:20px}.sc h3{font-size:22px}}
 /* ===== One title style: Jones Medium 48px, -2% letter spacing. On narrower screens it shrinks just enough for the longest title to stay on one line ===== */
 @media (min-width:768px){.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(48px,calc((100vw - 84px)/21.9))!important;font-weight:500!important;letter-spacing:-.02em!important}}
+@media (min-width:768px){.ab .ab__frame h2{font-size:min(48px,calc((100vw - 84px)/22.9))!important}} /* longest heading: stays on one line */
 /* the small line and the title are the same distance apart in every section; white titles are drawn thinner so they do not look bolder than the black ones */
 .ct .ct__frame h2,.ph .ph__frame h2,.ct .ct__eyebrow,.ph .ph__eb{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media (min-width:1101px){.hl .hl__title{margin-top:7px!important}.sm .sm__head h2,.wk .wk__title{margin-top:7px}.cu .cu__top h2{margin-top:11px}.cp .cp__frame h2,.ph .ph__frame h2,.bn .bn__frame h2{margin-top:13px}}
@@ -960,6 +961,7 @@ select.hl__f option{color:#0a0f14}
 @media (min-width:1101px){
   .hr .hr__copy{display:flex;flex-direction:column;align-items:flex-start;width:fit-content;padding:104px 0 0 clamp(35px,50vw - 530px,90px)}
   .hr .hr__copy h1{width:12.55em;margin:15px 0 -.12em;padding-bottom:.12em;font-size:clamp(53px,53px + (100vw - 1101px)*.05,60px);line-height:1.25}
+  .hr .hr__tool--lg{top:47%!important} /* Claude tag: below the end of the heading */
   .hr .hr__txt{margin-top:36px}.hr .hr__acts{margin-top:30px}.hr .hr__facts{margin-top:40px}
   .hr .hr__fees{margin-left:4px;padding:8px}
   .hr .hr__facts{padding-top:4px}
@@ -1035,8 +1037,8 @@ select.hl__f option{color:#0a0f14}
     </div>
     <div class="hr__copy">
       <p class="hr__eb">IITM Pravartak certification</p>
-      <h1 id="hr-title">Artificial Intelligence<br>Leadership Program</h1>
-      <p class="hr__txt">For <b>8+ year professionals</b> to apply AI in their domain and stay <span style="white-space:nowrap">industry-ready</span> with <span style="white-space:nowrap">hands-on</span> simulation.</p>
+      <h1 id="hr-title">Artificial Intelligence<br>Leadership Programme</h1>
+      <p class="hr__txt">For <b>8+ year professionals</b> to leverage AI, enhance workplace impact and stay <span style="white-space:nowrap">industry-ready</span>.</p>
       <div class="hr__acts">
         <a class="bt bt--go" href="#enroll">Apply Now <img src="assets/hero/arrow-right.svg" width="11.09" height="9.32" alt=""></a>
         <a class="bt" href="#syllabus">Download Syllabus</a>
@@ -1055,14 +1057,14 @@ select.hl__f option{color:#0a0f14}
   <div class="hl__frame">
     <div class="hl__head">
       <p class="hl__eyebrow">Hear From Our Leadership</p>
-      <h2 class="hl__title" id="hl-title">Transform Traditional <br class="on-m">Learning for the <em>Future</em></h2>
+      <h2 class="hl__title" id="hl-title">Transform Your <br class="on-m">Workplace with <em>AI Skills</em></h2>
     </div>
 
     <div class="hl__grid">
       <!-- Put the YouTube video ID in data-yt to show the play button -->
       <div class="hl__media" data-yt="">
         <img src="assets/hero/portrait.webp" width="2112" height="1802" alt="Arunprakash M, Founder and CEO of HCL GUVI">
-        <div class="hl__who"><b>Arunprakash M</b><span>Founder &amp; CEO, HCL GUVI</span><p>Learn AI the futuristic way with GUVI. Practise on live simulations instead of only watching videos.</p></div>
+        <div class="hl__who"><b>Arunprakash M</b><span>Founder &amp; CEO, HCL GUVI</span><p>Learn AI the futuristic way with HCL GUVI. Practise on live simulations instead of only watching videos.</p></div>
         <button class="hl__play" type="button" hidden><span><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0v16l14-8z" fill="currentColor"/></svg>Watch video</span></button>
       </div>
 
@@ -1091,7 +1093,7 @@ select.hl__f option{color:#0a0f14}
             </select>
             <select class="hl__f" name="role" aria-label="Job Area" required>
               <option value="" disabled selected hidden>Job Area</option>
-              <option>Software Development</option><option>HR</option><option>Marketing</option><option>Product &amp; Program</option><option>Operations</option><option>Finance</option><option>Other</option>
+              <option>Software Development</option><option>HR</option><option>Marketing</option><option>Product &amp; Programme</option><option>Operations</option><option>Finance</option><option>Other</option>
             </select>
             <select class="hl__f" name="experience" aria-label="Years of experience" required>
               <option value="" disabled selected hidden>Years of experience</option>
@@ -1099,17 +1101,17 @@ select.hl__f option{color:#0a0f14}
             </select>
           </div>
           <button class="hl__submit" type="submit">Apply Now</button>
-          <p class="hl__urgent">Admission closes soon... Limited seats</p>
-          <p class="hl__legal">By registering, I agree to be contacted via phone, SMS or email for offers &amp; products, even if I am on a DNC/NDNC list</p>
+          <p class="hl__urgent">Admissions Closing Soon! Limited Seats Available.</p>
+          <p class="hl__legal">By registering, I agree to be contacted via phone, SMS or email, even if registered under DND/NDNC.</p>
         </form>
       </div>
 
     </div>
 
     <ul class="hl__points">
-      <li><b>Self-paced</b><span>Course program</span></li>
+      <li><b>Self-paced</b><span>Course programme</span></li>
       <li><b>Visual Simulator</b><span>Learning format</span></li>
-      <li><b>10+ AI Courses</b><span>Free with the program</span></li>
+      <li><b>10+ AI Courses</b><span>Free with the programme</span></li>
       <li><b>IITM Pravartak &amp; HCL GUVI</b><span>Dual Certification</span></li>
     </ul>
   </div>
@@ -1117,16 +1119,15 @@ select.hl__f option{color:#0a0f14}
 
 <section class="ab" id="program" aria-labelledby="ab-title">
   <div class="ab__frame">
-    <p class="ab__eb">Program overview</p>
-    <h2 id="ab-title">About this <em>Program</em></h2>
+    <p class="ab__eb">Programme overview</p>
+    <h2 id="ab-title">How This Programme <br class="on-m">Strengthens <em>Your Career</em></h2>
     <div class="ab__row">
       <article class="ab__col">
-        <h3>Visual Simulator</h3>
+        <h3>35+ Visual Simulators</h3>
         <div class="ab__body"><div class="ab__in">
-        <p class="ab__fact"><strong>35+</strong><span>simulators in <b>each role’s curriculum</b></span></p>
+        <p class="ab__fact"><strong>Explore</strong><span>Interactive simulators for <b>role-specific AI learning.</b></span></p>
         <ul>
-          <li><b>Learn by Trying:</b> Change an input, watch the result move and understand the idea before you use it.</li>
-          <li><b>Safe to Practise:</b> Make mistakes and try again as often as you like, right in your browser.</li>
+          <li><b>Learn by Doing:</b> Experiment with inputs, grasp concepts and build practical AI skills.</li>
         </ul>
         <svg class="ab__art" viewBox="0 0 323 225" role="img" aria-label="A simulator card where a mouse drags a slider">
           <defs>
@@ -1157,10 +1158,9 @@ select.hl__f option{color:#0a0f14}
       <article class="ab__col">
         <h3>Project-Based Learning</h3>
         <div class="ab__body"><div class="ab__in">
-        <p class="ab__fact"><strong>Build</strong><span>your AI skills with <b>real-world projects</b></span></p>
+        <p class="ab__fact"><strong>Build</strong><span>AI skills through <b>real-world projects.</b></span></p>
         <ul>
-          <li><b>Build or Automate:</b> Use the simulator to learn how to build an AI tool or automate a workflow.</li>
-          <li><b>The Module Is the Project:</b> Read a short lesson, then build it step by step on the simulator.</li>
+          <li><b>Build &amp; Automate:</b> Apply concepts to create AI tools and automate workplace workflows.</li>
         </ul>
         <svg class="ab__art" viewBox="0 0 323 225" role="img" aria-label="Project building blocks joined to an AI block">
           <path d="M8 .5H315" stroke="#d3d7da" stroke-dasharray="4 4"/>
@@ -1175,12 +1175,11 @@ select.hl__f option{color:#0a0f14}
         </div></div>
       </article>
       <article class="ab__col">
-        <h3>Weekend Mentor Session</h3>
+        <h3>Weekend Mentor Sessions</h3>
         <div class="ab__body"><div class="ab__in">
-        <p class="ab__fact"><strong>Live</strong><span>weekend sessions with <b>industry mentors</b></span></p>
+        <p class="ab__fact"><strong>Live</strong><span>Sessions with <b>industry experts as mentors.</b></span></p>
         <ul>
-          <li><b>Get Your Questions Answered:</b> Bring your doubts from the week and clear them live with a mentor.</li>
-          <li><b>Learn from Your Mentor:</b> See how your mentor uses AI at work, and get advice for your own role.</li>
+          <li><b>Learn &amp; Grow:</b> Resolve doubts, gain expert insights and explore real-world AI applications.</li>
         </ul>
         <svg class="ab__art" viewBox="0 0 323 225" role="img" aria-label="A learner and a professional linked together">
           <path d="M8 .5H315" stroke="#d3d7da" stroke-dasharray="4 4"/>
@@ -1240,7 +1239,7 @@ select.hl__f option{color:#0a0f14}
 
 <section class="sc" id="paths" aria-labelledby="sc-title">
   <div class="sc__frame">
-    <p class="sc__eb"><span class="off-m">One program, shaped around your role</span><span class="on-m">Your role</span></p>
+    <p class="sc__eb"><span class="off-m">One programme, shaped around your role</span><span class="on-m">Your role</span></p>
     <h2 id="sc-title">Select your <em>career</em> path</h2>
     <div class="sc__pair">
       <article id="path-software-developer" class="sc__card">
@@ -1248,7 +1247,7 @@ select.hl__f option{color:#0a0f14}
         <div class="sc__body">
           <h3>Senior Software Developer</h3>
           <p class="sc__text">Build real-world applications, master modern technologies, and develop the skills to become a professional software developer.</p>
-          <a class="sc__go" href="software-developer/index.html" aria-label="Explore Program: Senior Software Developer">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="sc__go" href="software-developer/index.html" aria-label="Explore Programme: Senior Software Developer">Explore Programme<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
       <article id="path-product-manager" class="sc__card">
@@ -1256,7 +1255,7 @@ select.hl__f option{color:#0a0f14}
         <div class="sc__body">
           <h3>Senior Product Manager</h3>
           <p class="sc__text">Learn to identify problems, define product strategies, collaborate with teams, and build meaningful digital products.</p>
-          <a class="sc__go" href="product-manager/index.html" aria-label="Explore Program: Senior Product Manager">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="sc__go" href="product-manager/index.html" aria-label="Explore Programme: Senior Product Manager">Explore Programme<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
     </div>
@@ -1317,7 +1316,7 @@ select.hl__f option{color:#0a0f14}
 <section class="mt" id="mentors" aria-labelledby="mt-title">
   <div class="mt__frame">
     <p class="mt__eb">Mentor support</p>
-    <h2 id="mt-title">Top 1% Industry <br class="on-m"><em>Experts</em> Teach You</h2>
+    <h2 id="mt-title">Learn from Top 1% <br class="on-m">Industry <em>Experts</em></h2>
     <!-- Sample content: replace each card's photo, name, job and company. Cards 4 to 6 repeat the first three. -->
     <ul class="mt__row" tabindex="0" aria-label="Mentors">
       <li class="mt__card">
@@ -1369,18 +1368,18 @@ select.hl__f option{color:#0a0f14}
 
 <section class="ct" id="certification" aria-labelledby="ct-title">
   <div class="ct__frame">
-    <p class="ct__eyebrow">Dual certification</p>
-    <h2 id="ct-title">A Certificate <br class="on-m">that Opens Doors</h2>
+    <p class="ct__eyebrow">Dual certifications</p>
+    <h2 id="ct-title">Strengthen Your <br class="on-m">Professional Credentials</h2>
     <ul class="ct__pair">
       <li class="ct__item">
         <h3>IITM Pravartak Certification</h3>
-        <p>Earn an AI Leadership Program certificate from IITM Pravartak and HCL GUVI.</p>
-        <div class="ct__pic"><img src="assets/certificates/iitm-pravartak.png" width="834" height="589" loading="lazy" alt="Sample IITM Pravartak and HCL GUVI certificate for the AI Leadership Program"></div>
+        <p>Earn an AI Leadership Programme certificate recognised by IITM Pravartak and HCL GUVI.</p>
+        <div class="ct__pic"><img src="assets/certificates/iitm-pravartak.png" width="834" height="589" loading="lazy" alt="Sample IITM Pravartak and HCL GUVI certificate for the AI Leadership Programme"></div>
       </li>
       <li class="ct__item">
         <h3>HCL GUVI Certification</h3>
-        <p>Earn a program completion certificate showcasing your AI Leadership learning.</p>
-        <div class="ct__pic has-shadow"><img src="assets/certificates/guvi-ai-leadership.png" width="876" height="638" loading="lazy" alt="Sample HCL GUVI Certificate of Completion for the AI Leadership Program"></div>
+        <p>Earn an additional certificate recognising your AI skills and programme completion.</p>
+        <div class="ct__pic has-shadow"><img src="assets/certificates/guvi-ai-leadership.png" width="876" height="638" loading="lazy" alt="Sample HCL GUVI Certificate of Completion for the AI Leadership Programme"></div>
       </li>
     </ul>
   </div>
@@ -1389,7 +1388,7 @@ select.hl__f option{color:#0a0f14}
 <section class="ph" id="highlights" aria-labelledby="ph-title">
   <div class="ph__frame">
     <p class="ph__eb">What’s included</p>
-    <h2 id="ph-title">Our Program Highlights</h2>
+    <h2 id="ph-title">Our Programme Highlights</h2>
     <div class="ph__map">
       <span class="ph__v" style="--x:28.5"></span><span class="ph__v" style="--x:307"></span><span class="ph__v" style="--x:364.5"></span><span class="ph__v" style="--x:643.5"></span><span class="ph__v" style="--x:701"></span><span class="ph__v" style="--x:979.5"></span>
       <b class="ph__h" style="--y:9"></b><b class="ph__h" style="--y:59"></b><b class="ph__h" style="--y:66"></b><b class="ph__h" style="--y:179"></b><b class="ph__h" style="--y:222"></b><b class="ph__h" style="--y:272"></b><b class="ph__h" style="--y:279"></b><b class="ph__h" style="--y:392"></b>
@@ -1400,19 +1399,19 @@ select.hl__f option{color:#0a0f14}
         </li>
         <li>
           <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Alumni Meet</span></h3>
-          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/campus.svg" alt=""></span><p>Meet alumni who use AI in big companies.</p></div>
+          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/campus.svg" alt=""></span><p>Connect with alumni applying AI at leading companies.</p></div>
         </li>
         <li>
-          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Live Sessions with Experts</span></h3>
-          <div class="ph__card"><span class="ph__tile"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/live.svg" alt=""></span><p>Interact and learn from industry experts.</p></div>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Live Expert Sessions</span></h3>
+          <div class="ph__card"><span class="ph__tile"><img src="assets/highlights/tile-lines.svg" alt=""><img src="assets/highlights/live.svg" alt=""></span><p>Interact with and learn from industry experts.</p></div>
         </li>
         <li>
-          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>AI Mock Interview</span></h3>
+          <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>AI Mock Interviews</span></h3>
           <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/interview.svg" alt=""></span><p>Practise interviews and boost confidence.</p></div>
         </li>
         <li>
           <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>Customised Curriculum</span></h3>
-          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/curriculum.svg" alt=""></span><p>Learn with a curriculum tailored to your goals.</p></div>
+          <div class="ph__card"><span class="ph__tile"><img class="full" src="assets/highlights/curriculum.svg" alt=""></span><p>Learn through a curriculum tailored to your goals.</p></div>
         </li>
         <li>
           <h3 class="ph__name"><span class="ph__star"><img src="assets/highlights/star-dark.svg" alt=""></span><span>AI Buddy Assistance</span></h3>
@@ -1528,11 +1527,11 @@ select.hl__f option{color:#0a0f14}
 <section class="fe" id="pricing" aria-labelledby="fe-title">
   <div class="fe__frame">
     <p class="fe__eb">EMI options available</p>
-    <h2 id="fe-title"><span class="on-m">Program </span><em>Pricing</em></h2>
+    <h2 id="fe-title"><span class="on-m">Programme </span><em>Pricing</em></h2>
     <div class="fe__card">
       <div class="fe__glow" aria-hidden="true"><span><img src="assets/pricing/glow.svg" alt=""></span></div>
       <div class="fe__fee">
-        <p class="fe__label">Program fee</p>
+        <p class="fe__label">Programme fee</p>
         <p class="fe__now">₹1,19,999</p>
         <p class="fe__was"><s aria-label="Earlier price ₹2,39,999">₹2,39,999</s> <span>EMI options start @ ₹5,499</span></p>
         <a class="fe__go" href="#enroll">Apply Now</a>
@@ -1543,12 +1542,12 @@ select.hl__f option{color:#0a0f14}
           <li><img src="assets/pricing/spark.svg" alt="">Dual Certification</li>
           <li><img src="assets/pricing/spark.svg" alt="">₹25,000 Worth of AI Courses for Free</li>
           <li><img src="assets/pricing/spark.svg" alt="">Build Real AI Projects</li>
-          <li><img src="assets/pricing/spark.svg" alt="">Self-paced Program</li>
+          <li><img src="assets/pricing/spark.svg" alt="">Self-paced Programme</li>
           <li><img src="assets/pricing/spark.svg" alt="">AI Buddy Assistance</li>
           <li><img src="assets/pricing/spark.svg" alt="">Live Sessions with Industry Experts</li>
           <li><img src="assets/pricing/spark.svg" alt="">Customised Curriculum for Each Role</li>
         </ul>
-        <div class="fe__call"><span>Connect with our Program Counselor</span><a href="tel:+919736097320"><img src="assets/pricing/call.svg" width="20" height="20" alt="">+91 9736097320</a></div>
+        <div class="fe__call"><span>Connect with our Programme Counselor</span><a href="tel:+919736097320"><img src="assets/pricing/call.svg" width="20" height="20" alt="">+91 9736097320</a></div>
       </div>
     </div>
   </div>
@@ -1600,26 +1599,26 @@ select.hl__f option{color:#0a0f14}
     <p class="qa__eb">FAQs</p>
     <h2 id="qa-title">Answers to <br class="on-m">Your <em>Questions</em></h2>
     <div class="qa__tabs" role="tablist" aria-label="Question topics">
-      <button type="button" role="tab" id="qa-t0" aria-controls="qa-p0" aria-selected="true">Program</button>
+      <button type="button" role="tab" id="qa-t0" aria-controls="qa-p0" aria-selected="true">Programme</button>
       <button type="button" role="tab" id="qa-t1" aria-controls="qa-p1" aria-selected="false" tabindex="-1">Learning</button>
       <button type="button" role="tab" id="qa-t2" aria-controls="qa-p2" aria-selected="false" tabindex="-1">Certificates</button>
       <button type="button" role="tab" id="qa-t3" aria-controls="qa-p3" aria-selected="false" tabindex="-1">Pricing</button>
     </div>
     <div class="qa__list" role="tabpanel" id="qa-p0" aria-labelledby="qa-t0">
       <details name="qa-0">
-        <summary>Who is this program for?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <summary>Who is this programme for?<img src="assets/faq/chevron.svg" alt=""></summary>
         <p>Professionals with 8+ years of experience who want to use AI in the role they already have: HR, marketing, product, operations and finance managers, and senior software developers. The curriculum is customised for each role.</p>
       </details>
       <details name="qa-0">
         <summary>Do I need to know coding before I join?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>It depends on your role. The senior software developer curriculum is hands-on and expects Python basics. For any other role, ask our program counselor what to know before you start: <a href="tel:+919736097320">+91 9736097320</a>.</p>
+        <p>It depends on your role. The senior software developer curriculum is hands-on and expects Python basics. For any other role, ask our programme counselor what to know before you start: <a href="tel:+919736097320">+91 9736097320</a>.</p>
       </details>
       <details name="qa-0">
         <summary>How is this different from other AI courses?<img src="assets/faq/chevron.svg" alt=""></summary>
         <p>You learn by doing. In the visual simulator you change an input, watch the result move and understand the idea before you use it. Then you apply it by building real AI projects.</p>
       </details>
       <details name="qa-0">
-        <summary>Will this program help me move into an AI role?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <summary>Will this programme help me move into an AI role?<img src="assets/faq/chevron.svg" alt=""></summary>
         <p>It builds the AI skills that roles in your field ask for, and AI mock interviews help you practise talking about them. Your result also depends on your experience and the job market, so we do not promise a job or a promotion. See the <a href="#career">career path for your role</a>.</p>
       </details>
     </div>
@@ -1633,7 +1632,7 @@ select.hl__f option{color:#0a0f14}
         <p>The senior software developer curriculum has about 57 hours of lessons, practice and projects. You choose how to spread them over your weeks. The <a href="#curriculum">curriculum</a> shows the hours for every module.</p>
       </details>
       <details name="qa-1">
-        <summary>What will I build during the program?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <summary>What will I build during the programme?<img src="assets/faq/chevron.svg" alt=""></summary>
         <p>Senior software developers build an HR policy assistant that answers from company documents, a voice helpline, an AI agent that reviews code, and a secure version that is ready to launch.</p>
       </details>
       <details name="qa-1">
@@ -1644,11 +1643,11 @@ select.hl__f option{color:#0a0f14}
     <div class="qa__list" role="tabpanel" id="qa-p2" aria-labelledby="qa-t2" hidden>
       <details name="qa-2">
         <summary>Which certificates will I get?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>Two: an AI Leadership Program certificate from IITM Pravartak and HCL GUVI, and a program completion certificate from HCL GUVI. You can see a <a href="#certification">sample of both</a>.</p>
+        <p>Two: an AI Leadership Programme certificate from IITM Pravartak and HCL GUVI, and a programme completion certificate from HCL GUVI. You can see a <a href="#certification">sample of both</a>.</p>
       </details>
       <details name="qa-2">
         <summary>When will I receive them?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>Both certificates come after you complete the program. For the exact dates, call <a href="tel:+919736097320">+91 9736097320</a>.</p>
+        <p>Both certificates come after you complete the programme. For the exact dates, call <a href="tel:+919736097320">+91 9736097320</a>.</p>
       </details>
       <details name="qa-2">
         <summary>Can I add them to my resume and LinkedIn?<img src="assets/faq/chevron.svg" alt=""></summary>
@@ -1656,17 +1655,17 @@ select.hl__f option{color:#0a0f14}
       </details>
       <details name="qa-2">
         <summary>What are the free AI courses?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>You get 10+ extra AI courses, worth ₹25K, at no added cost when you join. Use them to keep learning alongside the main program. <a href="#bundle">See the courses</a>.</p>
+        <p>You get 10+ extra AI courses, worth ₹25K, at no added cost when you join. Use them to keep learning alongside the main programme. <a href="#bundle">See the courses</a>.</p>
       </details>
     </div>
     <div class="qa__list" role="tabpanel" id="qa-p3" aria-labelledby="qa-t3" hidden>
       <details name="qa-3">
-        <summary>What is the program fee?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>The program fee is ₹1,19,999, reduced from ₹2,39,999. The <a href="#pricing">pricing section</a> always shows the current fee.</p>
+        <summary>What is the programme fee?<img src="assets/faq/chevron.svg" alt=""></summary>
+        <p>The programme fee is ₹1,19,999, reduced from ₹2,39,999. The <a href="#pricing">pricing section</a> always shows the current fee.</p>
       </details>
       <details name="qa-3">
         <summary>Can I pay in instalments?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>Yes. EMI options start at ₹5,499. Our program counselor can explain the plans and what you need to apply: <a href="tel:+919736097320">+91 9736097320</a>.</p>
+        <p>Yes. EMI options start at ₹5,499. Our programme counselor can explain the plans and what you need to apply: <a href="tel:+919736097320">+91 9736097320</a>.</p>
       </details>
       <details name="qa-3">
         <summary>What does the fee include?<img src="assets/faq/chevron.svg" alt=""></summary>
@@ -1674,15 +1673,15 @@ select.hl__f option{color:#0a0f14}
       </details>
       <details name="qa-3">
         <summary>How do I apply?<img src="assets/faq/chevron.svg" alt=""></summary>
-        <p>Fill in the <a href="#enroll">application form</a> and our team will contact you. If you want to talk first, call our program counselor on <a href="tel:+919736097320">+91 9736097320</a>.</p>
+        <p>Fill in the <a href="#enroll">application form</a> and our team will contact you. If you want to talk first, call our programme counselor on <a href="tel:+919736097320">+91 9736097320</a>.</p>
       </details>
     </div>
   </div>
 </section>
 
-<aside class="gb" aria-label="Apply for the program">
+<aside class="gb" aria-label="Apply for the programme">
   <div class="gb__in">
-    <p>Master AI skills for your role with this program</p>
+    <p>Master AI skills for your role with this programme</p>
     <div class="gb__go">
       <a class="gb__a" href="#enroll">Apply Now<img src="assets/faq/arrow.svg" alt=""></a>
       <a class="gb__b" href="#syllabus">Download Syllabus</a>
