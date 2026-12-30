@@ -835,6 +835,8 @@ select.hl__f option{color:#0a0f14}
 .sc h2{margin-top:13px;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em;text-align:center}
 .sc__pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:52px}
 .sc__card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e6eae0;border-radius:16px;background:#fff;transition:border-color .3s}
+.sc__card{scroll-margin-top:calc(var(--nav-h) + 205px)} /* "Go back" on a course page lands on its card; the title stays in view */
+@media (max-width:767px){.sc__card{scroll-margin-top:calc(var(--nav-h) + 24px)}}
 .sc__card:hover{border-color:#cbdab2}
 .sc__pic{aspect-ratio:1264/720;overflow:hidden;background:#fbfff8}
 .sc__body{display:flex;flex:1;flex-direction:column;padding:28px}
@@ -1242,7 +1244,7 @@ select.hl__f option{color:#0a0f14}
     <p class="sc__eb"><span class="off-m">One program, shaped around your role</span><span class="on-m">Your role</span></p>
     <h2 id="sc-title">Select your <em>career</em> path</h2>
     <div class="sc__pair">
-      <article class="sc__card">
+      <article id="path-software-developer" class="sc__card">
         <div class="sc__pic"><img src="assets/paths/senior-software-developer.webp" width="1264" height="720" loading="lazy" alt=""></div>
         <div class="sc__body">
           <h3>Senior Software Developer</h3>
@@ -1250,7 +1252,7 @@ select.hl__f option{color:#0a0f14}
           <a class="sc__go" href="software-developer/index.html" aria-label="Explore Program: Senior Software Developer">Explore Program<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.500 9h11M10 4.500 14.500 9 10 13.500" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
-      <article class="sc__card">
+      <article id="path-product-manager" class="sc__card">
         <div class="sc__pic"><img src="assets/paths/senior-product-manager.webp" width="1264" height="720" loading="lazy" alt=""></div>
         <div class="sc__body">
           <h3>Senior Product Manager</h3>
