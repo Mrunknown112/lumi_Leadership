@@ -954,6 +954,15 @@ select.hl__f option{color:#0a0f14}
   .hb__tag b{font:700 17px/1.2 Jones,"Wanted Sans",system-ui,sans-serif}
   .hb__tag span{font-size:8.5px;line-height:1.3;opacity:.85;white-space:nowrap}
 }
+
+/* ===== Black buttons: one flat style for all of them. The arrow is only on the ones that take you somewhere, not on downloads ===== */
+.sm .sm__btn,.hl .hl__submit,.cu .cu__get,.cu .btns a.dk,.bn .bn__get,.fe .fe__go,.gb .gb__b,.sc .sc__go{gap:6px;border:1.111px solid #313335;border-radius:6px;background:#000;box-shadow:none;color:#fff;font-size:14px;font-weight:500;line-height:21px}
+.sm .sm__btn,.hl .hl__submit,.cu .cu__get,.bn .bn__get,.fe .fe__go,.sc .sc__go{height:44px}
+.hl .hl__submit{display:flex;align-items:center;justify-content:center}
+.cu .btns a{min-height:44px}
+.sm .sm__btn:after,.hl .hl__submit:after,.cu .btns a.dk:after,.bn .bn__get:after,.fe .fe__go:after{content:"";flex:none;width:15px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8h11.500M8.200 3.500 13 8l-4.800 4.500'/%3E%3C/svg%3E") 50%/contain no-repeat}
+.sc .sc__go svg{width:16px;height:16px}
+.sm .sm__btn:hover,.hl .hl__submit:hover,.cu .cu__get:hover,.cu .btns a.dk:hover,.bn .bn__get:hover,.fe .fe__go:hover,.gb .gb__b:hover,.sc .sc__card:hover .sc__go{background:#262829}
 </style>
 </head>
 <body>

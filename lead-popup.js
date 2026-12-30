@@ -25,7 +25,7 @@
   'select.f{padding:0 44px 0 19px;border-color:#dcdee2;background:#fff url("'+base+'assets/popup/chevron.svg") no-repeat right 21px center;cursor:pointer;text-overflow:ellipsis}select.f:invalid{color:#98a4ae}option{color:#1f2937}'+
   '.tel select.f{padding:0 4px 0 8px;border-color:#e5e7eb;background-image:none}'+
   '.code{margin-top:8px;text-align:center}.code button{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.code .f{margin-top:12px}'+
-  '.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:53px;margin:16px 0;padding:14px;border:.556px solid #313335;border-radius:8px;background:#0a0a0a;color:#fff;font:inherit;text-decoration:none;cursor:pointer;transition:background .2s}'+
+  '.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:16px 0;padding:10px 14px;border:1.111px solid #313335;border-radius:6px;background:#000;color:#fff;font:inherit;font-size:14px;font-weight:500;line-height:21px;text-decoration:none;cursor:pointer;transition:background .2s}'+
   '.go:hover{background:#26282a}.x:focus-visible,.go:focus-visible,.code button:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}'+
   '.legal{color:#aaa;font-size:12px;line-height:16px;text-align:center}'+
   '.done{text-align:center}.done h2{color:#171717;font:500 28px/1.2 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}.done p{margin-top:10px}.done a:not(.go){color:#4c6f17;white-space:nowrap}.done .go{margin:24px 0 0}'+
