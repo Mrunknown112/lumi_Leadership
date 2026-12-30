@@ -262,7 +262,7 @@ select.hl__f option{color:#0a0f14}
 .wk__stats i:nth-of-type(1){right:-72px;top:calc(50% + 51px);width:176px;height:176px;opacity:.04}
 .wk__stats i:nth-of-type(2){right:-49px;top:calc(50% + 51px);width:130px;height:126px;opacity:.09}
 .wk__stats i:nth-of-type(3){right:-25px;top:calc(50% + 51px);width:82px;height:80px;opacity:.17}
-.wk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wk .sr,.bn__rate .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:1100px){.wk__frame{margin-inline:20px}}
 @media (max-width:900px){.wk__logos{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:767px){
@@ -554,7 +554,10 @@ select.hl__f option{color:#0a0f14}
 .bn__card{position:relative;display:flex;flex-direction:column;flex:none;width:min(297px,calc(100vw - 44px));overflow:hidden;border:1px solid #ebeced;border-radius:10px;background:linear-gradient(#fff,#f1ebff);scroll-snap-align:start}
 .bn__pic{position:relative;flex:none;height:157px;overflow:hidden}
 .bn__pic>img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* soft dark fade over the picture, under the chips */
+.bn__pic::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/0),rgb(0 0 0/15%));pointer-events:none}
 .bn__mod{position:absolute;left:8px;bottom:16px;display:flex;align-items:center;gap:4px;height:26px;padding:0 11px 0 8px;border-radius:6px;background:#fff;font-size:12px;font-weight:500;line-height:18px}
+.bn__rate{left:auto;right:8px;padding:0 8px}
 .bn__mod img{width:12px;height:12px;object-fit:contain}
 .bn__in{display:flex;flex-direction:column;flex:1;padding:12px 12px 16px;border-top:1px solid #ebeced;background:#fff}
 .bn h3{margin-bottom:20px;font-size:18px;font-weight:600;line-height:26px}
@@ -1427,77 +1430,77 @@ select.hl__f option{color:#0a0f14}
     <!-- One card per course. Change the picture, modules, hours, enrolled and price in each card. Pictures: 590 x 314 px -->
     <ul class="bn__row" tabindex="0" aria-label="Courses in the bundle">
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/ethics-and-bias-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/ethics-and-bias-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Ethical Consideration and Bias Detection in ChatGPT</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">5 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/copilot-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">1 Module</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/copilot-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">1 Module</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Microsoft Copilot Complete Course - AI Productivity and Automation</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">2 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/rag-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/rag-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>RAG</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">4 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/responsible-ai-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/responsible-ai-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Responsible AI Principles and Practices</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/ai-agents-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">7 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/ai-agents-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">7 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>AI Agents Course - Build Autonomous AI Systems with Modern Frameworks</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">16 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/llm-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">5 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/llm-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">5 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Large Language Models (LLMs) and Their Applications - Generative AI Course</h3>
           <p class="bn__fact"><!-- hours to be confirmed --><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/generative-media-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/generative-media-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Deep Learning for Generative Media</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">3 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/ai-for-all-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">6 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/ai-for-all-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">6 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>YUVA AI for All</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">5 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/intro-gen-ai-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">3 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/intro-gen-ai-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">3 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Introduction to Generative AI - Foundations of AI Content Generation</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">2 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/work-assistant-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/work-assistant-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">4 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Claude AI in 90 Minutes Productivity Course: Build Your AI Work Assistant</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">1 Hr</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
         </div>
       </li>
       <li class="bn__card">
-        <div class="bn__pic"><img src="assets/bundle/courses/prompt-engineering-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">5 Modules</span></div>
+        <div class="bn__pic"><img src="assets/bundle/courses/prompt-engineering-photo.webp" width="590" height="314" loading="lazy" draggable="false" alt=""><span class="bn__mod"><img src="assets/bundle/video.svg" alt="">5 Modules</span><span class="bn__mod bn__rate"><span class="sr">Rated </span>4.5<img src="assets/bundle/star.svg" alt=""></span></div>
         <div class="bn__in">
           <h3>Prompt Engineering Certification Course with LLM</h3>
           <p class="bn__fact"><span><img src="assets/bundle/clock.svg" alt="">5 Hrs</span><span><img src="assets/bundle/users.svg" alt="">1800+ Enrolled</span></p>
