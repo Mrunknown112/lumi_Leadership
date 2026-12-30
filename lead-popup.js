@@ -41,7 +41,7 @@
   '<div class="tel"><select class="f" name="country" aria-label="Country code"><option value="+91" selected>🇮🇳 +91</option><option value="+1">🇺🇸 +1</option><option value="+44">🇬🇧 +44</option><option value="+971">🇦🇪 +971</option><option value="+65">🇸🇬 +65</option></select>'+
   '<input class="f" type="tel" name="phone" placeholder="Mobile Number" aria-label="Mobile Number" autocomplete="tel-national" inputmode="numeric" required></div>'+
   '<select class="f" name="profile" aria-label="Current Domain" required><option value="" disabled selected hidden>Current Domain</option>'+options(['Tech','Non-tech'])+'</select>'+
-  '<select class="f" name="role" aria-label="Job Area" required><option value="" disabled selected hidden>Job Area</option>'+options(['Software Development','HR','Marketing','Product &amp; Programme','Operations','Finance','Other'])+'</select>'+
+  '<select class="f" name="role" aria-label="Job Area" required><option value="" disabled selected hidden>Job Area</option>'+options(['Software Development','HR','Marketing','Product &amp; Program','Operations','Finance','Other'])+'</select>'+
   '<select class="f" name="experience" aria-label="Years of experience" required><option value="" disabled selected hidden>Years of experience</option>'+options(['2+ years','5+ years','10+ years','15+ years'])+'</select>'+
   '<select class="f" name="course" aria-label="Select Course" required><option value="" disabled selected hidden>Select Course</option>'+options(Object.keys(SYLLABUS))+'</select></div>'+
   '<div class="code"><span>Have a coupon code? <button type="button">Redeem</button></span><input class="f" name="coupon" placeholder="Coupon code" aria-label="Coupon code" autocomplete="off" hidden></div>'+
@@ -84,7 +84,7 @@
     // TODO: send Object.fromEntries(new FormData(form)) to the lead system here. Nothing is stored or sent yet.
     var file=kind==='syllabus'&&SYLLABUS[form.elements.course.value],link=done.querySelector('.go');
     done.querySelector('h2').textContent='Thank you, '+form.elements.name.value.trim();
-    done.querySelector('p').innerHTML=(file?'Your syllabus is ready. ':'')+'Have a question? Call our programme counselor on <a href="tel:'+PHONE.replace(/ /g,'')+'">'+PHONE+'</a>.';
+    done.querySelector('p').innerHTML=(file?'Your syllabus is ready. ':'')+'Have a question? Call our program counselor on <a href="tel:'+PHONE.replace(/ /g,'')+'">'+PHONE+'</a>.';
     link.hidden=!file;link.textContent='Open syllabus';if(file)link.href=base+encodeURI(file);
     if(kind==='course'){
       try{localStorage.setItem('lumi-unlocked','1')}catch(e){}
