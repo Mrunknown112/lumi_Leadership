@@ -1263,6 +1263,10 @@ select.hl__f option{color:#0a0f14}
     </div>
   </div>
 </section>
+<script>
+// "Go back" from a course page: show its card right away, without waiting for the rest of the page to load
+(function(){var c=/^#path-/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(c)c.scrollIntoView()})();
+</script>
 
 <section class="cp" id="career" aria-labelledby="cp-title">
   <div class="cp__frame">
