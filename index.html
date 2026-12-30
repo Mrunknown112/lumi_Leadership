@@ -545,7 +545,7 @@ select.hl__f option{color:#0a0f14}
 .bn p,.bn h2,.bn h3,.bn ul{margin:0;padding:0;list-style:none}
 .bn__frame{max-width:var(--frame);margin:0 auto;padding:72px 0 68px;border-inline:1px solid rgba(153,166,180,.2);text-align:center}
 .bn__eb{color:#687382;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
-.bn h2{margin:10px 20px 0;color:#171717;font:500 48px/1 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em}
+.bn h2{max-width:1080px;margin:10px auto 0;padding-inline:20px;text-wrap:balance;color:#171717;font:500 48px/1.15 Jones,"Wanted Sans",system-ui,sans-serif;letter-spacing:-.05em}
 .bn .bn__row{--side:calc(73px + var(--out));display:flex;gap:34px;margin-top:67px;padding:0 var(--side);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--side);scrollbar-width:none;text-align:left;cursor:grab;overscroll-behavior-x:contain}
 .bn__row::-webkit-scrollbar{display:none}
 .bn__row.is-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
@@ -570,7 +570,7 @@ select.hl__f option{color:#0a0f14}
 .bn__get:hover{background:#262829}
 .bn__get:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
 @media (max-width:1100px){.bn h2{font-size:clamp(30px,4.6vw,48px);line-height:1.12}.bn .bn__row{--side:32px;gap:24px;margin-top:44px}}
-@media (max-width:600px){.bn__frame{padding:56px 0}.bn h2{margin-inline:16px}.bn .bn__row{--side:16px;gap:14px;margin-top:32px}.bn__bar{margin-top:20px}}
+@media (max-width:600px){.bn__frame{padding:56px 0}.bn h2{padding-inline:16px}.bn .bn__row{--side:16px;gap:14px;margin-top:32px}.bn__bar{margin-top:20px}}
 
 /* ===== Dual certification ===== */
 .ct{scroll-margin-top:var(--nav-h);border-block:1px solid rgba(199,199,199,.1);background:#050b0d;font-family:"Wanted Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -726,7 +726,7 @@ select.hl__f option{color:#0a0f14}
   .cp h2{--w:10.81}
   .ct h2{--w:9.3;margin-inline:0!important}
   .ph h2{--w:10.78;margin-inline:0}
-  .bn h2{--w:10.96}
+  .bn h2{--w:8.75}
   .mt h2{--w:8.51}
   .hb h2{--w:11.92}
   .fe h2{--w:7.2}
@@ -1424,8 +1424,8 @@ select.hl__f option{color:#0a0f14}
 
 <section class="bn" id="bundle" aria-labelledby="bn-title">
   <div class="bn__frame">
-    <p class="bn__eb">AI course bundle</p>
-    <h2 id="bn-title">Unlock 10+ <em>AI Courses</em> <br class="on-m">worth ₹25K for Free</h2>
+    <p class="bn__eb">AI course bundle for free</p>
+    <h2 id="bn-title">Get 10+ <em>AI Courses</em> <br class="on-m">&amp; HCL&nbsp;Certification <br class="on-m">worth ₹25K</h2>
     <!-- One card per course. Change the picture, modules, hours, enrolled and price in each card. Pictures: 590 x 314 px -->
     <ul class="bn__row" tabindex="0" aria-label="Courses in the bundle">
       <li class="bn__card">
