@@ -74,25 +74,18 @@ body:has(#tree:not([hidden])){background:var(--bg)}
 .hm-stats span{display:block;margin-top:4px;font-size:14px;line-height:21px;font-weight:500;color:var(--soft)}
 .hm-stats svg{position:absolute;top:17px;right:12px}
 .hm-anim{margin:0;border:1px solid var(--rule);border-radius:18px;background:var(--bg);box-shadow:0 2px 6px rgb(17 21 11 / 6%);overflow:hidden}
-.hm-anim svg.sc{display:block;width:100%;height:auto;background:radial-gradient(var(--g2) 1px,transparent 1.2px) 0 0/18px 18px}
 .hm-anim figcaption{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 10px 8px 16px;border-top:1px solid var(--rule);font-size:14.5px}
 #an-no{flex:none;color:var(--soft);font-variant-numeric:tabular-nums}#an-cap{flex:1}
 #an-btn{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;background:var(--bg)}#an-btn:hover{border-color:var(--g8);color:var(--g8)}#an-btn svg{width:14px;height:14px;fill:currentColor}
-.sc text{font:500 14px var(--body);fill:var(--ink)}.sc .mid{text-anchor:middle}.sc .sf{fill:var(--soft);font-weight:400;font-size:13px}.sc .on-g{fill:var(--on)}.sc .hd{font-family:var(--head);font-weight:600}
-.sc .bx{fill:var(--bg);stroke:var(--n3);stroke-width:1.3}.sc .gr{fill:var(--g8)}.sc .bub{fill:var(--card)}.sc .bar{fill:var(--rule)}
-.sc .pick{fill:var(--pill);stroke:var(--g8);stroke-width:1.6}.sc .rd{fill:var(--badb);stroke:var(--bad);stroke-width:1.4}.sc .rdt{fill:var(--bad)}.sc .gnt{fill:var(--g8)}.sc .rf{fill:var(--bad)}
-.sc .tk{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.sc .wire{fill:none;stroke:var(--n3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sc .wire.go{stroke:var(--g8);stroke-width:2.6}
-.sc .old{opacity:.4}
-.sc .bt{display:none}.sc .bt.on{display:block}
-.sc .pi{transform-box:fill-box;transform-origin:50% 50%;animation:anpop .45s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
-.sc .dr{stroke-dasharray:1;animation:andraw .6s ease-out var(--d,0s) backwards}
-.sc .dots{opacity:0;animation:andots 1.2s linear var(--d,0s)}.sc .dots circle{fill:var(--soft);animation:anbob .6s ease-in-out infinite alternate}.sc .dots circle:nth-child(3){animation-delay:.2s}.sc .dots circle:nth-child(4){animation-delay:.4s}
-@keyframes anpop{from{opacity:0;transform:translateY(10px) scale(.96)}}
-@keyframes andraw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
-@keyframes andots{0%,100%{opacity:0}12%,90%{opacity:1}}
-@keyframes anbob{to{transform:translateY(-4px)}}
-.hm-anim.paused .sc *{animation-play-state:paused}
+/* hero scene: a small 3D drawing. Drag to turn it, click a part to read what it does */
+#an-scene{position:relative}
+#an-cv{display:block;width:100%;height:320px;background:radial-gradient(var(--g2) 1px,transparent 1.2px) 0 0/18px 18px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#an-cv.on-part{cursor:pointer}#an-cv.turning{cursor:grabbing}#an-cv:focus-visible{outline:2px solid var(--g8);outline-offset:-4px;border-radius:18px 18px 0 0}
+#an-hint{position:absolute;left:16px;top:12px;margin:0;color:var(--soft);font-size:13px;line-height:18px;pointer-events:none}
+.hm-anim figcaption{min-height:62px;line-height:20px}#an-no:empty{display:none}@media(max-width:480px){#an-cv{height:290px}}
+#an-cap b{font-weight:600;color:var(--g8)}
+#an-cap b{font-weight:600;color:var(--g8)}
+#an-cap b{font-weight:600;color:var(--g8)}
 /* curriculum: module list on the left, topics of the chosen module on the right */
 #tree h2{font:500 35px/55px var(--head);letter-spacing:-.035em}#tree .hm-cur{padding-block:31px}
 .hm-body{display:grid;grid-template-columns:308px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:184px;scroll-margin-top:calc(var(--nh) + 24px)}
@@ -922,7 +915,7 @@ ol.order li{margin-bottom:6px}
 <div class="hm-cta"><button class="hm-btn" id="start" type="button"><span id="hm-start">Start the course</span><svg class="hm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="hm-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></button><button id="libbtn" type="button">Prompt library</button></div>
 <div class="hm-stats" id="hm-stats"></div>
 </div>
-<figure class="hm-anim" id="hm-anim" aria-label="Animation: a food app chatbot wrongly promises a refund. The product manager writes one rule, and the chatbot then answers safely">
+<figure class="hm-anim" id="hm-anim" aria-label="3D scene: a food app chatbot wrongly promises a refund. The product manager writes one rule, and the chatbot then answers safely">
 <div id="an-scene"></div>
 <figcaption><span id="an-no"></span><span id="an-cap"></span><button type="button" id="an-btn"></button></figcaption>
 </figure>
@@ -9360,37 +9353,89 @@ document.addEventListener('click',e=>{if(!e.target.closest('#hm-float'))flOpen(f
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fl-m').hidden){flOpen(false);$('fl-t').focus()}});
 addEventListener('scroll',float,{passive:true});addEventListener('resize',float);
 $('hm-mods').onclick=e=>{const b=e.target.closest('[data-mod]');if(!b)return;pick(+b.dataset.mod);if($('hm-body').getBoundingClientRect().top<$('nav').offsetHeight)$('hm-body').scrollIntoView()};
-/* ---------- hero animation: the PM writes one rule, and the chatbot's answer changes ---------- */
+/* ---------- hero scene in 3D: the PM writes one rule, and the chatbot's answer changes ---------- */
 {
- const d=n=>`style="--d:${n}s"`,tx=(x,y,t,c='')=>`<text class="${c}" x="${x}" y="${y}">${t}</text>`,rc=(x,y,w,h,r,c)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
- /* the group shows on the steps listed in b */
- const bt=(b,h)=>`<g class="bt" data-b="${b}">${h}</g>`,pi=(n,h)=>`<g class="pi" ${d(n)}>${h}</g>`;
- const dots=n=>`<g class="dots" ${d(n)}>${rc(228,136,62,34,14,'bub')}<circle cx="246" cy="154" r="3.2"/><circle cx="259" cy="154" r="3.2"/><circle cx="272" cy="154" r="3.2"/></g>`;
- const wrong=rc(228,136,176,52,14,'rd')+tx(242,158,'Sure! I have sent you')+tx(242,177,'a full refund.');
- $('an-scene').innerHTML=`<svg class="sc" viewBox="0 0 480 270" aria-hidden="true">
- <circle class="gr" cx="40" cy="42" r="16"/><circle cx="40" cy="37.5" r="5" fill="var(--on)"/><path d="M31 51.500a9 8.500 0 0 1 18 0z" fill="var(--on)"/>${tx(64,47,'You, the PM','hd')}
- ${bt('12',rc(24,76,148,104,14,'bx')+tx(40,102,'Your rule','sf')+tx(40,130,'No rule yet','sf'))}
- ${bt('34',rc(24,76,148,104,14,'pick')+tx(40,102,'Your rule','sf')+'<text id="an-r1" x="40" y="130"></text><text id="an-r2" x="40" y="150"></text>')}
- <path class="wire" d="M178 128h26m-7-7l7 7-7 7"/>${bt('4','<path class="wire go dr" pathLength="1" d="M178 128h26l-7-7m7 7l-7 7"/>')}
- ${rc(212,22,244,226,16,'bx')}${tx(228,47,'Food app chatbot','hd')}<path class="bar" d="M212.700 61h242.600v1.200H212.700z"/>
- ${bt('1',pi(.4,rc(270,76,172,46,14,'gr')+tx(284,95,'My food came cold.','on-g')+tx(284,113,'Can I get a refund?','on-g')))}
- ${bt('234',rc(270,76,172,46,14,'gr')+tx(284,95,'My food came cold.','on-g')+tx(284,113,'Can I get a refund?','on-g'))}
- ${bt('2',dots(.1)+pi(1.3,wrong)+pi(2.1,'<circle class="rf" cx="239" cy="215" r="10"/><path class="tk" d="M235 211l8 8m0-8l-8 8"/>'+tx(256,220,'Wrong promise','rdt')))}
- ${bt('3',`<g class="old">${wrong}</g>`)}
- ${bt('4',dots(.7)+pi(1.9,rc(228,136,186,52,14,'pick')+tx(242,158,'Sorry about that! Our')+tx(242,177,'team will check it.'))+pi(2.7,'<circle class="gr" cx="239" cy="215" r="10"/><path class="tk" d="M234 215l3.600 3.800 6.600-7.400"/>'+tx(256,220,'Safe answer','gnt')))}
- </svg>`;
- /* caption, how long the step stays */
- const STEP=[['A customer asks for a refund',3000],['The AI promises too much',4600],['You write one simple rule',4200],['Now the AI answers safely',6000]],RULE=['Never promise','a refund.'];
- const box=$('hm-anim'),btn=$('an-btn');let k=-1,t=0,prev=0,run=!RM(),seen=true;
- const set=n=>{k=n;t=0;box.querySelectorAll('.bt').forEach(g=>g.classList.toggle('on',g.dataset.b.includes(k+1)));$('an-no').textContent=`${k+1}/${STEP.length}`;$('an-cap').textContent=STEP[k][0]};
- const draw=()=>{const n=k>2||RM()?99:Math.max(0,Math.floor((t-500)/80)),[p,q]=RULE;$('an-r1').textContent=p.slice(0,n);$('an-r2').textContent=q.slice(0,Math.max(0,n-p.length))};
- const ui=()=>{box.classList.toggle('paused',!run);btn.innerHTML=run?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';btn.setAttribute('aria-label',run?'Pause animation':'Play animation')};
- const loop=n=>{if(!run||!seen){prev=0;return}if(prev)t+=Math.min(60,n-prev);prev=n;if(t>=STEP[k][1])set((k+1)%STEP.length);draw();requestAnimationFrame(loop)};
- btn.onclick=()=>{run=!run;ui();if(run)requestAnimationFrame(loop)};
+ /* part: [shape, x, z, name, what it does] */
+ const PART={c:['person',-2.4,-.35,'Customer','Types a question in the food app.'],b:['bot',0,0,'Chatbot','Your AI feature. It passes the question and your rule to the AI model.'],r:['note',1.3,2.3,'Your rule','One line that you write as the PM. It guides every answer.'],m:['model',2.25,-1.35,'AI model','Writes the replies. Without a rule, it can promise too much.']};
+ /* from, to, message, caption, 1: a wrong message */
+ const STEP=[['c','b','Can I get a refund?','A customer asks for a refund'],['m','b','Full refund sent!','The AI promises too much',1],['r','b','Never promise a refund','You write one simple rule'],['m','b','Our team will check','Now the AI follows your rule'],['b','c','Our team will check it','The customer gets a safe answer']];
+ $('an-scene').innerHTML='<canvas id="an-cv" tabindex="0" role="img"></canvas><p id="an-hint">Drag to turn · Click a part</p>';
+ const box=$('hm-anim'),cv=$('an-cv'),btn=$('an-btn'),g=cv.getContext('2d'),KEYS=Object.keys(PART),LIME='#A3E635',INK='#F2F2F2',GO=1300,HOLD=1300,font=getComputedStyle(box).fontFamily;
+ cv.setAttribute('aria-label','3D scene: '+KEYS.map(n=>PART[n][3]).join(', ')+'. Arrow keys turn it, Enter goes through the parts.');
+ let yaw=-.1,pit=.66,sway=0,k=0,t=0,prev=0,run=!RM(),seen=true,W=0,H=0,U=1,sel=null,hot=null,grab=null,queued=0,lift={};
+ KEYS.forEach(n=>lift[n]=0);
+ let dim=0;
+ const mix=(a,b,f)=>'rgb('+[1,3,5].map(i=>Math.round((parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f)*(1-dim)+18*dim))+')',tone=c=>mix(c,c,0),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ /* a point of the scene -> a point on the screen (y is up) */
+ let cy,sy,cp,sp;
+ const pt=(x,y,z)=>{const a=x*cy+z*sy,b=z*cy-x*sy,d=b*cp+y*sp,f=13/(13-d);return[W/2+a*U*f,H*.54-(y*cp-b*sp)*U*f,d,f]};
+ const path=(P,shut=1)=>{g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(shut)g.closePath()};
+ const fill=(P,c,line)=>{path(P);g.fillStyle=tone(c);g.fill();if(line){g.strokeStyle=tone(line);g.lineWidth=1.2;g.stroke()}};
+ /* outline of a box with round corners, seen from above; r=half size: a circle */
+ const round=(w,d,r)=>{const o=[];[[1,1],[-1,1],[-1,-1],[1,-1]].forEach(([a,b],q)=>{for(let i=0;i<=8;i++){const an=(q+i/8)*Math.PI/2;o.push([a*(w-r)+Math.cos(an)*r,b*(d-r)+Math.sin(an)*r])}});return o};
+ /* a block: smooth sides, lit from the left */
+ const block=(x,z,y,h,O,top,lo,hi,line)=>{const n=O.length;
+  O.forEach((a,i)=>{const b=O[(i+1)%n],Q=[pt(x+a[0],y,z+a[1]),pt(x+b[0],y,z+b[1]),pt(x+b[0],y+h,z+b[1]),pt(x+a[0],y+h,z+a[1])];
+   if((Q[1][0]-Q[0][0])*(Q[2][1]-Q[0][1])-(Q[1][1]-Q[0][1])*(Q[2][0]-Q[0][0])<=0)return;
+   const nx=b[1]-a[1],nz=a[0]-b[0],l=Math.hypot(nx,nz)||1,s=(nx*cy+nz*sy)/l;path(Q);g.fillStyle=g.strokeStyle=mix(lo,hi,.5-s*.5);g.fill();g.lineWidth=.8;g.stroke()});
+  fill(O.map(a=>pt(x+a[0],y+h,z+a[1])),top,line)};
+ /* drawing on the front (side 1) and the back (side -1) of a block, when that side is in view */
+ const face=(x,z,d,draw)=>[1,-1].forEach(s=>{if(s*cy>.16)draw((u,v)=>pt(x+u*s,v,z+d*s))});
+ const line=(P,c,w)=>{path(P,0);g.strokeStyle=tone(c);g.lineWidth=w;g.lineCap=g.lineJoin='round';g.stroke()};
+ const SQ=round(.62,.62,.2),SLAB=round(.6,.6,.16),DISC=round(.58,.58,.58),PAPER=round(.56,.09,.06),TALL={person:1.25,bot:1.12,files:.98,note:1.3,model:1.42};
+ const SHAPE={
+  bot(x,z,y){block(x,z,y,1.02,SQ,'#C8F086','#5F8A1B',LIME);
+   face(x,z,.625,q=>{const s=(a,b,c,d)=>[q(a,y+b),q(c,y+b),q(c,y+d),q(a,y+d)];fill(s(-.42,.3,.42,.8),'#171C0E');
+    [-.18,.18].forEach(u=>line([q(u,y+.6),q(u,y+.66)],LIME,U*.085));line([-.14,-.07,0,.07,.14].map(u=>q(u,y+.42+u*u*2.2)),LIME,U*.05)})},
+  model(x,z,y,on){for(let i=0;i<4;i++){const lit=on&&Math.floor(now/180)%4===i;block(x,z,y+i*.35,.27,SLAB,lit?'#C8F086':'#5A5A5A',lit?'#5F8A1B':'#2A2A2A',lit?LIME:'#474747',lit?LIME:'#8A8A8A')}},
+  files(x,z,y){for(let i=0;i<3;i++)block(x,z,y+i*.33,.27,DISC,'#F2F2F2','#7C8076','#D9DCD3','#FFFFFF')},
+  note(x,z,y){block(x,z,y,1.25,PAPER,'#FFFFFF','#8D9187','#E6E8E1');
+   face(x,z,.092,q=>{[[1,.34],[.8,.34],[.6,.1]].forEach(([v,u])=>line([q(-.34,y+v),q(u,y+v)],'#6B6F66',U*.05));line([q(-.1,y+.28),q(.02,y+.17),q(.28,y+.42)],'#5F8A1B',U*.085)})},
+  person(x,z,y){const a=pt(x,y,z),b=pt(x,y+.62,z),h=pt(x,y+.98,z),r=U*.34*a[3],G=g.createLinearGradient(a[0]-r,0,a[0]+r,0);G.addColorStop(0,tone('#F7F8F4'));G.addColorStop(1,tone('#9A9E94'));
+   g.fillStyle=G;g.beginPath();g.ellipse(a[0],a[1],r,r*sp,0,0,Math.PI);g.lineTo(a[0]-r,b[1]+r*.35);g.arc(a[0],b[1]+r*.35,r,Math.PI,0);g.closePath();g.fill();g.beginPath();g.arc(h[0],h[1]-r*.12,r*.72,0,7);g.fill();g.strokeStyle='#121212';g.lineWidth=2.5;g.stroke()}
+ };
+ let now=0;
+ const draw=()=>{
+  const dpr=Math.min(3,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  W=w;H=h;sp=Math.sin(pit);U=Math.min(w/6.8,h/(4.95*sp+1.42*Math.cos(pit)+1));g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const Y=yaw+Math.sin(sway)*.22;cy=Math.cos(Y);sy=Math.sin(Y);cp=Math.cos(pit);sp=Math.sin(pit);
+  const s=STEP[k],f=ease(Math.min(1,t/GO)),A=PART[s[0]],B=PART[s[1]],lit=sel||(t>GO*.8?s[1]:s[0]);
+  /* floor: a line between the parts that talk, a ring under each part */
+  const hub=KEYS[1];KEYS.forEach(n=>{if(n===hub)return;const a=PART[n],b=PART[hub],on=!sel&&(n===s[0]||n===s[1]);g.setLineDash(on?[]:[4,6]);line([pt(a[1],0,a[2]),pt(b[1],0,b[2])],on?LIME:'#5A5A5A',on?2.4:1.8);g.setLineDash([])});
+  KEYS.forEach(n=>{const[,x,z]=PART[n],R=q=>[...Array(40)].map((_,i)=>pt(x+Math.cos(i*Math.PI/20)*q,0,z+Math.sin(i*Math.PI/20)*q));fill(R(.86),'#0F0F0F');if(n===lit||n===hot){path(R(1));g.strokeStyle=LIME;g.lineWidth=2;g.globalAlpha=n===lit?1:.45;g.stroke();g.globalAlpha=1}});
+  g.textAlign='center';g.textBaseline='middle';g.font='500 14px '+font;
+  const name=n=>{const[,x,z,l]=PART[n],p=pt(x,0,z),m=g.measureText(l).width/2+6,X=Math.max(m,Math.min(w-m,p[0])),Q=Math.min(h-12,p[1]+U*(.62*sp+.2)+13);g.lineWidth=5;g.lineJoin='round';g.strokeStyle='#121212';g.strokeText(l,X,Q);g.fillStyle=tone(n===lit?LIME:INK);g.fillText(l,X,Q)};
+  /* parts, the far ones first, each with its name */
+  [...KEYS].sort((a,b)=>pt(PART[a][1],0,PART[a][2])[2]-pt(PART[b][1],0,PART[b][2])[2]).forEach(n=>{const[c,x,z]=PART[n];dim=sel&&sel!==n?.62:0;SHAPE[c](x,z,lift[n]*.16,n===lit&&(run||sel));name(n)});dim=0;
+  /* the message on its way */
+  if(!sel){const y0=TALL[A[0]]+.25,y1=TALL[B[0]]+.25,p=pt(A[1]+(B[1]-A[1])*f,y0+(y1-y0)*f+Math.sin(f*Math.PI)*.55,A[2]+(B[2]-A[2])*f),m=g.measureText(s[2]).width+26,X=Math.max(m/2+6,Math.min(w-m/2-6,p[0])),Q=Math.max(46,p[1]);
+   g.globalAlpha=Math.max(0,Math.min(1,run?t/200:1,run?(GO+HOLD-t)/250:1));g.fillStyle=s[4]?'#fb7185':LIME;g.beginPath();if(g.roundRect)g.roundRect(X-m/2,Q-14,m,28,14);else g.rect(X-m/2,Q-14,m,28);g.fill();g.fillStyle='#11150B';g.fillText(s[2],X,Q+.5);g.globalAlpha=1}
+ };
+ const say=()=>{if(sel){$('an-no').textContent='';$('an-cap').innerHTML='<b>'+PART[sel][3]+'.</b> '+PART[sel][4]}else{$('an-no').textContent=`${k+1}/${STEP.length}`;$('an-cap').textContent=STEP[k][3]}};
+ const ui=()=>{const p=run&&!sel;btn.innerHTML=p?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';btn.setAttribute('aria-label',p?'Pause animation':'Play animation')};
+ /* one frame. It stops by itself when nothing moves or the card is off screen */
+ const ask=()=>{if(!queued)queued=requestAnimationFrame(frame)};
+ const frame=n=>{queued=0;const d=prev?Math.min(60,n-prev):16;prev=n;now=n;let busy=run||sel&&!RM();
+  if(run&&!sel){t+=d;if(!grab)sway+=d*.0006;if(t>=GO+HOLD){t=0;k=(k+1)%STEP.length;say()}}
+  KEYS.forEach(q=>{const to=sel===q||!sel&&run&&t>GO*.8&&q===STEP[k][1]?1:0,v=to-lift[q];if(Math.abs(v)>.01){lift[q]+=RM()?v:v*Math.min(1,d*.012);busy=true}else lift[q]=to});
+  draw();if(busy&&seen)ask();else prev=0};
+ const choose=n=>{sel=n===sel?null:n;say();ui();ask()};
+ btn.onclick=()=>{if(sel){sel=null;run=true}else run=!run;say();ui();ask()};
+ /* the part under the pointer: the nearest one in front */
+ const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=-99;KEYS.forEach(n=>{const[c,px,pz]=PART[n],lo=pt(px,0,pz),hi=pt(px,TALL[c],pz);if(Math.abs(x-lo[0])<U*.72&&y>hi[1]-U*.2&&y<lo[1]+U*.75&&lo[2]>bd){b=n;bd=lo[2]}});return b};
+ cv.onpointerdown=e=>{if(e.button)return;grab={x:e.clientX,y:e.clientY,yaw,pit,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+ cv.onpointermove=e=>{if(!grab){const n=e.pointerType==='mouse'?at(e):null;if(n!==hot){hot=n;cv.classList.toggle('on-part',!!n);ask()}return}
+  const dx=e.clientX-grab.x,dy=e.clientY-grab.y;if(!grab.moved&&Math.hypot(dx,dy)<5)return;grab.moved=true;cv.classList.add('turning');yaw=grab.yaw-dx*.011;if(e.pointerType==='mouse')pit=Math.max(.2,Math.min(1.15,grab.pit+dy*.006));ask()};
+ cv.onpointerup=e=>{const m=grab;grab=null;cv.classList.remove('turning');if(!m||m.moved)return;const n=at(e);if(n)choose(n);else if(sel)choose(sel)};
+ cv.onpointercancel=()=>{grab=null;cv.classList.remove('turning')};
+ cv.onpointerleave=()=>{if(hot){hot=null;cv.classList.remove('on-part');ask()}};
+ cv.onkeydown=e=>{const a={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(a){yaw+=a[0];pit=Math.max(.2,Math.min(1.15,pit+a[1]));e.preventDefault();ask()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=KEYS[KEYS.indexOf(sel)+1]||null;say();ui();ask()}else if(e.key==='Escape'&&sel)choose(sel)};
  /* only runs while the card is on screen */
- new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===seen)return;seen=v;if(v&&run)requestAnimationFrame(loop)}).observe(box);
- /* people who turned motion off see the finished picture */
- set(run?0:3);ui();draw();if(run)requestAnimationFrame(loop);
+ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)ask()}).observe(box);
+ new ResizeObserver(ask).observe(cv);if(document.fonts)document.fonts.ready.then(ask);
+ if(!run)t=GO; /* people who turned motion off see a still scene, and can turn it themselves */
+ say();ui();ask();
 }
 
 
