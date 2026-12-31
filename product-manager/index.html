@@ -74,31 +74,25 @@ body:has(#tree:not([hidden])){background:var(--bg)}
 .hm-stats span{display:block;margin-top:4px;font-size:14px;line-height:21px;font-weight:500;color:var(--soft)}
 .hm-stats svg{position:absolute;top:17px;right:12px}
 .hm-anim{margin:0;border:1px solid var(--rule);border-radius:18px;background:var(--bg);box-shadow:0 2px 6px rgb(17 21 11 / 6%);overflow:hidden}
+.hm-anim svg.sc{display:block;width:100%;height:auto;background:radial-gradient(var(--g2) 1px,transparent 1.2px) 0 0/18px 18px}
 .hm-anim figcaption{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 10px 8px 16px;border-top:1px solid var(--rule);font-size:14.5px}
 #an-no{flex:none;color:var(--soft);font-variant-numeric:tabular-nums}#an-cap{flex:1}
 #an-btn{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--rule);border-radius:50%;background:var(--bg)}#an-btn:hover{border-color:var(--g8);color:var(--g8)}#an-btn svg{width:14px;height:14px;fill:currentColor}
-/* hero simulator: text is real HTML, so it stays readable on phones. Every part keeps its full size from the start, so nothing jumps */
-.hv{--sky:#60A5FA;--vio:#A78BFA;--pnk:#F472B6;--amb:#FBBF24;--lim:#A3E635;display:grid;gap:14px;padding:20px;background:radial-gradient(circle at 12% 0,rgb(96 165 250/.2),transparent 46%),radial-gradient(circle at 100% 38%,rgb(167 139 250/.2),transparent 48%),radial-gradient(circle at 20% 108%,rgb(244 114 182/.16),transparent 46%),radial-gradient(var(--g2) 1px,transparent 1.2px) 0 0/18px 18px;font-size:15px;line-height:22px}
-.hv p{margin:0}.hv i,.hv u{font-style:normal;text-decoration:none}
-.hv svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hv-box{border:1px solid rgb(255 255 255/.12);border-radius:14px;background:rgb(18 18 20/.78)}
-.hv-h{display:flex;justify-content:space-between;gap:8px;color:var(--c,var(--soft));font-size:13px;line-height:18px;font-weight:500}
-.hv-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center}
-.hv-av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);color:#11150B}.hv-av svg{width:20px;height:20px}
-.hv-tk{display:flex;flex-wrap:wrap;gap:4px 0}
-.hv-tk>u{display:flex}.hv-tk span{padding:1px 0;border-radius:5px;background:color-mix(in srgb,var(--c) 26%,transparent);box-shadow:inset 0 -2px var(--c);white-space:pre;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .25s,transform .25s}.hv-tk span.on{opacity:1;transform:none}
-.hv-mid{display:grid;grid-template-columns:minmax(0,29%) minmax(0,1fr);align-items:center;gap:8px;padding:12px 16px 12px 8px}
-.hv-net path{stroke-width:1.1;transition:opacity .2s}.hv-net circle{stroke:none;transition:opacity .2s}
-.hv-bars{display:grid;gap:7px}
-.hv-bar{display:grid;grid-template-columns:62px minmax(0,1fr) 36px;align-items:center;gap:8px;padding:2px 6px;border-radius:8px;transition:background .2s,box-shadow .2s}
-.hv-bar b{overflow:hidden;font-weight:500;white-space:nowrap}.hv-bar u{height:10px;border-radius:9px;background:rgb(255 255 255/.09)}
-.hv-bar i{display:block;width:0;height:100%;border-radius:9px;background:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 60%,transparent);transition:width .3s cubic-bezier(.2,.8,.2,1)}
-.hv-bar span{color:var(--soft);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
-.hv-bar.on{background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1.5px var(--c)}
-.hv-rep{padding:10px 14px;border-radius:14px 14px 14px 4px;transition:border-color .3s,box-shadow .3s}
-.hv-rep span{opacity:0}.hv-rep span.on{opacity:1}.hv-rep span.new{border-radius:4px;background:var(--lim);box-shadow:0 0 0 2px var(--lim);color:#11150B}
-.hv-rep.ok{border-color:var(--lim);box-shadow:0 0 22px rgb(163 230 53/.22)}
-@media(max-width:420px){.hv{padding:16px 14px}.hv-mid{grid-template-columns:minmax(0,84px) minmax(0,1fr);padding-inline:6px 8px}.hv-bar{grid-template-columns:52px minmax(0,1fr) 34px;gap:6px;padding-inline:4px}}
+.sc text{font:500 14px var(--body);fill:var(--ink)}.sc .mid{text-anchor:middle}.sc .sf{fill:var(--soft);font-weight:400;font-size:13px}.sc .on-g{fill:var(--on)}.sc .hd{font-family:var(--head);font-weight:600}
+.sc .bx{fill:var(--bg);stroke:var(--n3);stroke-width:1.3}.sc .gr{fill:var(--g8)}.sc .bub{fill:var(--card)}.sc .bar{fill:var(--rule)}
+.sc .pick{fill:var(--pill);stroke:var(--g8);stroke-width:1.6}.sc .rd{fill:var(--badb);stroke:var(--bad);stroke-width:1.4}.sc .rdt{fill:var(--bad)}.sc .gnt{fill:var(--g8)}.sc .rf{fill:var(--bad)}
+.sc .tk{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sc .wire{fill:none;stroke:var(--n3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sc .wire.go{stroke:var(--g8);stroke-width:2.6}
+.sc .old{opacity:.4}
+.sc .bt{display:none}.sc .bt.on{display:block}
+.sc .pi{transform-box:fill-box;transform-origin:50% 50%;animation:anpop .45s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+.sc .dr{stroke-dasharray:1;animation:andraw .6s ease-out var(--d,0s) backwards}
+.sc .dots{opacity:0;animation:andots 1.2s linear var(--d,0s)}.sc .dots circle{fill:var(--soft);animation:anbob .6s ease-in-out infinite alternate}.sc .dots circle:nth-child(3){animation-delay:.2s}.sc .dots circle:nth-child(4){animation-delay:.4s}
+@keyframes anpop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes andraw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+@keyframes andots{0%,100%{opacity:0}12%,90%{opacity:1}}
+@keyframes anbob{to{transform:translateY(-4px)}}
+.hm-anim.paused .sc *{animation-play-state:paused}
 /* curriculum: module list on the left, topics of the chosen module on the right */
 #tree h2{font:500 35px/55px var(--head);letter-spacing:-.035em}#tree .hm-cur{padding-block:31px}
 .hm-body{display:grid;grid-template-columns:308px minmax(0,1fr);gap:40px;align-items:start;padding-bottom:184px;scroll-margin-top:calc(var(--nh) + 24px)}
@@ -928,7 +922,7 @@ ol.order li{margin-bottom:6px}
 <div class="hm-cta"><button class="hm-btn" id="start" type="button"><span id="hm-start">Start the course</span><svg class="hm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="hm-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></button><button id="libbtn" type="button">Prompt library</button></div>
 <div class="hm-stats" id="hm-stats"></div>
 </div>
-<figure class="hm-anim" id="hm-anim" aria-label="Animation: a food app chatbot writes a reply. The AI scores the possible next words with example chances, adds the best one and repeats until the answer is complete">
+<figure class="hm-anim" id="hm-anim" aria-label="Animation: a food app chatbot wrongly promises a refund. The product manager writes one rule, and the chatbot then answers safely">
 <div id="an-scene"></div>
 <figcaption><span id="an-no"></span><span id="an-cap"></span><button type="button" id="an-btn"></button></figcaption>
 </figure>
@@ -9366,49 +9360,37 @@ document.addEventListener('click',e=>{if(!e.target.closest('#hm-float'))flOpen(f
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fl-m').hidden){flOpen(false);$('fl-t').focus()}});
 addEventListener('scroll',float,{passive:true});addEventListener('resize',float);
 $('hm-mods').onclick=e=>{const b=e.target.closest('[data-mod]');if(!b)return;pick(+b.dataset.mod);if($('hm-body').getBoundingClientRect().top<$('nav').offsetHeight)$('hm-body').scrollIntoView()};
-/* ---------- hero simulator, from "Watch the chatbot write one answer" (2.4): a question goes in, and the AI predicts its reply word by word ---------- */
+/* ---------- hero animation: the PM writes one rule, and the chatbot's answer changes ---------- */
 {
- const C=['--sky','--vio','--pnk','--amb','--lim'],c=n=>`style="--c:var(${C[n]})"`;
- /* the real token split of the question; the word chances are the example numbers of the lesson */
- const Q=['Can',' I',' get',' a',' refund',' for',' my',' cold',' pane','er',' tik','ka','?'];
- const A=[['Sorry',46,'I',21,'Yes',14,'Oh',8],['about',58,'to',24,'for',10,'!',3],['that',71,'the',18,'your',7,'this',2],['!',52,',',31,'.',12,'…',2],['Cold',34,'I',29,'You',20,'Your',9],['food',88,'meals',6,'orders',4,'dishes',1],['can',62,'gets',17,'is',12,'qualifies',5],['get',67,'be',19,'have',8,'receive',4],['up',73,'a',15,'50%',6,'some',4],['to',97,'at',1,'in',1,'…',1],['50%',81,'30%',7,'100%',6,'half',4],['back',55,'off',22,'refunded',12,'.',8],['.',66,',',21,'after',8,'!',3]];
- /* small network: 4, 5 and 4 dots, joined layer by layer */
- const X=[18,75,132],N=[4,5,4],y=(l,i)=>65+(i-(N[l]-1)/2)*26,col=['--sky','--vio','--pnk'];
- const wires=l=>`<g class="w">${[...Array(N[l]*N[l+1])].map((_,j)=>`<path d="M${X[l]} ${y(l,j/N[l+1]|0)}L${X[l+1]} ${y(l+1,j%N[l+1])}" stroke="var(${col[l]})"/>`).join('')}</g>`;
- $('an-scene').innerHTML=`<div class="hv" aria-hidden="true">
- <div class="hv-row"><i class="hv-av" ${c(3)}><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg></i><p class="hv-tk"><u>${Q.map((w,i)=>(w[0]===' '&&i?'</u><u>':'')+`<span ${c(i%5)}>${w}</span>`).join('')}</u></p></div>
- <div class="hv-box hv-mid"><svg class="hv-net" viewBox="0 0 150 130">${wires(0)+wires(1)+N.map((n,l)=>[...Array(n)].map((_,i)=>`<circle cx="${X[l]}" cy="${y(l,i)}" r="7" fill="var(${col[l]})"/>`).join('')).join('')}</svg>
- <div class="hv-bars"><p class="hv-h">Which word comes next?</p>${[4,0,1,3].map(n=>`<div class="hv-bar" ${c(n)}><b></b><u><i></i></u><span></span></div>`).join('')}</div></div>
- <div class="hv-row"><i class="hv-av" ${c(4)}><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 8V4M9 13v2M15 13v2"/></svg></i><div class="hv-box hv-rep">${A.map(([w],i)=>(i&&!/^[.!]$/.test(w)?' ':'')+`<span>${w}</span>`).join('')}</div></div></div>`;
- const all=q=>[...$('an-scene').querySelectorAll(q)],toks=all('.hv-tk span'),bars=all('.hv-bar'),rep=all('.hv-rep span'),dots=all('.hv-net circle'),ways=all('.hv-net path'),card=all('.hv-rep')[0];
- const ONE=600,STEP=[['A customer asks for a refund',3000],['The AI scores the possible next words',3800],['It adds the best word and repeats',ONE*(A.length-1)],['13 small guesses make one answer',4200]]; /* caption, how long the step stays */
- let shown=-2;
- /* i: the word being predicted (-1: none yet) */
- const words=i=>{if(i===shown)return;shown=i;bars.forEach((b,n)=>{const[w,,s]=b.children,a=A[i];w.textContent=a?a[n*2]:'…';s.textContent=a?a[n*2+1]+'%':'';b.querySelector('i').style.width=(a?a[n*2+1]:0)+'%'})};
- const on=(i,n)=>(i*7+n*5)%3>0; /* which dots light up for word i */
- const draw=()=>{
-  /* i: current word, p: how far the signal is through the network (0 to 3), pick: chosen, n: words in the reply */
-  let i=-1,p=0,pick=false,n=0,q=Q.length;
-  if(k===0)q=Math.floor((t-300)/130);
-  else if(k===1){p=Math.min(3,Math.max(0,(t-200)/400));i=t>1400?0:-1;pick=t>2400;n=t>2700?1:0}
-  else if(k===2){const s=t%ONE;i=1+Math.min(A.length-2,Math.floor(t/ONE));p=Math.min(3,s/70);pick=s>300;n=i+(s>370?1:0)}
-  else{i=A.length-1;p=3;pick=true;n=A.length}
-  toks.forEach((e,j)=>e.classList.toggle('on',j<q));words(i);
-  bars.forEach((b,j)=>b.classList.toggle('on',pick&&!j));
-  rep.forEach((e,j)=>{e.classList.toggle('on',j<n);e.classList.toggle('new',k<3&&j===n-1)});card.classList.toggle('ok',k===3);
-  const lit=(l,j)=>p>l&&on(i+1,l*5+j);
-  let z=0;N.forEach((m,l)=>{for(let j=0;j<m;j++)dots[z++].style.opacity=lit(l,j)?1:.3});
-  z=0;[0,1].forEach(l=>{for(let j=0;j<N[l]*N[l+1];j++)ways[z++].style.opacity=p>l+.5&&lit(l,j/N[l+1]|0)&&on(i+1,(l+1)*5+j%N[l+1])?.95:.13});
- };
+ const d=n=>`style="--d:${n}s"`,tx=(x,y,t,c='')=>`<text class="${c}" x="${x}" y="${y}">${t}</text>`,rc=(x,y,w,h,r,c)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+ /* the group shows on the steps listed in b */
+ const bt=(b,h)=>`<g class="bt" data-b="${b}">${h}</g>`,pi=(n,h)=>`<g class="pi" ${d(n)}>${h}</g>`;
+ const dots=n=>`<g class="dots" ${d(n)}>${rc(228,136,62,34,14,'bub')}<circle cx="246" cy="154" r="3.2"/><circle cx="259" cy="154" r="3.2"/><circle cx="272" cy="154" r="3.2"/></g>`;
+ const wrong=rc(228,136,176,52,14,'rd')+tx(242,158,'Sure! I have sent you')+tx(242,177,'a full refund.');
+ $('an-scene').innerHTML=`<svg class="sc" viewBox="0 0 480 270" aria-hidden="true">
+ <circle class="gr" cx="40" cy="42" r="16"/><circle cx="40" cy="37.5" r="5" fill="var(--on)"/><path d="M31 51.500a9 8.500 0 0 1 18 0z" fill="var(--on)"/>${tx(64,47,'You, the PM','hd')}
+ ${bt('12',rc(24,76,148,104,14,'bx')+tx(40,102,'Your rule','sf')+tx(40,130,'No rule yet','sf'))}
+ ${bt('34',rc(24,76,148,104,14,'pick')+tx(40,102,'Your rule','sf')+'<text id="an-r1" x="40" y="130"></text><text id="an-r2" x="40" y="150"></text>')}
+ <path class="wire" d="M178 128h26m-7-7l7 7-7 7"/>${bt('4','<path class="wire go dr" pathLength="1" d="M178 128h26l-7-7m7 7l-7 7"/>')}
+ ${rc(212,22,244,226,16,'bx')}${tx(228,47,'Food app chatbot','hd')}<path class="bar" d="M212.700 61h242.600v1.200H212.700z"/>
+ ${bt('1',pi(.4,rc(270,76,172,46,14,'gr')+tx(284,95,'My food came cold.','on-g')+tx(284,113,'Can I get a refund?','on-g')))}
+ ${bt('234',rc(270,76,172,46,14,'gr')+tx(284,95,'My food came cold.','on-g')+tx(284,113,'Can I get a refund?','on-g'))}
+ ${bt('2',dots(.1)+pi(1.3,wrong)+pi(2.1,'<circle class="rf" cx="239" cy="215" r="10"/><path class="tk" d="M235 211l8 8m0-8l-8 8"/>'+tx(256,220,'Wrong promise','rdt')))}
+ ${bt('3',`<g class="old">${wrong}</g>`)}
+ ${bt('4',dots(.7)+pi(1.9,rc(228,136,186,52,14,'pick')+tx(242,158,'Sorry about that! Our')+tx(242,177,'team will check it.'))+pi(2.7,'<circle class="gr" cx="239" cy="215" r="10"/><path class="tk" d="M234 215l3.600 3.800 6.600-7.400"/>'+tx(256,220,'Safe answer','gnt')))}
+ </svg>`;
+ /* caption, how long the step stays */
+ const STEP=[['A customer asks for a refund',3000],['The AI promises too much',4600],['You write one simple rule',4200],['Now the AI answers safely',6000]],RULE=['Never promise','a refund.'];
  const box=$('hm-anim'),btn=$('an-btn');let k=-1,t=0,prev=0,run=!RM(),seen=true;
- const set=n=>{k=n;t=0;$('an-no').textContent=`${k+1}/${STEP.length}`;$('an-cap').textContent=STEP[k][0]};
- const ui=()=>{btn.innerHTML=run?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';btn.setAttribute('aria-label',run?'Pause animation':'Play animation')};
+ const set=n=>{k=n;t=0;box.querySelectorAll('.bt').forEach(g=>g.classList.toggle('on',g.dataset.b.includes(k+1)));$('an-no').textContent=`${k+1}/${STEP.length}`;$('an-cap').textContent=STEP[k][0]};
+ const draw=()=>{const n=k>2||RM()?99:Math.max(0,Math.floor((t-500)/80)),[p,q]=RULE;$('an-r1').textContent=p.slice(0,n);$('an-r2').textContent=q.slice(0,Math.max(0,n-p.length))};
+ const ui=()=>{box.classList.toggle('paused',!run);btn.innerHTML=run?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';btn.setAttribute('aria-label',run?'Pause animation':'Play animation')};
  const loop=n=>{if(!run||!seen){prev=0;return}if(prev)t+=Math.min(60,n-prev);prev=n;if(t>=STEP[k][1])set((k+1)%STEP.length);draw();requestAnimationFrame(loop)};
  btn.onclick=()=>{run=!run;ui();if(run)requestAnimationFrame(loop)};
  /* only runs while the card is on screen */
  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v===seen)return;seen=v;if(v&&run)requestAnimationFrame(loop)}).observe(box);
  /* people who turned motion off see the finished picture */
- set(run?0:STEP.length-1);if(!run)t=STEP[k][1];ui();draw();if(run)requestAnimationFrame(loop);
+ set(run?0:3);ui();draw();if(run)requestAnimationFrame(loop);
 }
 
 
