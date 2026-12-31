@@ -306,6 +306,7 @@ select.hl__f option{color:#0a0f14}
 .cu__go svg{width:20px;height:20px}
 .cu__go[hidden],.cu .b2[hidden]{display:none}
 .cu__list{border-top:1px solid var(--line)}
+.cu.is-empty .cu__body{display:none} /* a role without a curriculum yet: only the tabs show */
 .cu .proj{border-bottom:1px solid var(--line);scroll-margin-top:var(--nav-h)}
 .cu .proj.open,.cu .open .hd{background:#fcfcfc}
 .cu h3{margin:0;font-size:16px}
@@ -862,6 +863,9 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:767px){.sc__frame{padding:56px 16px}.sc__pair{grid-template-columns:1fr;max-width:520px;margin:32px auto 0}.sc__body{padding:20px}.sc h3{font-size:22px}}
 /* ===== One title style: Jones Medium 48px, -2% letter spacing. On narrower screens it shrinks just enough for the longest title to stay on one line ===== */
 @media (min-width:768px){.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(48px,calc((100vw - 84px)/21.9))!important;font-weight:500!important;letter-spacing:-.02em!important}}
+/* Curriculum tabs: a role without modules ends right under the tabs; on phones the tabs go onto a second row so all of them show */
+.cu.is-empty{min-height:0}.cu.is-empty .cu__top{padding-bottom:72px}
+@media (max-width:767px){.cu.is-empty .cu__top{padding-bottom:56px}.cu .cu__tabs{flex-wrap:wrap}}
 /* Career path cards: every title on one line, all three the same size (two lines only on small tablets) */
 @media (min-width:1101px){.sc .sc__card h3{font-size:min(21px,calc((100vw - 330px)/40))}}
 @media (min-width:901px) and (max-width:1100px){.sc .sc__card h3{font-size:min(19px,calc((100vw - 234px)/40.5))}}
@@ -1236,6 +1240,7 @@ select.hl__f option{color:#0a0f14}
       <div class="cu__tabs" role="tablist" aria-label="Role">
         <button class="cu__tab" role="tab" type="button" aria-selected="true" data-role="pm">Product manager</button>
         <button class="cu__tab" role="tab" type="button" aria-selected="false" data-role="dev">Senior software developer</button>
+        <button class="cu__tab" role="tab" type="button" aria-selected="false" data-role="hr">Senior HR</button>
       </div>
       <button class="cu__go is-next" type="button" aria-label="More roles"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
@@ -1962,12 +1967,13 @@ T[4]=["When to use more than one agent|Decide between one call, one agent and a 
 T[5]=["Meet the problem: launch day for 2,000 staff|See your Project 1 bot leak and buckle, then the secured production version.|25|s","Sign-in and roles|Know who is asking and what role they have.|25","Document-level permissions|Filter search so the model never receives what the user may not see.|30|s","Prompt injection: attack and defend|Spot hidden instructions in questions and documents, and limit what they can do.|40|s","Personal data, secrets and audit logs|Mask personal data, keep keys safe, and record who saw what.|30|s","Evals: test sets, metrics and LLM-as-a-judge|Score answers for correctness, faithfulness and relevance.|40|s","Evals in CI|Block a release when the score drops.|25","Tracing and monitoring|See inside every request.|30|s","Caching, routing and cost|Stop paying twice and stay inside limits.|30","Fallbacks, load tests and deployment|Survive spikes, outages and upgrades, and run in containers.|35|s","Build: ship it|Secure the assistant and run it in production with all the safety nets.|250","Test and improve|Pass the attack set and launch day.|70|s"];
 const root=document.querySelector('.cu'),list=root.querySelector('.cu__list'),at=document.getElementById('curriculum');
 const navH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||0;
-// both roles in one shape. The Product Manager modules live in curriculum-product-manager.js
+// all roles in one shape. The Product Manager modules live in curriculum-product-manager.js
 const ROLES={
 dev:{sim:SIM,doc:DOC,name:'Senior Software Developer',about:'About the Project',mods:D.map((p,i)=>({id:X[i][0],title:/^Project/.test(p[0])?p[0]+': '+p[1]:p[1],right:p[2],text:ILL[i][2],build:X[i][2],practice:p[4].filter(x=>!/project|lab/i.test(x)),sim:p[5],
   topics:T[i].map((s,j)=>{const[t,o,m,sim]=s.split('|');return[i+'.'+(j+1),t,o,[m&&fm(+m),sim&&'Simulator'].filter(Boolean)]})}))},
 pm:{sim:'product-manager/index.html',doc:DOC+'?role=product-manager',name:'Senior Product Manager',about:'About the Module',mods:PM_CURRICULUM.map((m,i)=>({id:m.id,title:m.title,right:m.topics.length+' topics',text:m.about,build:m.build,practice:m.practice,sim:1,
-  topics:m.topics.map((t,j)=>[(i+1)+'.'+(j+1),...t])}))}
+  topics:m.topics.map((t,j)=>[(i+1)+'.'+(j+1),...t])}))},
+hr:{mods:[]} // no curriculum yet: the tab stays empty
 };
 let role;
 function render(name){
@@ -1990,7 +1996,7 @@ function short(on){
 }
 all.addEventListener('click',()=>{const on=!list.classList.contains('is-short'),y=all.getBoundingClientRect().top;short(on);if(on)scrollBy({top:all.getBoundingClientRect().top-y,behavior:'instant'})}); // closing: the button stays under the finger
 list.addEventListener('click',e=>{if(e.target===list&&list.classList.contains('is-short'))short(false)});
-const head=()=>{const h=list.querySelector('.open .hd');if(h)list.style.setProperty('--h2h',h.offsetHeight+'px');list.style.setProperty('--last',last().offsetHeight-1+'px')};
+const head=()=>{if(!list.firstChild)return;const h=list.querySelector('.open .hd');if(h)list.style.setProperty('--h2h',h.offsetHeight+'px');list.style.setProperty('--last',last().offsetHeight-1+'px')};
 function setOpen(s,o){s.classList.toggle('open',o);s.classList.add('was-clicked');s.querySelector('.hd').setAttribute('aria-expanded',o);s.querySelector('.b2').hidden=!o;head()}
 list.addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;const s=b.closest('.proj'),o=s.classList.contains('open'),stuck=o&&s.getBoundingClientRect().top<navH();setOpen(s,!o);if(stuck)s.scrollIntoView()});
 // links such as #project-1 open that lesson
@@ -2000,7 +2006,7 @@ addEventListener('hashchange',go);
 const tabs=root.querySelector('.cu__tabs'),prev=root.querySelector('.is-prev'),next=root.querySelector('.is-next');
 const centre=(t,how)=>tabs.scrollTo({left:t.offsetLeft-(tabs.clientWidth-t.offsetWidth)/2,behavior:how});
 const ends=()=>{const st=tabs.scrollLeft<=4,e=tabs.scrollLeft+tabs.clientWidth>=tabs.scrollWidth-4;tabs.classList.toggle('ls',!st);tabs.classList.toggle('rs',!e);prev.hidden=st;next.hidden=e};
-function pick(t){tabs.querySelectorAll('.cu__tab').forEach(b=>b.setAttribute('aria-selected',b===t));centre(t);if(t.dataset.role!==role){render(t.dataset.role);short(true);head()}}
+function pick(t){tabs.querySelectorAll('.cu__tab').forEach(b=>b.setAttribute('aria-selected',b===t));centre(t);if(t.dataset.role!==role){render(t.dataset.role);const none=!list.firstChild;root.classList.toggle('is-empty',none);if(!none){short(true);head()}}}
 tabs.addEventListener('click',e=>{const t=e.target.closest('.cu__tab');if(t)pick(t)});
 prev.addEventListener('click',()=>tabs.scrollBy({left:-tabs.clientWidth*.6}));
 next.addEventListener('click',()=>tabs.scrollBy({left:tabs.clientWidth*.6}));
