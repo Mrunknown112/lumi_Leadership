@@ -863,6 +863,17 @@ select.hl__f option{color:#0a0f14}
 @media (max-width:767px){.sc__frame{padding:56px 16px}.sc__pair{grid-template-columns:1fr;max-width:520px;margin:32px auto 0}.sc__body{padding:20px}.sc h3{font-size:22px}}
 /* ===== One title style: Jones Medium 48px, -2% letter spacing. On narrower screens it shrinks just enough for the longest title to stay on one line ===== */
 @media (min-width:768px){.sm h2,.hl .hl__title,.ab h2,.sc h2,.wk .wk__title,.cu h2,.cp h2,.ct h2,.ph h2,.bn h2,.mt h2,.hb h2,.fe h2,.qa h2{font-size:min(48px,calc((100vw - 84px)/21.9))!important;font-weight:500!important;letter-spacing:-.02em!important}}
+/* AI course bundle, tablet and desktop: heading on one line, bigger cards (three in line with the career path cards above) */
+@media (min-width:768px){
+  .bn .bn__frame h2{max-width:none;padding-inline:0;white-space:nowrap;font-size:min(48px,calc((100vw - 84px)/24.9))!important}
+  .bn .bn__card{width:348px}
+  .bn .bn__pic{height:190px}
+  .bn .bn__in{padding:16px 16px 20px}
+  .bn .bn__in h3{margin-bottom:24px;font-size:20px;line-height:28px}
+  .bn .bn__mod{height:30px;font-size:14px}.bn .bn__mod img{width:14px;height:14px}
+  .bn .bn__fact span{height:38px;font-size:15px}
+}
+@media (min-width:1101px){.bn .bn__row{--side:calc(50px + var(--out));gap:28px}}
 /* the small line and the title are the same distance apart in every section; white titles are drawn thinner so they do not look bolder than the black ones */
 .ct .ct__frame h2,.ph .ph__frame h2,.ct .ct__eyebrow,.ph .ph__eb{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media (min-width:1101px){.hl .hl__title{margin-top:7px!important}.sm .sm__head h2,.wk .wk__title{margin-top:7px}.cu .cu__top h2{margin-top:11px}.cp .cp__frame h2,.ph .ph__frame h2,.bn .bn__frame h2{margin-top:13px}}
